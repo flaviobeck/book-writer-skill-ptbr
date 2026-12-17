@@ -166,4 +166,4 @@ Prepare um texto curto para a contracapa.
 Crie instruções para a capa do livro.
 ```
 
-Veja a [lista de recursos](./FEATURES.md) para mais exemplos.
+Veja a [lista de recursos](./RECURSOS.md) para mais exemplos.

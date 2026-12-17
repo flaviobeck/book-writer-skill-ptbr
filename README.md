@@ -9,7 +9,7 @@ continuidade dos personagens e da trama.
 
 [![Versão](https://img.shields.io/badge/version-3.0.0-8957e5?style=flat-square)](./CHANGELOG.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-2ea043?style=flat-square)](./LICENSE)
-[![Documentação](https://img.shields.io/badge/documentação-guia_de_uso-f78166?style=flat-square)](./docs/USAGE.md)
+[![Documentação](https://img.shields.io/badge/documentação-guia_de_uso-f78166?style=flat-square)](./docs/GUIA_DE_USO.md)
 
 </div>
 
@@ -95,7 +95,7 @@ projeto não especifica outro idioma.
 
 ## Documentação
 
-[Guia de uso](./docs/USAGE.md) · [Recursos](./docs/FEATURES.md) ·
+[Guia de uso](./docs/GUIA_DE_USO.md) · [Recursos](./docs/RECURSOS.md) ·
 [Histórico de versões](./CHANGELOG.md) ·
 [Créditos](./book-writer/THIRD_PARTY_NOTICES.md)
 

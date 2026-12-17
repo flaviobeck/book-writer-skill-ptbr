@@ -86,4 +86,4 @@ MeuLivro/
         └── Vale/
 ```
 
-Consulte o [guia de uso](./USAGE.md) para instruções e exemplos.
+Consulte o [guia de uso](./GUIA_DE_USO.md) para instruções e exemplos.

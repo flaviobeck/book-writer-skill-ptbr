@@ -44,8 +44,8 @@ gerados para o livro do escritor.
 | Atual | Proposta | Função e ajustes |
 |---|---|---|
 | [README.md](../README.md) | Manter o nome; traduzir e adaptar o conteúdo. | Apresentação e instalação da skill. O nome atual é reconhecido pelo GitHub; atualizar os links e a instalação do fork. |
-| [docs/USAGE.md](../docs/USAGE.md) | `docs/GUIA_DE_USO.md` | Traduzir o guia de uso e atualizar os links no [README do repositório](../README.md) e as referências na documentação. |
-| [docs/FEATURES.md](../docs/FEATURES.md) | `docs/RECURSOS.md` | Traduzir a descrição dos recursos e atualizar os links no [README do repositório](../README.md) e a estrutura de arquivos descrita no próprio documento. |
+| [docs/GUIA_DE_USO.md](../docs/GUIA_DE_USO.md) | `docs/GUIA_DE_USO.md` | Guia de uso em português; manter links e exemplos alinhados ao fork. |
+| [docs/RECURSOS.md](../docs/RECURSOS.md) | `docs/RECURSOS.md` | Descrição dos recursos em português; manter a estrutura descrita alinhada à implementação. |
 
 ### Guias copiados para o projeto do livro
 
