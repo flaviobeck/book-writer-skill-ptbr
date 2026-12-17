@@ -95,8 +95,8 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 
 ## Popular Science & Tech History (if applicable)
 
-- [ ] Past tense is used for narrative history/biography, and present tense for explaining abstract logical rules or algorithmic principles.
-- [ ] Technical concepts are visual and explained via analogy; no raw math equations or code snippets are present.
+- [ ] Verb tenses match the distinction between historical events and explanations, and respect the author's choices.
+- [ ] Technical concepts are explained clearly; analogies, equations and code suit the audience and the author's intent.
 - [ ] Biographical detail is woven into the narrative rather than presented as isolated info-dumps.
 - [ ] Technical explanations avoid retroactive anachronisms (e.g., no modern concepts used to describe historical papers before their time).
 - [ ] Quotes from original research papers are formatted as blockquotes and integrated smoothly.
@@ -114,7 +114,7 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 - End with possibility, tension, or a question
 - Let strong content carry its own weight
 - Vary chapter lengths for rhythm
-- Include stories/examples every 500–800 words (non-fiction)
+- Use stories and examples when they help explain the subject (non-fiction)
 - Build patiently to conclusions
 - Maintain consistent terminology for key concepts
 
@@ -143,17 +143,17 @@ When reviewing a chapter, conduct a **Tension Map** analysis to evaluate pacing:
 **Required Output Format:**
 
 ```
-TENSION MAP — Chapter [X]: [Title]
+MAPA DE TENSÃO — Capítulo [X]: [Título]
 
-| Scene | Brief Description | Tension Score | Note |
+| Cena | Descrição breve | Pontuação de tensão | Observação |
 |-------|-------------------|---------------|------|
-| 1 | [e.g., Arrival at the fort] | 4 | Grounding beat — good |
-| 2 | [e.g., Confrontation with guard] | 7 | Escalates well |
-| 3 | [e.g., Retreat and regrouping] | 2 | Needed reaction beat |
-| 4 | [e.g., Discovery of betrayal] | 9 | Peak — strong |
+| 1 | [Ex.: chegada ao forte] | 4 | Situa o leitor |
+| 2 | [Ex.: confronto com a guarda] | 7 | A tensão aumenta |
+| 3 | [Ex.: retirada e reorganização] | 2 | Momento de reação |
+| 4 | [Ex.: descoberta da traição] | 9 | Ponto de maior tensão |
 
-Pacing verdict: [1–2 sentences on the overall wave shape and whether it works]
-Recommendations: [Specific scenes to tighten or expand, if any]
+Avaliação do ritmo: [1–2 frases sobre o conjunto e seu efeito]
+Recomendações: [Cenas específicas a ajustar, se necessário]
 ```
 
 ---

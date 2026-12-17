@@ -43,7 +43,7 @@ the conventions in `references/punctuation_guide.md` and the author's style:
 - **Technical/AI Readouts:** Use numerals for distance, height, altitude, speed, and health status in AI context (e.g., 22.000 metros; frequência cardíaca: 94).
 - **Temperatures:** Always use numerals with the unit (e.g., −12 °C).
 - **Percentages & Years:** Always use numerals (e.g., 73%, 2721).
-- **Dialogue:** Spell out numbers under ten in non-data speech (e.g., "Give me two minutes."). For AI voices reporting data in dialogue, use numerals (e.g., "4 hostiles.").
+- **Dialogue:** Write ordinary spoken quantities naturally in the chosen language (e.g., “Dê-me dois minutos”). For voices reporting data, numerals can be appropriate.
 
 ## 3. Voice, Tone & Perspective
 

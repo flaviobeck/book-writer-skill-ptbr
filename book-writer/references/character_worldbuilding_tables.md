@@ -8,38 +8,38 @@ Use these structured table templates when building characters, worlds, conflicts
 
 Create one table per major character. Store in `book-memory-bank/Core/world_and_characters.md`.
 
-| Field | Details |
+| Campo | Descrição |
 |-------|---------|
-| **NAME** | Full name |
-| **ROLES** | Protagonist / Antagonist / Supporting / Mentor / Foil / etc. |
-| **PRONOUNS** | He/him, she/her, they/them, etc. |
-| **OTHER NAMES** | Nicknames, aliases, titles, shortened forms |
-| **AGE / ERA** | Age at story start (for historical: birth–death dates) |
-| **PERSONALITY** | 3–5 core traits that define how they think and act |
-| **MOTIVATIONS / GOALS** | What they want — both conscious and subconscious |
-| **INTERNAL CONFLICT** | The inner struggle driving their arc |
-| **STRENGTHS** | Skills, virtues, resources they can draw on |
-| **WEAKNESSES** | Flaws, vulnerabilities, blind spots |
-| **CHARACTER ARC / EVOLUTION** | How they change from beginning to end |
-| **KEY RELATIONSHIPS** | Connections to other characters and dynamics |
-| **ROMANTIC OBSTACLES** | If applicable — what stands in the way |
-| **SHARED HISTORY** | Background connections with other characters |
-| **ROLE IN STORY** | Their narrative function (what they enable in the plot) |
-| **SKILLS OR RESOURCES** | Specific abilities, knowledge, or assets |
-| **BACKGROUND ANCHOR** | One formative experience that shaped who they are |
-| **NOTABLE DETAILS** | Quirks, appearance, speech patterns, mannerisms |
-| **SPEECH VOICE** | How they talk — cadence, vocabulary, dialect, verbal tics |
+| **NOME** | Nome completo |
+| **PAPÉIS** | Protagonista, antagonista, coadjuvante, mentor etc. |
+| **PRONOMES** | Pronomes e formas de tratamento usados pelo personagem |
+| **OUTROS NOMES** | Apelidos, pseudônimos, títulos e formas abreviadas |
+| **IDADE / ÉPOCA** | Idade no início; para figuras históricas, datas de nascimento e morte |
+| **PERSONALIDADE** | Três a cinco traços que orientam pensamentos e ações |
+| **MOTIVAÇÕES / OBJETIVOS** | Desejos conscientes ou inconscientes |
+| **CONFLITO INTERNO** | Dificuldade interior que impulsiona o arco |
+| **PONTOS FORTES** | Habilidades, virtudes e recursos disponíveis |
+| **FRAGILIDADES** | Defeitos, vulnerabilidades e pontos cegos |
+| **ARCO / EVOLUÇÃO** | Mudanças do início ao fim |
+| **RELAÇÕES IMPORTANTES** | Conexões e dinâmicas com outros personagens |
+| **OBSTÁCULOS ROMÂNTICOS** | Impedimentos, quando aplicáveis |
+| **HISTÓRIA COMPARTILHADA** | Vivências anteriores com outros personagens |
+| **FUNÇÃO NA HISTÓRIA** | Papel narrativo e contribuição para o enredo |
+| **HABILIDADES OU RECURSOS** | Conhecimentos, capacidades ou bens específicos |
+| **EXPERIÊNCIA FORMADORA** | Acontecimento que ajudou a moldar o personagem |
+| **DETALHES MARCANTES** | Aparência, hábitos, fala e maneirismos |
+| **VOZ** | Cadência, vocabulário, variedade linguística e expressões |
 
 ### For Historical Characters — Add:
 
-| Field | Details |
+| Campo | Descrição |
 |-------|---------|
-| **BIRTH NAME** | Name before any titles |
-| **TITLE TIMELINE** | Each title/honorific + the date/event that conferred it |
-| **CURRENT ADDRESS** | Correct form of address at the narrative's current point in time |
-| **ADDRESS VARIANTS** | Full title / shortened by allies / stripped by enemies / narrator default |
-| **HISTORICAL FACTS** | Key undisputed biographical facts |
-| **FICTIONAL ELEMENTS** | Any `[FICTION]` elements added by the author |
+| **NOME DE NASCIMENTO** | Nome anterior a títulos |
+| **CRONOLOGIA DE TÍTULOS** | Títulos e datas ou acontecimentos que os conferiram |
+| **TRATAMENTO ATUAL** | Forma adequada ao momento da narrativa |
+| **VARIANTES DE TRATAMENTO** | Formas usadas por aliados, adversários e narrador |
+| **FATOS HISTÓRICOS** | Dados biográficos fundamentados |
+| **ELEMENTOS FICTÍCIOS** | Elementos marcados `[FICTION]` pelo autor |
 
 ---
 
@@ -47,28 +47,28 @@ Create one table per major character. Store in `book-memory-bank/Core/world_and_
 
 One master table for the story's world. Store in `book-memory-bank/Core/world_and_characters.md`.
 
-| Category | Details |
+| Categoria | Descrição |
 |----------|---------|
-| **SETTING TYPE** | Where and when — geographic, temporal, cultural context |
-| **CORE ATMOSPHERE** | The emotional tone of the world (oppressive, vibrant, decaying, etc.) |
-| **PHYSICAL DETAILS** | 4–6 recurring sensory details (sounds, smells, textures, colors) |
-| **TIME & RHYTHM OF LIFE** | How daily life flows — pace, routines, seasons, urgency |
-| **TONE OF NARRATIVE** | The mood readers should feel (melancholic, tense, dreamlike, etc.) |
-| **PROTAGONIST'S INNER WORLD** | How the setting mirrors or contrasts the protagonist's state |
-| **EMOTIONAL GEOGRAPHY** | How secondary characters embody different emotional registers |
-| **RULES OF THE WORLD** | Physical laws, magic systems, social rules, political structures |
-| **NATURAL ELEMENTS** | How nature (weather, landscape, animals) reflects or counters emotion |
-| **THE SOUL OF THE WORLD** | The unseen value or force holding this world together |
+| **CENÁRIO** | Contexto geográfico, temporal e cultural |
+| **ATMOSFERA** | Tom emocional do mundo |
+| **DETALHES FÍSICOS** | Sons, cheiros, texturas e cores recorrentes |
+| **TEMPO E RITMO DE VIDA** | Rotinas, estações, urgências e ritmo cotidiano |
+| **TOM DA NARRATIVA** | Sensação que o livro busca transmitir |
+| **MUNDO INTERIOR** | Relação do ambiente com o estado do protagonista |
+| **GEOGRAFIA EMOCIONAL** | Diferentes registros emocionais dos personagens |
+| **REGRAS DO MUNDO** | Leis físicas, magia, regras sociais e estruturas políticas |
+| **ELEMENTOS NATURAIS** | Relação do clima, da paisagem e dos animais com a cena |
+| **ESSÊNCIA DO MUNDO** | Valor ou força que une esse universo |
 
 ### For Historical Settings — Add:
 
-| Category | Details |
+| Categoria | Descrição |
 |----------|---------|
-| **ERA & DATES** | Specific time period with start/end markers |
-| **POLITICAL LANDSCAPE** | Kingdoms, empires, alliances, rivalries active in this period |
-| **CULTURAL PRACTICES** | Customs, rituals, clothing, food, greetings relevant to scenes |
-| **TECHNOLOGY & WARFARE** | Weapons, tactics, transportation, communication of the era |
-| **KEY LOCATIONS** | Real places with their period-accurate names and descriptions |
+| **ÉPOCA E DATAS** | Período e referências cronológicas |
+| **CENÁRIO POLÍTICO** | Governos, alianças e rivalidades da época |
+| **PRÁTICAS CULTURAIS** | Costumes, rituais, roupas, alimentação e cumprimentos |
+| **TECNOLOGIA E GUERRA** | Armas, táticas, transporte e comunicação |
+| **LOCAIS IMPORTANTES** | Lugares reais com nomes e descrições adequados à época |
 
 ---
 
