@@ -46,6 +46,5 @@ passagens técnicas em linguagem acessível.
 
 Quando uma data, detalhe biográfico ou acontecimento estiver em dúvida, não o
 invente. Registre a dúvida no controle de pesquisa e use o marcador
-`[NEED RESEARCH]` atualmente reconhecido pelas ferramentas de exportação. Esse
-marcador será substituído por `[PESQUISA NECESSARIA: descrição]` junto com a
-adaptação dos scripts, para manter o bloqueio de exportação funcionando.
+`[PESQUISA NECESSARIA: descrição]` reconhecido pelas ferramentas de exportação.
+Use-o para manter a pendência visível e bloquear uma exportação final até a resolução.

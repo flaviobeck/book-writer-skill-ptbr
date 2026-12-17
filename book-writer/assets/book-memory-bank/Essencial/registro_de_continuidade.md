@@ -1,37 +1,37 @@
-# Continuity Ledger
+# Registro de continuidade
 
-The story's checkable facts. `book.py continuity` compares this file with the chapters. Update it after every chapter. Replace the bracketed example rows, and keep the table headings as they are.
+Os fatos verificáveis da história. `book.py continuity` compara este arquivo com os capítulos. Atualize-o após cada capítulo e mantenha os títulos das seções e colunas.
 
-Chapter references can be written as `Ch 3`, `Chapter 3`, `3`, `Prologue`, `Interlude 2`, or `Epilogue`.
+As referências podem usar `Cap 3`, `Capítulo 3`, `Capitulo 3`, `3`, `Prólogo`, `Interlúdio 2` ou `Epílogo`.
 
-## Characters
+## Personagens
 
 List every named character, including nicknames, so misspellings can be caught.
 
-| Name | Aliases | Dies In | Notes |
+| Nome | Apelidos | Morre no capítulo | Observações |
 |---|---|---|---|
-| [Full name] | [Nickname, title] | [Ch N, or leave empty] | [Optional] |
+| [Nome completo] | [Apelido, título] | [Capítulo N ou vazio] | [Opcional] |
 
-## Promises
+## Promessas
 
 Anything the reader is led to expect: a planted object, a threat, a question, a vow.
 
-| Promise | Keywords | Planted In | Pays Off In | Notes |
+| Promessa | Palavras-chave | Introduzida no capítulo | Resolvida no capítulo | Observações |
 |---|---|---|---|---|
-| [The locked box] | [box, key] | [Ch N] | [Ch N, or leave empty] | [Optional] |
+| [A caixa fechada] | [caixa, chave] | [Capítulo N] | [Capítulo N ou vazio] | [Opcional] |
 
-## Secrets
+## Segredos
 
 Who learns what, and when. This catches characters acting on things they don't know yet.
 
-| Secret | Keywords | Character | Learns In |
+| Segredo | Palavras-chave | Personagem | Descobre no capítulo |
 |---|---|---|---|
-| [Who betrayed the crew] | [traitor, betrayed] | [Character] | [Ch N] |
+| [Quem traiu a tripulação] | [traidor, traição] | [Personagem] | [Capítulo N] |
 
-## Facts
+## Fatos
 
 Details that must stay the same. If a fact really changes, add a new row with the chapter where it changes.
 
-| Subject | Attribute | Value | Since |
+| Sujeito | Atributo | Valor | Desde o capítulo |
 |---|---|---|---|
-| [Character] | [eyes] | [green] | [Ch N, or leave empty if always true] |
+| [Personagem] | [olhos] | [verde] | [Capítulo N ou vazio se sempre verdadeiro] |

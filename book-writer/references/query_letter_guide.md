@@ -16,8 +16,8 @@ espaço e às orientações de publicação:
 3. Conflito, questão ou transformação principal.
 4. Consequências ou pergunta que convide à leitura, sem revelar o desfecho.
 
-Consulte `Core/projectbrief.md`, `Core/world_and_characters.md` e
-`Core/story_structure.md`. Para não ficção, adapte o texto à proposta e aos
+Consulte `Memoria_do_Livro/Essencial/resumo_do_projeto.md`, `Memoria_do_Livro/Essencial/mundo_e_personagens.md` e
+`Memoria_do_Livro/Essencial/estrutura_da_historia.md`. Para não ficção, adapte o texto à proposta e aos
 benefícios para o leitor, sem inventar resultados.
 
 ## Sinopse para avaliação editorial
@@ -31,9 +31,9 @@ resolução. Use linguagem clara e, se apropriado, terceira pessoa e tempo
 presente. Maiúsculas nos nomes, formatação e divisão em parágrafos dependem
 das instruções recebidas; não as imponha como padrão obrigatório.
 
-Consulte `Outlines/Master_Outline.md`, `Outlines/Synopsis.md` e
-`Outlines/Timeline.md`, quando existirem, além de
-`Core/world_and_characters.md`.
+Consulte `Planejamento/Plano_Geral.md`, `Planejamento/Sinopse.md` e
+`Planejamento/Linha_do_Tempo.md`, quando existirem, além de
+`Memoria_do_Livro/Essencial/mundo_e_personagens.md`.
 
 ## Carta ou mensagem de apresentação
 
@@ -47,7 +47,7 @@ instruções de envio:
 5. Mencione os anexos solicitados e agradeça.
 
 Não invente credenciais nem use comparações ou promessas promocionais
-infundadas. Consulte `Core/projectbrief.md` para dados do livro.
+infundadas. Consulte `Memoria_do_Livro/Essencial/resumo_do_projeto.md` para dados do livro.
 
 ## Apresentação em uma frase
 
@@ -73,5 +73,5 @@ a decisão de declaração por ele.
 
 Quando o autor solicitar qualquer desses materiais, leia os arquivos de memória
 e planejamento relevantes, respeite o tom estabelecido em
-`Style/style_guide.md` e não invente acontecimentos. Escreva em português
+`Memoria_do_Livro/Estilo/guia_de_estilo.md` e não invente acontecimentos. Escreva em português
 brasileiro, salvo escolha diferente do autor.

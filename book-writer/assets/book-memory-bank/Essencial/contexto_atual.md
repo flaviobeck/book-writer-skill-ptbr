@@ -1,83 +1,83 @@
-# Active Context
+# Contexto atual
 
-This document tracks the current state of your book project. It should be updated frequently to reflect your current focus, recent changes, and active considerations. This is the file that most directly informs day-to-day work on the project.
+Este documento registra o estado atual do livro. Atualize-o com frequência para refletir o foco, as mudanças recentes e as decisões em andamento.
 
-## Memory Status & File Index
+## Estado da memória e índice de arquivos
 
 Update a row whenever its file changes. Agents use this table to decide what to load.
 
-| File | Last Updated | Through Chapter | Status |
+| Arquivo | Última atualização | Até o capítulo | Estado |
 |------|--------------|-----------------|--------|
-| `Core/projectbrief.md` | [Date] | [N] | [Current / Needs update] |
-| `Core/story_structure.md` | [Date] | [N] | [Current / Needs update] |
-| `Core/world_and_characters.md` | [Date] | [N] | [Current / Needs update] |
-| `Core/continuity_ledger.md` | [Date] | [N] | [Current / Needs update] |
-| `Core/progress.md` | [Date] | [N] | [Current / Needs update] |
-| `Style/style_guide.md` | [Date] | [N] | [Current / Needs update] |
-| `../Outlines/Master_Outline.md` | [Date] | [N] | [Current / Needs update] |
+| `Essencial/resumo_do_projeto.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `Essencial/estrutura_da_historia.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `Essencial/mundo_e_personagens.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `Essencial/registro_de_continuidade.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `Essencial/progresso.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `Estilo/guia_de_estilo.md` | [Data] | [N] | [Atual/Precisa atualizar] |
+| `../Planejamento/Plano_Geral.md` | [Data] | [N] | [Atual/Precisa atualizar] |
 
-Add a row for each optional file the project uses, such as `Core/world_gita.md`, `Core/character_arcs.md`, or `Core/pacing_blueprint.md`.
+Adicione uma linha para cada arquivo opcional usado pelo projeto, como `Essencial/guia_do_mundo.md`, `Essencial/arcos_dos_personagens.md` ou `Essencial/planejamento_de_ritmo.md`.
 
-## Current Work Focus
+## Foco atual
 
-**Primary Focus**: [Current main task or chapter you're working on]
+**Foco principal**: [Tarefa ou capítulo atual]
 
-**Secondary Tasks**: [Other tasks you're addressing alongside primary focus]
+**Tarefas secundárias**: [Outras frentes em andamento]
 
-**Blocked Items**: [Tasks that are waiting on something else]
+**Itens bloqueados**: [Tarefas aguardando outra decisão ou informação]
 
-**Time Frame**: [Current target completion date for active work]
+**Prazo**: [Previsão para o trabalho atual]
 
-## Recent Changes
+## Mudanças recentes
 
-**Latest Updates**: [Most recent significant changes to the manuscript]
+**Últimas atualizações**: [Mudanças mais recentes no manuscrito]
 
-**Decisions Made**: [Recent creative decisions that affect the project]
+**Decisões tomadas**: [Decisões criativas recentes que afetam o projeto]
 
-**Feedback Incorporated**: [How you've addressed recent feedback]
+**Feedback incorporado**: [Como o feedback recente foi tratado]
 
-**Revisions**: [Areas recently revised or currently being revised]
+**Revisões**: [Trechos revisados ou em revisão]
 
-## Next Steps
+## Próximos passos
 
-**Immediate Plans**: [What you'll work on next]
+**Planos imediatos**: [O que será feito em seguida]
 
-**Coming Challenges**: [Anticipated difficult sections or issues]
+**Desafios previstos**: [Trechos ou problemas difíceis]
 
-**Research Needed**: [Information you need to gather]
+**Pesquisa necessária**: [Informações que precisam ser levantadas]
 
-**Questions to Resolve**: [Open creative or technical questions]
+**Questões a resolver**: [Perguntas criativas ou técnicas abertas]
 
-## Active Decisions & Considerations
+## Decisões e considerações atuais
 
-**Creative Tensions**: [Competing ideas you're weighing]
+**Tensões criativas**: [Ideias concorrentes em avaliação]
 
-**Technical Challenges**: [Writing or structure problems you're solving]
+**Desafios técnicos**: [Problemas de escrita ou estrutura]
 
-**Character Decisions**: [Current character development questions]
+**Decisões sobre personagens**: [Questões atuais de desenvolvimento]
 
-**Plot Considerations**: [How current work affects overall plot]
+**Considerações sobre o enredo**: [Como o trabalho atual afeta o conjunto da trama]
 
-## Important Patterns & Preferences
+## Padrões e preferências importantes
 
-**Working Style**: [How you're currently approaching the writing]
+**Modo de trabalho**: [Como a escrita está sendo conduzida]
 
-**Voice Notes**: [Current focus on voice or style elements]
+**Notas de voz**: [Elementos de voz ou estilo em foco]
 
-**Pace Considerations**: [Thoughts on pacing for current section]
+**Considerações de ritmo**: [Avaliações sobre o ritmo do trecho atual]
 
-**Thematic Elements**: [Themes being emphasized in current work]
+**Elementos temáticos**: [Temas enfatizados no trabalho atual]
 
-## Learnings & Project Insights
+## Aprendizados e percepções do projeto
 
-**What's Working**: [Elements you've found effective]
+**O que está funcionando**: [Elementos considerados eficazes]
 
-**What's Not Working**: [Approaches you're moving away from]
+**O que não está funcionando**: [Abordagens sendo descartadas]
 
-**New Techniques**: [Writing approaches you're experimenting with]
+**Novas técnicas**: [Experimentos de escrita]
 
-**Story Revelations**: [New understandings about the story that emerged while writing]
+**Revelações da história**: [Novos entendimentos surgidos durante a escrita]
 
-## Notes
+## Observações
 
-[Any additional context about current work that doesn't fit elsewhere]
+[Contexto adicional que não se encaixe em outra seção]

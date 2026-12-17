@@ -1,12 +1,12 @@
-# Research Flag Tracker
+# Controle de pesquisa
 
 **Purpose:** To systematically track all uncertain facts, unverified historical claims, or placeholder details that need external research before the manuscript is finalized. Prevents unresolved flags from shipping into the final draft silently.
 
-Update this file whenever a `[NEED RESEARCH]` flag is placed in a chapter or outline.
+Atualize este arquivo sempre que um marcador `[PESQUISA NECESSARIA: descrição]` for colocado em um capítulo ou plano.
 
 ---
 
-## Open Research Items
+## Itens pendentes
 
 | ID | Chapter | Flag Description | Priority | Source to Check | Status |
 |----|---------|-----------------|----------|-----------------|--------|
@@ -15,7 +15,7 @@ Update this file whenever a `[NEED RESEARCH]` flag is placed in a chapter or out
 
 ---
 
-## Resolved Research Items
+## Itens resolvidos
 
 | ID | Chapter | Question | Answer / Decision | Source |
 |----|---------|----------|-------------------|--------|
@@ -23,12 +23,12 @@ Update this file whenever a `[NEED RESEARCH]` flag is placed in a chapter or out
 
 ---
 
-## Flag Usage in Chapters
+## Uso do marcador nos capítulos
 
 When writing or reviewing chapters, mark unverified facts inline with:
 
 ```
-[NEED RESEARCH: Brief description of what needs verification]
+[PESQUISA NECESSARIA: descrição breve do que precisa ser verificado]
 ```
 
 Then immediately log it in the table above with a new ID. Do not leave flags in the manuscript without a corresponding tracker entry.
@@ -36,4 +36,4 @@ Then immediately log it in the table above with a new ID. Do not leave flags in 
 ---
 
 ## Integration Notes for the AI
-*Before compiling the final manuscript, scan all chapter files for `[NEED RESEARCH]` tags and cross-reference against this tracker. All items must be either Resolved (green) or flagged with an explicit creative decision before the manuscript is considered complete.*
+*Antes da compilação final, examine todos os capítulos em busca de `[PESQUISA NECESSARIA: descrição]` e confira este controle. Todos os itens devem estar resolvidos ou ter uma decisão criativa explícita.*

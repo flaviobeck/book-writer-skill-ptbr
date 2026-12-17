@@ -83,7 +83,7 @@ For cultural authenticity (e.g., Hinglish, Hindi, German, Sanskrit), weave local
 
 ## 7. Core Reference Documents (World Gitas / Story Gitas)
 
-**Creation Rule:** If a project involves complex world-building, specialized technology, magic systems, or extensive lore, proactively create a comprehensive reference document (often named `world_gita.md`, `tech_gita.md`, `lore_gita.md`, or similar) in the `Core/` directory using the `world_gita_template.md` template.
+**Regra de criação:** em projetos com construção de mundo complexa, tecnologia, magia ou conhecimento extenso, crie uma referência como `guia_do_mundo.md`, `guia_de_tecnologia.md` ou `guia_de_conhecimento.md` em `Memoria_do_Livro/Essencial/`, usando o modelo `modelo_guia_do_mundo.md`.
 
 **The Tech/Magic Introduction Rule (One-Sentence Context Rule):**
 Every named technology, magic system, or unique world concept gets **exactly one warm sentence** of context on its first appearance in the narrative — enough for the reader to picture it and understand what it does (e.g., *"The fusion-drive, a compact thermal reactor, hummed quietly in the hangar."*).

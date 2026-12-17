@@ -30,7 +30,7 @@ alteração da licença, dos créditos ou do histórico original.
 |---|---|
 | [Instruções da skill](../book-writer/SKILL.md) e [referências](../book-writer/references) | Adaptar comportamento, regras linguísticas, exemplos e conteúdos gerados. |
 | [Banco de memória](../book-writer/assets/book-memory-bank), incluindo modelos | Traduzir arquivos e nomes visíveis; coordenar os formatos com os scripts. |
-| [Scripts de produção](../book-writer/assets/book-memory-bank/Production/Scripts) e [regras do Vale](../book-writer/assets/book-memory-bank/Production/Vale) | Adaptar a lógica necessária ao português sem exigir tradução dos nomes e comandos internos. |
+| [Scripts de produção](../book-writer/assets/book-memory-bank/Producao/Scripts) e [regras do Vale](../book-writer/assets/book-memory-bank/Producao/Vale) | Adaptar a lógica necessária ao português sem exigir tradução dos nomes e comandos internos. |
 | [README](../README.md) e [documentação de uso](../docs) | Traduzir instalação, recursos, estrutura e exemplos de uso. |
 | [Testes](../tests) e [verificação do repositório](../scripts/check_repo.py) | Ajustar e acrescentar testes para os comportamentos modificados; não é necessário traduzir detalhes internos. |
 | [Licença](../LICENSE), [créditos](../book-writer/THIRD_PARTY_NOTICES.md) e [histórico](../CHANGELOG.md) | Preservar os conteúdos originais; registrar mudanças do fork em novas entradas quando necessário. |
@@ -89,6 +89,10 @@ português brasileiro. Os caminhos, nomes de exportação e o idioma padrão
 dos projetos criados pelo fork, mantendo comandos internos quando apropriado.
 
 ### 4. Adaptar memória e modelos — prioridade média
+
+**Concluída:** banco de memória, arquivos essenciais, estilos, produção e modelos
+renomeados e traduzidos conforme a tabela aprovada. Campos, marcadores e
+referências principais foram coordenados com as ferramentas da etapa 3.
 
 - Traduzir e adequar os arquivos do banco de memória e os modelos de
   planejamento, personagens, capítulos, pesquisa e publicação.

@@ -2,7 +2,7 @@
 
 Depois que todos os planejamentos de capítulos forem concluídos e aprovados,
 gere o guia automaticamente, sem pedir aprovação adicional. Salve-o em
-`Outlines/chapter-titles-guide.md`, junto aos planejamentos.
+`Planejamento/guia_de_titulos.md`, junto aos planejamentos.
 
 ## Estrutura
 

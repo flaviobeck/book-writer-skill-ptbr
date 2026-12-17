@@ -33,8 +33,8 @@ encerramento. Nem todo capítulo precisa conter todos esses elementos.
 2. **Pergunta:** uma questão que convide o leitor a pensar.
    > E se o método que você aprendeu não funcionar para todos?
 3. **Dado:** uma informação verificável, acompanhada de fonte identificada.
-   Não invente números. Enquanto os scripts não forem adaptados, registre dúvidas
-   com `[NEED RESEARCH]`, marcador atualmente reconhecido na exportação.
+   Não invente números. Registre dúvidas com
+   `[PESQUISA NECESSARIA: descrição]`, marcador reconhecido na exportação.
 4. **Afirmação:** uma ideia relevante, desde que sustentada no capítulo.
 5. **No meio da ação:** apresente uma conversa, decisão ou acontecimento em curso.
 6. **Observação:** use um detalhe específico que revele personagem ou ambiente.

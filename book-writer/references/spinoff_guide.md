@@ -40,7 +40,7 @@ A lighter version of The Story Forge, focused on *what carries over* and *what i
 
 > "De qual projeto existente esta história deriva? Informe o nome ou o caminho da pasta para que eu consulte a memória do livro original."
 
-Read the parent's `book-memory-bank/Core/` files silently before asking anything else.
+Read the parent's `Memoria_do_Livro/Essencial/` files silently before asking anything else.
 
 ---
 
@@ -99,26 +99,26 @@ Spinoffs live as siblings to the parent project's content directories, under the
 
 ```
 <project-root>/
-├── Chapters/                    ← parent chapters
-├── Outlines/                    ← parent outlines
+├── Capitulos/                    ← parent chapters
+├── Planejamento/                    ← parent outlines
 ├── book-memory-bank/            ← parent memory bank
 └── <spinoff-name>/
-    ├── Chapters/                ← spinoff chapters
-    ├── Outlines/
-    │   ├── Chapter_Outlines/
+    ├── Capitulos/                ← spinoff chapters
+    ├── Planejamento/
+    │   ├── Chapter_Planejamento/
     │   └── Master_Outline.md
     ├── book-memory-bank/
-    │   ├── Core/
+    │   ├── Essencial/
     │   │   ├── projectbrief.md          ← FRESH
     │   │   ├── story_structure.md       ← FRESH
     │   │   ├── activeContext.md         ← FRESH
     │   │   ├── progress.md              ← FRESH
     │   │   └── world_and_characters.md  ← LINKS to parent + new sections
-    │   └── Style/
+    │   └── Estilo/
     │       └── style_guide.md           ← FORKED or FRESH
-    ├── Research/
-    ├── Revisions/
-    └── Manuscript/
+    ├── Pesquisa/
+    ├── Revisoes/
+    └── Manuscrito/
 ```
 
 For same-world new stories (no shared characters at all), the parent memory bank still acts as the lore source — read it but don't copy it.
@@ -136,8 +136,8 @@ For same-world new stories (no shared characters at all), the parent memory bank
 | `continuity_ledger.md` | **Fresh** | List inherited characters and facts the spinoff depends on. |
 | `activeContext.md` | **Fresh** | Tracks spinoff-specific current status. |
 | `progress.md` | **Fresh** | Tracks spinoff chapter completion. |
-| `Outlines/` | **Fresh** | Spinoff-specific outlines only. |
-| `Chapters/` | **Fresh** | Spinoff chapters only. |
+| `Planejamento/` | **Fresh** | Spinoff-specific outlines only. |
+| `Capitulos/` | **Fresh** | Spinoff chapters only. |
 
 ### Marking Inherited Content
 
@@ -145,7 +145,7 @@ In the spinoff's `world_and_characters.md`, reference any character inherited fr
 
 ```markdown
 ## [Nome do personagem]
-> *Herdado de: [Personagem da obra original](../../../book-memory-bank/Core/world_and_characters.md#character-heading)*
+> *Herdado de: [Personagem da obra original](../../../Memoria_do_Livro/Essencial/mundo_e_personagens.md#character-heading)*
 
 ### Desenvolvimentos em [Título da obra derivada]
 [Registre apenas mudanças ou ações próprias desta obra. Não copie o perfil original.]
@@ -203,6 +203,6 @@ On approval of the Spinoff Forge summary:
 
 At the start of every spinoff session:
 
-1. Read `<spinoff-name>/book-memory-bank/Core/activeContext.md`, then load other spinoff files by task using the Smart-Reading Protocol.
-2. Read the linked sections of the parent's `book-memory-bank/Core/world_and_characters.md` when shared characters or world facts are involved.
+1. Read `<spinoff-name>/Memoria_do_Livro/Essencial/contexto_atual.md`, then load other spinoff files by task using the Smart-Reading Protocol.
+2. Read the linked sections of the parent's `Memoria_do_Livro/Essencial/mundo_e_personagens.md` when shared characters or world facts are involved.
 3. Do NOT re-read the entire parent's memory bank every session — only the world/character file unless a specific continuity question arises.

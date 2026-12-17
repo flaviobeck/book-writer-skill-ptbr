@@ -1,4 +1,4 @@
-# Character Arc Matrix
+# Matriz de arcos dos personagens
 
 **Purpose:** To track the emotional progression, internal lies, and micro-goals of major characters *chapter by chapter* or *part by part*. Ensure no character stalls in their development.
 

@@ -1,10 +1,10 @@
-# Thematic & Motif Tracker
+# Controle de temas e motivos
 
 **Purpose:** To elevate the narrative by tracking the core themes and recurring symbols/motifs across the book. Use this to ensure motifs grow and pay off, rather than appearing randomly.
 
 ---
 
-## Core Themes
+## Temas centrais
 
 *Identify the 1–3 central thematic questions or arguments the book explores. Update Status as the book develops.*
 
@@ -15,7 +15,7 @@
 
 ---
 
-## Motifs & Symbols Matrix
+## Matriz de motivos e símbolos
 
 *Track recurring physical objects, weather patterns, colors, phrases, or actions that hold symbolic weight. Copy the template block below for each motif in the story — there is no limit.*
 
@@ -38,4 +38,4 @@
 
 ## Integration Notes for the AI
 
-*Before drafting any chapter, scan the "Active in Chapters" field to know which motifs should be woven into this scene. Reference this file alongside `world_and_characters.md` and `style_guide.md`. Do NOT over-explain the symbolism to the reader — let the recurrence do the work. Update "Active in Chapters" after each chapter is drafted.*
+*Antes de escrever um capítulo, consulte os capítulos ativos para saber quais motivos devem aparecer na cena. Use este arquivo junto com `mundo_e_personagens.md` e `Estilo/guia_de_estilo.md`. Não explique o simbolismo em excesso ao leitor; deixe a recorrência funcionar. Atualize os capítulos ativos após cada redação.*

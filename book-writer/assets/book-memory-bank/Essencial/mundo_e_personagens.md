@@ -1,150 +1,69 @@
-# World and Characters
+# Mundo e personagens
 
-This document combines worldbuilding elements and character profiles into a comprehensive reference for maintaining consistency throughout your story.
+Este arquivo registra personagens, relações e regras do universo da história.
 
-## Part I: World Context
+## Personagens principais
 
-### Setting Overview
+### [Nome]
 
-**Primary Setting(s)**: [Main locations where the story takes place]
+**Idade**:
 
-**Time Period**: [When the story is set - historical, contemporary, future, etc.]
+**Função na história**:
 
-**Scale**: [Physical scope of the story - local, global, galactic, etc.]
+**Objetivo**:
 
-**Atmosphere**: [Overall mood/feeling of the world - dystopian, utopian, realistic, etc.]
+**Conflito interno**:
 
-### Physical World
+**Medo**:
 
-**Geography**: [Key locations, regions, countries, planets, etc.]
+**Defeito ou vulnerabilidade**:
 
-**Climate & Environment**: [Weather patterns, natural features, environmental factors]
+**Voz e modo de falar**:
 
-**Notable Locations**: [Specific important places and their significance]
+**Arco**:
 
-**Infrastructure**: [Transportation, communication, housing, technology]
+**Relacionamentos**:
 
-### Social World
+**Aparece a partir de**:
 
-**Power Structures**: [Governments, corporations, influential groups]
+**Observações**:
 
-**Social Organization**: [Class structures, hierarchies, familial structures]
+## Personagens secundários
 
-**Cultural Elements**: [Traditions, rituals, value systems, religions]
+| Nome | Função | Voz | Relação principal | Observações |
+|---|---|---|---|---|
 
-**Economic Systems**: [How trade, currency, and resources function]
+## Relações
 
-### Rules & Systems
+| Personagem 1 | Personagem 2 | Relação | Mudança esperada | Observações |
+|---|---|---|---|---|
 
-**Technology Level**: [Available technologies and their limitations]
+## Mundo e cenário
 
-**Magic/Special Systems**: [For speculative fiction - how magic or special abilities work]
+**Período**:
 
-**Natural Laws**: [Any adjustments to physics, biology, etc. from our world]
+**Localização**:
 
-**Limitations**: [What's impossible or restricted in this world]
+**Regras físicas**:
 
-### Historical Context
+**Tecnologia ou magia**:
 
-**World History**: [Major historical events that shaped the current world]
+**Instituições**:
 
-**Recent History**: [Events in living memory that directly affect the story]
+**Culturas e costumes**:
 
-**Origin Stories**: [How key elements of the world came to be]
+**Conflitos sociais**:
 
-**Timeline**: [Major events in chronological order]
+**Terminologia própria**:
 
-### Creatures & Species
+**Detalhes sensoriais recorrentes**:
 
-**Dominant Species**: [Primary intelligent species]
+## Regras de continuidade
 
-**Other Intelligent Species**: [Additional sentient beings]
+- Nomes e apelidos devem ser consistentes.
+- Alterações físicas ou sociais devem indicar a partir de qual capítulo valem.
+- Informações do mundo só podem aparecer quando forem plausíveis no ponto da narrativa.
 
-**Notable Flora/Fauna**: [Important non-sentient life forms]
+## Observações
 
-**Monsters/Threats**: [Dangerous entities within the world]
-
-### Additional Elements
-
-**Languages**: [How communication works in this world]
-
-**Unique Terminology**: [Special terms unique to this world]
-
-**Sensory Landscape**: [Sights, sounds, smells distinctive to this setting]
-
-**Hidden Elements**: [Aspects of the world unknown to most characters]
-
-## Part II: Character Profiles
-
-### Character Profile Template
-
-**Basic Information**:
-- **Character Name**: [Full name]
-- **Role in Story**: [Protagonist, Antagonist, Supporting Character, etc.]
-- **Age**: [Age during main story events]
-- **Physical Description**: [Appearance, distinctive features, manner of dress, etc.]
-- **Occupation**: [Current job or role]
-
-**Background**:
-- **Family Background**: [Parents, siblings, marital status, children, etc.]
-- **Origin**: [Where they're from, social class, cultural background]
-- **Education/Training**: [Formal education, apprenticeships, self-taught skills]
-- **Formative Experiences**: [Events that shaped who they are]
-- **Key Relationships**: [Important connections to other characters]
-
-**Internal Characteristics**:
-- **Core Traits**: [3-5 fundamental personality characteristics]
-- **Strengths**: [Positive attributes, skills, or talents]
-- **Flaws**: [Negative attributes, weaknesses, or blind spots]
-- **Values**: [What the character believes is important]
-- **Fears/Insecurities**: [What frightens or worries the character]
-- **Desires/Ambitions**: [What the character wants]
-
-**External Characteristics**:
-- **Speech Pattern**: [How they talk - formal/casual, verbose/terse, accent, vocabulary]
-- **Typical Expressions**: [Phrases or words they commonly use]
-- **Mannerisms**: [Gestures, habits, tics]
-- **Reputation**: [How others see them vs. how they see themselves]
-- **Hobbies/Interests**: [What they do in their free time]
-
-**Narrative Function**:
-- **Goal**: [What they're trying to accomplish in the story]
-- **Motivation**: [Why they want to achieve this goal]
-- **Conflict**: [What stands in their way]
-- **Character Arc**: [How they change throughout the story]
-- **Theme Connection**: [How this character relates to story themes]
-
-**Writing Notes**:
-- **Voice Guidelines**: [Notes on writing this character's dialogue and thoughts]
-- **Key Scenes**: [Important moments for this character]
-- **Relationships to Track**: [Dynamics with other characters to maintain]
-- **Consistency Checks**: [Elements to keep consistent throughout the story]
-
-### Character Profiles
-
-#### [Character 1 Name]
-[Complete profile using the template above]
-
-#### [Character 2 Name]
-[Complete profile using the template above]
-
-#### [Character 3 Name]
-[Complete profile using the template above]
-
-[Add more character profiles as needed]
-
-## Part III: World-Character Connections
-
-**Character-Setting Relationships**: [How specific characters relate to or represent aspects of the world]
-
-**Environmental Influences**: [How the setting shapes character development and decisions]
-
-**Social Position Impact**: [How characters' places in society affect their stories]
-
-**Historical Connections**: [How characters connect to the world's history]
-
-**Thematic Integration**: [How characters and world elements combine to reinforce themes]
-
-## Notes
-
-[Any additional worldbuilding or character elements that don't fit elsewhere]
+[Detalhes adicionais sobre personagens, relações ou cenário.]

@@ -12,7 +12,7 @@ virada, o final ou quando o autor solicitar uma leitura crítica.
 2. Entregue ao leitor **somente** o capítulo e, para capítulos posteriores, um
    breve resumo sem antecipações do que veio antes.
 3. Não compartilhe planejamento, memória, temas, intenções ou opiniões.
-4. Salve o resultado em `Research/cold_reads/<chapter>.md`.
+4. Salve o resultado em `Pesquisa/Leituras_Criticas/<chapter>.md`.
 5. Discuta os apontamentos com o autor. Não revise automaticamente.
 
 ## Instrução para o leitor

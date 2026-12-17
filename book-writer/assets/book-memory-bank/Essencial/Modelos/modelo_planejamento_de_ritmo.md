@@ -1,10 +1,10 @@
-# Book-Level Pacing Blueprint
+# Planejamento de ritmo do livro
 
 **Purpose:** To pre-plan the emotional tension curve and structural beats of the *entire book* before drafting begins. A perfectly paced chapter inside a structurally broken book still fails. Validate this blueprint before outlining chapters.
 
 ---
 
-## Structural Grid
+## Grade estrutural
 
 *Fill in approximate chapter or word-count targets for each major structural beat.*
 
@@ -22,7 +22,7 @@
 
 ---
 
-## Book-Level Tension Curve
+## Curva de tensão do livro
 
 *Rate the intended emotional tension of each part of the book (1–10). This should show a wave pattern — not a flat line, not a constant spike.*
 
@@ -37,7 +37,7 @@
 
 ---
 
-## Structural Checks
+## Verificações estruturais
 
 Before writing, verify:
 - [ ] Every major character has an arc that begins and changes visibly by the end

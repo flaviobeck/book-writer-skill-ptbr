@@ -66,15 +66,15 @@ Remove this table entirely if scope is TBD -->
 
 ```
 {{PROJECT_ROOT_NAME}}/
-├── Chapters/ # Capítulos do livro
-├── Outlines/
+├── Capitulos/ # Capítulos do livro
+├── Planejamento/
 │ └── Master_Outline.md # Estrutura da história e anotações dos capítulos
-├── Research/ # Controle de pesquisa e relatórios de continuidade
-├── Revisions/ # Cópias anteriores às revisões
-├── Manuscript/ # Livro compilado
+├── Pesquisa/ # Controle de pesquisa e relatórios de continuidade
+├── Revisoes/ # Cópias anteriores às revisões
+├── Manuscrito/ # Livro compilado
 ├── book-memory-bank/ # Memória do livro
-│ ├── Core/ # Resumo do projeto, estrutura, personagens e progresso
-│ └── Style/ # Guia de estilo e convenções de voz
+│ ├── Essencial/ # Resumo do projeto, estrutura, personagens e progresso
+│ └── Estilo/ # Guia de estilo e convenções de voz
 └── .agents/ # Configuração da skill e do agente
 ```
 

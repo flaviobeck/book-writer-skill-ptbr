@@ -6,7 +6,7 @@ Use these structured table templates when building characters, worlds, conflicts
 
 ## Character Profile Table
 
-Create one table per major character. Store in `book-memory-bank/Core/world_and_characters.md`.
+Crie uma tabela por personagem principal. Guarde em `Memoria_do_Livro/Essencial/mundo_e_personagens.md`.
 
 | Campo | Descrição |
 |-------|---------|
@@ -45,7 +45,7 @@ Create one table per major character. Store in `book-memory-bank/Core/world_and_
 
 ## Worldbuilding Table
 
-One master table for the story's world. Store in `book-memory-bank/Core/world_and_characters.md`.
+Uma tabela mestre para o mundo da história. Guarde em `Memoria_do_Livro/Essencial/mundo_e_personagens.md`.
 
 | Categoria | Descrição |
 |----------|---------|
@@ -101,7 +101,7 @@ Map the layers of conflict in the story. Store in memory bank or outline files.
 
 ## Synopsis Template
 
-Use this structure to outline the full story arc. Store as `Outlines/Synopsis.md` or in the master outline.
+Use this structure to outline the full story arc. Store as `Planejamento/Sinopse.md` or in the master outline.
 
 ### Início
 > Em 2 a 3 parágrafos, apresente:
@@ -129,7 +129,7 @@ Use this structure to outline the full story arc. Store as `Outlines/Synopsis.md
 
 ## Timeline Table
 
-Map the chronology of events. Store as `Outlines/Timeline.md` or in the master outline.
+Map the chronology of events. Store as `Planejamento/Linha_do_Tempo.md` or in the master outline.
 
 | Acontecimento | Momento | Capítulo | Observações |
 |-------|--------|---------|-------|

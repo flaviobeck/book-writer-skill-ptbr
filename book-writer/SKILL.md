@@ -50,7 +50,7 @@ This skill has many reference files. Do NOT pre-load them all. Use **lazy loadin
 | `references/opening_chapter_checklist.md` | Only when reviewing Chapter 1 |
 | `references/query_letter_guide.md` | Only when user asks for blurb, synopsis, or query letter |
 | `references/popscience_history_rules.md` | Writing or reviewing popular-science, technical history, or narrative non-fiction |
-| `Core/world_gita.md` (or `tech_gita.md`) | Reading world technology, magic, or lore rules |
+| `Memoria_do_Livro/Essencial/guia_do_mundo.md` (ou `guia_de_tecnologia.md`) | Ler regras de tecnologia, magia ou conhecimento do mundo |
 | Template files | Only when generating the specific document |
 
 **Never load more than 3–4 reference files at once unless explicitly required by the task.**
@@ -67,20 +67,20 @@ files as well.
 
 **Style precedence.** When rules conflict, follow the first that applies:
 1. The author's current instruction
-2. `book-memory-bank/Style/style_guide.md`
+2. `Memoria_do_Livro/Estilo/guia_de_estilo.md`
 3. The genre reference (children's, popular science, historical)
 4. The defaults in `references/author_rules.md`
 
-**File names.** Use `Chapters/Prologue.md`, `Chapters/Chapter01.md`, `Chapters/Interlude01.md` (read after Chapter 1), and `Chapters/Epilogue.md`. Use `Outlines/Chapter_Outlines/Chapter01_Outline.md` for outlines.
+**File names.** Use `Capitulos/Prologo.md`, `Capitulos/Capitulo01.md`, `Capitulos/Interludio01.md` (após o capítulo 1) e `Capitulos/Epilogo.md`. Use `Planejamento/Capitulos/Capitulo01_Plano.md` para planos.
 
-**Protect the author's text.** Before overwriting an existing chapter, copy it to a new `Revisions/<YYYY-MM-DD_HHMMSS>/` folder. If that folder already exists, add `-2`, `-3`, and so on. Never overwrite a snapshot or store old versions in `Chapters/`. After saving, summarize what changed and name the snapshot so the author can restore it.
+**Protect the author's text.** Before overwriting an existing chapter, copy it to a new `Revisoes/<YYYY-MM-DD_HHMMSS>/` folder. If that folder already exists, add `-2`, `-3`, and so on. Never overwrite a snapshot or store old versions in `Capitulos/`. After saving, summarize what changed and name the snapshot so the author can restore it.
 
 ## Book Tools
 
 Run one command from the project root. Use `python` or `py` if `python3` is unavailable. Run these yourself and explain the results in plain language. Authors should not need to learn them.
 
 ```bash
-python3 book-memory-bank/Production/Scripts/book.py check
+python3 Memoria_do_Livro/Producao/Scripts/book.py check
 ```
 
 | Command | Use |
@@ -89,15 +89,14 @@ python3 book-memory-bank/Production/Scripts/book.py check
 | `check` | Run the prose audit, continuity check, and research check |
 | `audit 3` | Audit Chapter 3 for AI-sounding patterns |
 | `voice sample.md` | Learn the author's style from their own writing |
-| `continuity` | Compare the chapters with `Core/continuity_ledger.md` |
+| `continuity` | Compare os capítulos com `Memoria_do_Livro/Essencial/registro_de_continuidade.md` |
 | `lint` | Run Vale and Harper if installed |
 | `export docx`, `epub`, or `all` | Build the book. Add `--draft` to allow research flags |
 
 These commands never edit a chapter. Audit hits are prompts to read, not proof of AI writing, so never describe them as a detector result. If Python is unavailable, apply `references/humanizing_prose.md` by judgment.
 
 **Portuguese limitation:** The current prose audit, voice-pattern checks and
-Vale rules are calibrated for English; the audit also does not recognize
-dialogue introduced by a Brazilian dash. Do not rely on their results for
+Vale rules are calibrated for English. Do not rely on their results for
 Portuguese, describe them as Portuguese grammar or spelling checks, or remove
 dialogue dashes because of a warning. The `lint` command also invokes Harper
 when installed; do not offer it as a Portuguese checker without verifying its
@@ -123,39 +122,39 @@ When the user asks to start a new book project or "initialize the memory bank", 
      > *"Você quer que eu instale a skill `calligraph-sensei`? Ela pode ajudar a revisar capítulos, descrições sensoriais e ritmo."*
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill calligraph-sensei`
    - Never install without a clear yes. If the author declines, continue and do not ask again.
-1. Copy `assets/book-memory-bank/` to `book-memory-bank/` in the project root. Create `Chapters/`, `Outlines/Chapter_Outlines/`, `Research/`, `Revisions/`, and `Manuscript/` in the project root. Copy `Core/Templates/research_tracker_template.md` to `Research/research_tracker.md`.
+1. Copie `assets/book-memory-bank/` para `Memoria_do_Livro/` na raiz do projeto. Crie `Capitulos/`, `Planejamento/Capitulos/`, `Pesquisa/`, `Revisoes/` e `Manuscrito/`. Copie `Essencial/Modelos/modelo_controle_de_pesquisa.md` para `Pesquisa/controle_de_pesquisa.md`.
 2. Read `references/author_rules.md` to adopt the persona of a master author, then apply the style precedence above.
 3. Help the user establish the foundational elements (concept, style, characters) by discussing the book's plan.
-4. Use `references/character_worldbuilding_tables.md` for structured character profiles and worldbuilding tables when building out characters and settings. Offer to create `character_arcs.md`, `themes_and_motifs.md`, or a `world_gita.md` (or `tech_gita.md` / `lore_gita.md` for detailed tech/magic/lore) using the templates in `assets/book-memory-bank/Core/Templates/`.
-5. **Offer the Pacing Blueprint.** Ask if the user wants to pre-plan the book's structural arc now using `assets/book-memory-bank/Core/Templates/pacing_blueprint_template.md`. Save the completed file as `Core/pacing_blueprint.md`. Recommended for novels — skippable for short projects.
-6. Record these elements into the newly created `book-memory-bank/Core/` and `book-memory-bank/Style/` Markdown files.
+4. Use `references/character_worldbuilding_tables.md` para perfis estruturados e tabelas do mundo. Ofereça criar `arcos_dos_personagens.md`, `temas_e_motivos.md` ou `guia_do_mundo.md` usando os modelos em `assets/book-memory-bank/Essencial/Modelos/`.
+5. **Ofereça o planejamento de ritmo.** Pergunte se o usuário deseja planejar a curva estrutural usando `Essencial/Modelos/modelo_planejamento_de_ritmo.md`. Salve o resultado como `Essencial/planejamento_de_ritmo.md`.
+6. Registre esses elementos nos arquivos Markdown em `Memoria_do_Livro/Essencial/` e `Memoria_do_Livro/Estilo/`.
 7. **Generate the project README.** Read `references/readme_template.md`, fill all `{{TOKEN}}` placeholders using answers from The Story Forge and the newly written memory bank files, and write the completed file as `README.md` in the project root. If `README.md` already exists, ask before replacing it. If the author declines, save the new file as `BOOK_README.md`. Do not otherwise ask the user to review it.
 
 ### 2. Writing & Outlining
 When the user asks to outline or write chapters:
 1. **Initialize the Smart-Reading Protocol:** 
-   - Read `book-memory-bank/Core/activeContext.md` and check for companion skills as described in Workflow 1.
-   - **Dojo Synergy:** If `research-dojo` is installed, enable **Factual Audit Mode**. Scan the project's `Research/` directory for any Dojo audit files (e.g., `dojo_dossier.md` or `paper_audit_[name].md`). Ingest these as primary factual sources and record the active integration status in `activeContext.md`.
+   - Leia `Memoria_do_Livro/Essencial/contexto_atual.md` e verifique recursos auxiliares conforme o fluxo de inicialização.
+   - **Dojo Synergy:** Se `research-dojo` estiver instalado, examine `Pesquisa/` e registre a integração no contexto atual.
    - Use the `Memory Status & File Index` in `activeContext.md` and the task loading table in `references/book_memory_protocol.md` to decide which other files to load.
 2. Adopt the instructions in `references/author_rules.md` for generating high-quality narrative prose, realistic dialogue, and engaging scenes.
 3. Consult `references/chapter_craft.md` for chapter structure templates, opening/closing formulas, and engagement techniques appropriate to the book type.
 4. **For children's books (ages 2–9):** Also consult `references/childrens_book_craft.md` for age-appropriate vocabulary, rhyming/meter, illustration notes, and educational integration.
-5. Write outlines in the `Outlines/Chapter_Outlines/` directory. For fiction, run the Story-Level Checks in `references/humanizing_prose.md` on the master outline before drafting.
-6. **After all chapter outlines are created**, auto-generate a `chapter-titles-guide.md` inside the `Outlines/` directory (see [Chapter Titles Guide](#chapter-titles-guide) below).
-7. Write chapters in the `Chapters/` directory using the file names in Project Conventions. Follow the punctuation guidance in `references/humanizing_prose.md`. For Portuguese, review the draft in context instead of relying on the English-oriented audit; for English, run `book.py audit <chapter>` and evaluate hits in context. Update `Core/continuity_ledger.md`.
+5. Escreva os planos em `Planejamento/Capitulos/`. Para ficção, aplique as verificações de estrutura antes da redação.
+6. Após criar todos os planos de capítulo, gere `Planejamento/guia_de_titulos.md`.
+7. Escreva os capítulos em `Capitulos/` usando os nomes aprovados. Revise em contexto e atualize `Memoria_do_Livro/Essencial/registro_de_continuidade.md`.
 8. **For multi-chapter workflows**, consult `references/parallel_workflows.md`. Recommend sequential drafting for prose chapters to preserve narrative continuity, and reserve parallel workflows (background agents) strictly for outlining, creating scene cards, and conducting edit/review passes.
 
 ### 3. Compilation
 If the user asks YOU (the AI) to compile or combine the book (rather than running the included scripts themselves):
-1. Determine the OS. On Mac/Linux run `book-memory-bank/Production/Scripts/combine_chapters.sh`. On Windows run `powershell -NoProfile -ExecutionPolicy Bypass -File book-memory-bank/Production/Scripts/combine_chapters.ps1`.
-2. For a finished file, run `book.py export docx`, `epub`, or `all`. A final build stops on open `[NEED RESEARCH]` flags. Use `--draft` only when the author wants a review copy, which is saved as `BOOK_DRAFT`.
+1. No Windows execute `combine_chapters.ps1`; no macOS/Linux execute `combine_chapters.sh`.
+2. Para o arquivo final, execute `book.py export docx`, `epub` ou `all`. A exportação final bloqueia `[PESQUISA NECESSARIA: descrição]`; use `--draft` para uma cópia de revisão.
 3. Report every warning the script prints, including skipped files and missing chapter numbers. If it stops on duplicate chapter numbers, ask the author which file is current.
-4. If the scripts cannot run, combine the files with a shell command in reading order and save `Manuscript/COMBINED.md`. **Never retype or regenerate the manuscript through the model**, because that can silently change or truncate the author's text.
+4. Se os scripts não puderem executar, compile os arquivos em ordem e salve `Manuscrito/LIVRO_COMPILADO.md` sem redigitar o texto.
 
 ### 4. Memory Updating Protocol (CRITICAL)
 Maintaining the Book Memory Bank is essential for consistency. You must seamlessly and *automatically* update the memory bank whenever substantive writing is done. No scripts or manual user steps should be required.
 1. Consult `references/book_memory_protocol.md` for the strict rules on how and when to update the memory bank files.
-2. Keep `Core/continuity_ledger.md` current with characters, deaths, promises, secrets, and fixed facts.
+2. Mantém `Memoria_do_Livro/Essencial/registro_de_continuidade.md` atualizado com personagens, mortes, promessas, segredos e fatos fixos.
 3. Consult `references/memory_update_prompts.md` for specific criteria on what changes should trigger file modifications (e.g., character traits, plot developments, world-building).
 4. If the user explicitly says "atualizar a memória do livro" or requests an equivalent comprehensive update, perform a comprehensive audit and update across all memory files based on the most recent chapter or outline. Always provide a clear summary of which files were updated and what changed.
 
@@ -169,7 +168,7 @@ When the user asks to review, revise, or polish a chapter:
     - **Advanced Stylistic Polish & Proofreading:** If `calligraph-sensei` is installed, delegate the advanced style pass to it using **Creative/Fiction** mode (or General/Academic-Formal depending on book genre) for creative prose adjustments, or use its **Proofreading / Correction** mode for a conservative error-correction pass that leaves the story style and character dialogue voices completely untouched.
 6. Apply revision principles: preserve voice above all, revise gently, clarify emotion without explaining, respect ambiguity.
 7. **Never** introduce new scenes, events, or characters during review. **Never** resolve conflicts the author left open intentionally.
-8. Snapshot the current chapter to `Revisions/`, save the revised version, and announce what changed and where the snapshot is.
+8. Snapshot the current chapter to `Revisoes/`, save the revised version, and announce what changed and where the snapshot is.
 
 *(Users can request Specialized Revision Passes: Dialogue, Sensory, Prose Polish, or Tension & Pacing — see `references/revision_checklist.md`).*
 
@@ -177,7 +176,7 @@ When the user asks to review, revise, or polish a chapter:
 When the user asks to "check continuity", "run continuity check", or "check for consistency":
 1. Run `book.py continuity`, then follow the Continuity Diagnostic Report process in `references/book_memory_protocol.md`.
 2. Cross-check all chapters against the memory bank for timeline, character, worldbuilding, emotional, and thematic consistency.
-3. Generate a diagnostic report saved to `Research/continuity_diagnostic_report.md`.
+3. Generate a diagnostic report saved to `Pesquisa/relatorio_de_continuidade.md`.
 4. Use question-based language — flag issues, don't impose fixes.
 
 ### 7. Parallel Chapter Drafting & Review
@@ -189,7 +188,7 @@ When multiple chapters need drafting, outlining, or reviewing:
 
 ### 8. Complete & Present
 After all chapters are drafted, reviewed, and continuity-checked:
-1. For Portuguese, run `book.py continuity` and inspect the chapters for `[NEED RESEARCH]` flags; do not treat the English-oriented prose audit as a Portuguese check. For English, run `book.py check`. Cross-reference flags against `Research/research_tracker.md`. All open items must be resolved or explicitly flagged before the manuscript is finalized.
+1. Execute `book.py continuity` e examine os capítulos em busca de `[PESQUISA NECESSARIA: descrição]`. Confira `Pesquisa/controle_de_pesquisa.md`. Todos os itens pendentes devem ser resolvidos ou registrados com uma decisão explícita antes da finalização.
 2. Present a final verification summary listing all created files:
  - Foundation files (Characters, Worldbuilding, Synopsis, Timeline, Conflict, Style)
  - Chapter outlines and chapter titles guide
@@ -220,13 +219,13 @@ When the user asks to humanize, de-AI, remove em dashes, match their voice, or a
 
 ## Boundary Protocol (Synergy with Research Dojo)
 When operating in a project with both `book-writer` and `research-dojo` installed:
-- Treat all files generated by `research-dojo` in the `Research/` directory as factual source-of-truth reference material.
+- Treat all files generated by `research-dojo` in the `Pesquisa/` directory as factual source-of-truth reference material.
 - Do NOT adopt the adversarial, hyper-skeptical critic persona of the Dojo when drafting narrative prose or revising chapters. Preserve the narrative voice defined in the project's style guide at all times.
 - Keep the technical details focused and readable (following the style guide and, for popular science, `references/popscience_history_rules.md`) by translating dense Dojo analyses into simple visual analogies.
 
 ## Chapter Titles Guide
 
-**After chapter outlines are finalized, auto-generate a `chapter-titles-guide.md` inside the `Outlines/` directory.** No separate user approval is needed.
+**After chapter outlines are finalized, auto-generate a `chapter-titles-guide.md` inside the `Planejamento/` directory.** No separate user approval is needed.
 
 → **Full instructions and column guide:** `references/chapter_titles_guide.md`
-→ **Template:** `assets/book-memory-bank/Core/Templates/chapter_titles_guide_template.md`
+→ **Modelo:** `assets/book-memory-bank/Essencial/Modelos/modelo_guia_de_titulos.md`

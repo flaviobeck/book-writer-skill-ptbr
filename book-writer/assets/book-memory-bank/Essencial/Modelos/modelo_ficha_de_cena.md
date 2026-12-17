@@ -1,4 +1,4 @@
-# Scene Card Template
+# Modelo de ficha de cena
 
 **Purpose:** To plan scenes at the atomic level before drafting. A scene is the smallest unit of fiction — every scene must have conflict; a scene without conflict is summary, not a scene.
 
@@ -25,7 +25,7 @@ Use one card per scene. Store scene cards inside the relevant chapter outline fi
 ### Story Function
 - **What this scene advances:** {{TOKEN:Plot / Character arc / Theme / Worldbuilding — pick the primary driver}}
 - **What hook pulls into next scene:** {{TOKEN:What question or tension does this scene open or leave unresolved?}}
-- **Motifs active in this scene:** {{TOKEN:Reference themes_and_motifs.md — which symbols to weave in?}}
+- **Motivos ativos nesta cena:** {{TOKEN:Consulte temas_e_motivos.md — quais símbolos incluir?}}
 
 ### Notes
 {{TOKEN:Any specific beats, lines of dialogue, or images that must appear}}

@@ -14,7 +14,7 @@ RETIRED = [
     "equation budget", "--aspect 1.6:1",
 ]
 # The spinoff link is an example that resolves inside a user's project.
-EXAMPLE_LINKS = {"../../../book-memory-bank/Core/world_and_characters.md"}
+EXAMPLE_LINKS = {"../../../book-memory-bank/Essencial/mundo_e_personagens.md"}
 
 
 def tracked_markdown():
@@ -45,9 +45,9 @@ def main():
         if not (skill / ref).exists():
             errors.append(f"SKILL.md: missing {ref}")
 
-    active = skill / "assets/book-memory-bank/Core/activeContext.md"
-    if "## Memory Status & File Index" not in active.read_text(encoding="utf8"):
-        errors.append("activeContext.md: missing Memory Status & File Index")
+    active = skill / "assets/book-memory-bank/Essencial/contexto_atual.md"
+    if "## Estado da memória e índice de arquivos" not in active.read_text(encoding="utf8"):
+        errors.append("contexto_atual.md: falta o estado da memória e índice")
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf8")
     released = re.search(r"^## v(\d+\.\d+\.\d+)", changelog, flags=re.M).group(1)

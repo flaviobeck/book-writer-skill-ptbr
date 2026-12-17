@@ -28,9 +28,9 @@ encontradas durante a implementação.
 | Sigla | Arquivos ou área |
 |---|---|
 | **A** | [Instruções da skill](../book-writer/SKILL.md) |
-| **B** | [Ferramenta principal do livro](../book-writer/assets/book-memory-bank/Production/Scripts/book.py) |
-| **C** | Scripts de compilação: [PowerShell](../book-writer/assets/book-memory-bank/Production/Scripts/combine_chapters.ps1) e [shell](../book-writer/assets/book-memory-bank/Production/Scripts/combine_chapters.sh) |
-| **E** | Exportação: [Windows](../book-writer/assets/book-memory-bank/Production/Scripts/generate_docx.bat), [shell](../book-writer/assets/book-memory-bank/Production/Scripts/generate_docx.sh), [modelo Word](../book-writer/assets/book-memory-bank/Production/Scripts/prepare_word_template.ps1) e **B** |
+| **B** | [Ferramenta principal do livro](../book-writer/assets/book-memory-bank/Producao/Scripts/book.py) |
+| **C** | Scripts de compilação: [PowerShell](../book-writer/assets/book-memory-bank/Producao/Scripts/combine_chapters.ps1) e [shell](../book-writer/assets/book-memory-bank/Producao/Scripts/combine_chapters.sh) |
+| **E** | Exportação: [Windows](../book-writer/assets/book-memory-bank/Producao/Scripts/generate_docx.bat), [shell](../book-writer/assets/book-memory-bank/Producao/Scripts/generate_docx.sh), [modelo Word](../book-writer/assets/book-memory-bank/Producao/Scripts/prepare_word_template.ps1) e **B** |
 | **M** | [Banco de memória e modelos](../book-writer/assets/book-memory-bank) |
 | **R** | [Referências do agente](../book-writer/references) |
 | **D** | [README](../README.md), [documentação de uso](../docs) e guias em **M** |
@@ -52,8 +52,8 @@ gerados para o livro do escritor.
 | Arquivo atual no repositório | Caminho proposto no projeto do livro | Tratamento |
 |---|---|---|
 | [Banco de memória: README.md](../book-writer/assets/book-memory-bank/README.md) | `Memoria_do_Livro/LEIA-ME.md` | Traduzir a explicação da memória e sua estrutura. |
-| [Produção: README.md](../book-writer/assets/book-memory-bank/Production/README.md) | `Memoria_do_Livro/Producao/LEIA-ME.md` | Traduzir os recursos de produção e ajustar caminhos e exemplos. |
-| [Modelos: README.md](../book-writer/assets/book-memory-bank/Core/Templates/README.md) | `Memoria_do_Livro/Essencial/Modelos/LEIA-ME.md` | Traduzir a relação de modelos e seus destinos. |
+| [Produção: README.md](../book-writer/assets/book-memory-bank/Producao/LEIA-ME.md) | `Memoria_do_Livro/Producao/LEIA-ME.md` | Traduzir os recursos de produção e ajustar caminhos e exemplos. |
+| [Modelos: README.md](../book-writer/assets/book-memory-bank/Essencial/Modelos/LEIA-ME.md) | `Memoria_do_Livro/Essencial/Modelos/LEIA-ME.md` | Traduzir a relação de modelos e seus destinos. |
 
 ### Instruções e referências internas da skill
 

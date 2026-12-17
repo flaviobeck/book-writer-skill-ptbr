@@ -1,4 +1,4 @@
-# Beta Reader Feedback Log
+# Registro de leitores beta
 
 **Purpose:** To log, organize, and track feedback from beta readers chapter by chapter, and map which notes have been addressed in revision. Prevents valuable feedback from being lost or half-implemented.
 
@@ -31,7 +31,7 @@
 
 ---
 
-## Consolidated Action Items
+## Ações consolidadas
 
 *After logging all reader feedback, identify patterns (multiple readers flagging the same chapter or issue = high signal). List the top revisions to action.*
 

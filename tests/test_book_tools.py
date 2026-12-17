@@ -39,7 +39,7 @@ class Book:
         new_ledger.parent.mkdir(parents=True, exist_ok=True)
         if old_ledger.is_file():
             shutil.copyfile(old_ledger, new_ledger)
-        self.script = self.root / "Memoria_do_Livro" / "Production" / "Scripts" / "book.py"
+        self.script = self.root / "Memoria_do_Livro" / "Producao" / "Scripts" / "book.py"
 
     def chapter(self, name, text):
         (self.root / "Capitulos" / f"{name}.md").write_text(text, encoding="utf-8")

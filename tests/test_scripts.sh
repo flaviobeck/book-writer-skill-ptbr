@@ -106,16 +106,16 @@ run_combine_suite() {
     check "no byte order mark" "$(head -c 3 Manuscrito/LIVRO_COMPILADO.md | od -An -tx1 | tr -d ' ')" "436166"
 }
 
-run_combine_suite bash --strict bash Memoria_do_Livro/Production/Scripts/combine_chapters.sh
+run_combine_suite bash --strict bash Memoria_do_Livro/Producao/Scripts/combine_chapters.sh
 
 if command -v pwsh >/dev/null 2>&1; then
-    run_combine_suite powershell -Strict pwsh -NoProfile -File Memoria_do_Livro/Production/Scripts/combine_chapters.ps1
+    run_combine_suite powershell -Strict pwsh -NoProfile -File Memoria_do_Livro/Producao/Scripts/combine_chapters.ps1
 else
     echo "combine (powershell): SKIPPED, pwsh not found"
 fi
 
 echo "docx"
-GENERATE=Memoria_do_Livro/Production/Scripts/generate_docx.sh
+GENERATE=Memoria_do_Livro/Producao/Scripts/generate_docx.sh
 NO_PANDOC="$WORK/no-pandoc"
 mkdir -p "$NO_PANDOC"
 for tool in bash dirname; do ln -s "$(command -v "$tool")" "$NO_PANDOC/$tool"; done

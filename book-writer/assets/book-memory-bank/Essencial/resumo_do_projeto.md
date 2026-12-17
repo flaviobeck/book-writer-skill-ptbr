@@ -1,70 +1,70 @@
-# Project Brief
+# Resumo do projeto
 
-## Overview
-This document serves as the foundation for your book project. It defines the core concept, scope, and goals that will shape all other files in the Book Memory Bank.
+## Visão geral
+Este documento é a base do projeto. Ele define o conceito, o escopo e os objetivos que orientarão os demais arquivos da memória do livro.
 
-## Project Definition
+## Definição do projeto
 
-**Title**: [Your Book Title]
+**Título**: [Título do livro]
 
-**Working Title**: [Alternative working title if applicable]
+**Título provisório**: [Título alternativo, se houver]
 
-**Author**: [Author Name]
+**Autor**: [Nome do autor]
 
-**Genre**: [Primary Genre] with elements of [Secondary Genre]
+**Gênero**: [Gênero principal] com elementos de [gênero secundário]
 
-**Category**: [Adult/YA/Middle Grade/etc.]
+**Categoria**: [Adulto/YA/infantojuvenil/etc.]
 
-**Language**: [Código do idioma do livro e do ebook; use pt-BR por padrão]
+**Idioma**: [Código do idioma do livro e do ebook; use pt-BR por padrão]
 
-**High-Level Concept**: [1-2 sentence description of the core concept]
+**Conceito geral**: [Descrição do conceito central em uma ou duas frases]
 
-**Premise**: [Single paragraph explanation of the story premise]
+**Premissa**: [Explicação da premissa em um único parágrafo]
 
-## Project Parameters
+## Parâmetros do projeto
 
-**Target Word Count**: [Expected word count, e.g., 80,000-90,000 words]
+**Meta de palavras**: [Quantidade esperada, por exemplo 80000-90000 palavras]
 
-**Target Audience**:
-- Primary: [Main demographic]
-- Secondary: [Additional potential readers]
+**Público-alvo**:
+- Principal: [Grupo principal de leitores]
+- Secundário: [Outros leitores potenciais]
 
-**Comparable Titles**:
-1. [Book Title 1] by [Author] - [Brief note on comparison]
+**Obras comparáveis**:
+1. [Título 1], de [Autor], — [Nota breve sobre a comparação]
 2. [Book Title 2] by [Author] - [Brief note on comparison]
 3. [Book Title 3] by [Author] - [Brief note on comparison]
 
-## Core Elements
+## Elementos centrais
 
-**Central Conflict**: [Main conflict driving the story]
+**Conflito central**: [Conflito principal que move a história]
 
-**Key Themes**:
+**Temas principais**:
 1. [Theme 1]
 2. [Theme 2]
 3. [Theme 3]
 
-**Protagonist Goal**: [What the protagonist wants to achieve]
+**Objetivo do protagonista**: [O que o protagonista deseja]
 
-**Stakes**: [What happens if the protagonist fails]
+**Estacas**: [O que acontecerá se o protagonista fracassar]
 
-## Project Goals
+## Objetivos do projeto
 
-**Purpose**: [Why you're writing this book]
+**Propósito**: [Por que este livro está sendo escrito]
 
-**Reader Experience Goal**: [How you want readers to feel]
+**Experiência do leitor**: [Como se espera que o leitor se sinta]
 
-**Publication Goal**: [Traditional publishing/Self-publishing/etc.]
+**Objetivo de publicação**: [Editora tradicional/autopublicação/etc.]
 
-**Timeline**: [Estimated completion date]
+**Cronograma**: [Previsão de conclusão]
 
-## Project History
+## Histórico do projeto
 
-**Creation Date**: [When the project was started]
+**Data de criação**: [Quando o projeto começou]
 
-**Current Version**: [Version number or date]
+**Versão atual**: [Número da versão ou data]
 
-**Previous Work**: [Related previous projects if applicable]
+**Trabalho anterior**: [Projetos relacionados, se houver]
 
-## Notes
+## Observações
 
-[Any additional notes about the project that don't fit elsewhere]
+[Observações adicionais que não se encaixem em outra seção]

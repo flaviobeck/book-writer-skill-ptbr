@@ -1,54 +1,54 @@
-# Book Memory Bank
+# Banco de memória do livro
 
-This folder holds what your AI assistant needs to remember about your book between sessions. Your assistant reads and updates these files for you, so you do not need to manage them by hand.
+Esta pasta guarda o que o assistente precisa lembrar sobre o livro entre uma sessão e outra. O assistente lê e atualiza estes arquivos para você.
 
-## What's Inside
+## Estrutura
 
 ```text
-book-memory-bank/
-├── Core/
-│   ├── projectbrief.md          Concept, scope, and goals
-│   ├── story_structure.md       Themes, structure, and narrative patterns
-│   ├── world_and_characters.md  World rules and character profiles
-│   ├── continuity_ledger.md     Facts the tools can check
-│   ├── activeContext.md         Current focus and memory file index
-│   ├── progress.md              Completion tracking
-│   └── Templates/               Starting points for optional documents
-├── Style/
-│   ├── style_guide.md           Voice, tone, and formatting rules
-│   └── audit_ignore.txt         Things the prose audit should skip
-└── Production/
-    ├── AI_Generation/           Cover prompt templates
-    ├── Scripts/                 Book Tools, plus Word and EPUB export
-    └── Vale/                    Optional style rules for Vale
+Memoria_do_Livro/
+├── Essencial/
+│   ├── resumo_do_projeto.md         Conceito, escopo e objetivos
+│   ├── estrutura_da_historia.md     Temas, estrutura e padrões narrativos
+│   ├── mundo_e_personagens.md       Regras do mundo e personagens
+│   ├── registro_de_continuidade.md  Fatos verificáveis pelas ferramentas
+│   ├── contexto_atual.md            Foco atual e índice da memória
+│   ├── progresso.md                 Acompanhamento da conclusão
+│   └── Modelos/                     Pontos de partida para documentos opcionais
+├── Estilo/
+│   ├── guia_de_estilo.md            Voz, tom e formatação
+│   └── ignorar_na_auditoria.txt     Regras ou nomes ignorados pela auditoria
+└── Producao/
+    ├── Geracao_de_Imagens/          Instruções e modelos para capas
+    ├── Scripts/                     Ferramentas, Word e EPUB
+    └── Vale/                        Regras opcionais de estilo
 ```
 
-Your actual book lives outside this folder:
+Os arquivos do livro ficam fora desta pasta:
 
 ```text
-YourBook/
-├── Chapters/    Prologue.md, Chapter01.md, Interlude01.md, Epilogue.md
-├── Outlines/    Master_Outline.md and Chapter_Outlines/
-├── Research/    Research tracker and continuity reports
-├── Revisions/   Snapshots made before chapters are revised
-└── Manuscript/  Compiled book files
+SeuLivro/
+├── Capitulos/      Prologo.md, Capitulo01.md, Interludio01.md, Epilogo.md
+├── Planejamento/   Plano_Geral.md e planos de capítulos
+├── Pesquisa/       Controle de pesquisa e relatórios
+├── Revisoes/       Cópias antes das revisões
+└── Manuscrito/     Arquivos compilados e exportados
 ```
 
 ## How to Use It
 
-Talk to your assistant naturally:
+Converse com o assistente em português:
 
 ```text
-Write the outline for Chapter 1
-Write Chapter 1
-Update memory bank
-Check continuity
-Humanize Chapter 3
-Export the book
+Escreva o plano do capítulo 1
+Escreva o capítulo 1
+Atualize a memória
+Verifique a continuidade
+Revise o estilo do capítulo 3
+Exporte o livro
 ```
 
 A good rhythm is outline, review, draft, review, then update memory. Read each chapter as it is written, because early corrections are much easier than late ones.
 
 ## Exporting Your Book
 
-See [Production/README.md](Production/README.md) for the checks and for Word and EPUB export.
+Consulte [Producao/LEIA-ME.md](Producao/LEIA-ME.md) para verificações e exportação em Word e EPUB.

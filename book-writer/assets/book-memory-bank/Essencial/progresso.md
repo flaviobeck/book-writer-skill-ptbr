@@ -1,67 +1,67 @@
-# Progress
+# Progresso
 
-This document tracks the overall progress of your book project. It serves as a dashboard for monitoring completion status, identifying what's working well, and managing ongoing issues.
+Este documento acompanha a evolução geral do livro e funciona como painel de conclusão, problemas e próximos passos.
 
-## Current Status
+## Estado atual
 
-**Project Phase**: [Planning, Drafting, Revising, Editing, Publishing]
+**Fase do projeto**: [Planejamento, redação, revisão, edição, publicação]
 
-**Completion Percentage**: [Estimated overall completion percentage]
+**Percentual concluído**: [Estimativa]
 
-**Deadline Status**: [Ahead of schedule, On track, Behind schedule]
+**Situação do prazo**: [Adiantado, dentro do prazo, atrasado]
 
-**Current Milestone**: [The milestone you're currently working toward]
+**Marco atual**: [Marco que está sendo alcançado]
 
-## What Works
+## O que está funcionando
 
-**Strengths**: [Areas where the project is particularly strong]
+**Pontos fortes**:
 
-**Effective Techniques**: [Approaches that have been successful]
+**Técnicas eficazes**:
 
-**Flow Areas**: [Sections that came together easily]
+**Trechos fluidos**:
 
-**Reader Feedback**: [Positive responses from early readers]
+**Feedback dos leitores**:
 
-## What's Left to Build
+## O que falta desenvolver
 
-**Incomplete Sections**: [Chapters or components not yet complete]
+**Seções incompletas**:
 
-**Drafting Needed**: [Areas requiring initial content creation]
+**Redação necessária**:
 
-**Revision Needed**: [Areas requiring significant changes]
+**Revisão necessária**:
 
-**Polishing Needed**: [Areas requiring minor refinement]
+**Polimento necessário**:
 
-## Known Issues
+## Problemas conhecidos
 
-**Plot Problems**: [Unresolved plot holes or inconsistencies]
+**Problemas de trama**:
 
-**Character Issues**: [Character development or consistency problems]
+**Problemas de personagens**:
 
-**Structure Concerns**: [Issues with overall organization]
+**Preocupações estruturais**:
 
-**Quality Gaps**: [Areas not meeting your standards]
+**Gaps de qualidade**:
 
-## Evolution of Project Decisions
+## Evolução das decisões
 
-**Initial Concept vs. Current**: [How the project has changed from original vision]
+**Conceito inicial comparado ao atual**:
 
-**Abandoned Elements**: [Ideas you've decided to remove]
+**Elementos abandonados**:
 
-**New Directions**: [Unexpected developments in the project]
+**Novas direções**:
 
-**Lessons Learned**: [Insights gained during the writing process]
+**Aprendizados**:
 
-## Activity Log
+## Registro de atividade
 
-**Recent Activity**: [Brief summary of recent work periods]
+**Atividade recente**:
 
-**Productivity Patterns**: [When/how you've been most productive]
+**Padrões de produtividade**:
 
-**Blocking Issues**: [What has slowed or stopped progress]
+**Itens bloqueadores**:
 
-**Next Work Session**: [Plan for your next writing session]
+**Próxima sessão**:
 
-## Notes
+## Observações
 
-[Any additional progress information that doesn't fit elsewhere]
+[Informações adicionais sobre o progresso.]

@@ -1,120 +1,105 @@
-# Story Structure
+# Estrutura da história
 
-This document combines elements of story context and narrative patterns to provide a comprehensive overview of your book's structure, purpose, and storytelling approach.
+Este documento reúne contexto da história e padrões narrativos para explicar o propósito e a arquitetura do livro.
 
-## Story Purpose & Positioning
+## Propósito e posicionamento
 
-### Why This Book Exists
+**Problema ou pergunta central**:
 
-**Core Problem or Question**: [The central problem, question, or idea your book explores]
+**Por que este livro existe**:
 
-**Why It Matters**: [Why this problem/question is relevant to readers and society]
+**Por que o assunto importa**:
 
-**Unique Perspective**: [What fresh angle or insight your book brings to this topic]
+**Perspectiva única**:
 
-**Cultural Relevance**: [How the book connects to current cultural conversations]
+**Relevância cultural**:
 
-### Reader Experience
+**Emoções principais**:
 
-**Primary Emotions**: [The main emotional reactions you want to evoke]
+**Aprendizados ou impressões esperadas**:
 
-**Key Takeaways**: [What you want readers to learn or understand]
+**Promessa narrativa**:
 
-**Narrative Promise**: [The experience you're promising to deliver to readers]
+**Impacto esperado**:
 
-**Target Impact**: [How you want the book to affect readers after they finish]
+## Posicionamento
 
-### Positioning
+**Espaço pouco atendido no mercado**:
 
-**Market Gap**: [What need in the market your book fulfills]
+**Diferenciação**:
 
-**Differentiation**: [How your book differs from similar works]
+**Problema ou desejo do leitor atendido**:
 
-**Reader Problem Solved**: [What reader need or desire your book satisfies]
+**Proposta de valor**:
 
-**Value Proposition**: [Why someone should read your book versus alternatives]
+**Acessibilidade**:
 
-### Reader Considerations
+**Objeções antecipadas**:
 
-**Accessibility Factors**: [Reading level, content warnings, etc.]
+**Pontos de entrada**:
 
-**Anticipated Objections**: [Potential reader criticisms and how they're addressed]
+**Impressão final desejada**:
 
-**Entry Points**: [How new readers can engage with your work]
+## Arquitetura narrativa
 
-**Exit Points**: [The lasting impression you want to leave]
+**Tipo de estrutura**:
 
-## Narrative Architecture
+**Marcos estruturais**:
+- Abertura e incidente desencadeador
+- Primeira virada
+- Ponto médio
+- Segunda virada
+- Clímax
+- Resolução
 
-**Structure Type**: [Three-Act, Four-Part, Hero's Journey, Five-Act, etc.]
+**Arco narrativo**:
 
-**Key Structural Points**:
-- [Beginning landmark - Inciting Incident, etc.]
-- [First major turn - First Plot Point, First Pinch Point, etc.]
-- [Middle landmark - Midpoint Reversal, etc.]
-- [Second major turn - Second Plot Point, Crisis, etc.]
-- [Climactic sequence - Final Confrontation, etc.]
-- [Resolution - Denouement, etc.]
+**Arco emocional**:
 
-**Narrative Arc**: [Brief overview of the narrative progression]
+**Abordagem da resolução**:
 
-**Emotional Arc**: [How the emotional tone evolves throughout the book]
+**Organização dos capítulos**:
 
-**Resolution Approach**: [How the central conflicts are resolved (or not)]
+**Ponto de vista**:
 
-**Chapter Organization**: [How chapters are organized, average length, etc.]
+**Tratamento do tempo**:
 
-**POV Approach**: [First person, Third person limited, Multiple POV, etc.]
+## Técnicas de narrativa
 
-**Timeline Approach**: [Linear, Non-linear, Parallel timelines, etc.]
+**Dispositivos principais**:
 
-## Storytelling Techniques
+**Abordagem da exposição**:
 
-**Primary Narrative Devices**:
-- [Main device - e.g., Unreliable narrator, Frame story, etc.]
-- [Secondary device - e.g., Foreshadowing, Red herrings, etc.]
-- [Tertiary device - e.g., Dramatic irony, Symbolism, etc.]
+**Integração do passado**:
 
-**Exposition Approach**: [How information is revealed to the reader]
+**Princípios de ritmo**:
 
-**Backstory Integration**: [How character and world history is incorporated]
+**Construção das cenas**:
 
-**Pacing Principles**: [Fast vs. slow sections, tension management]
+## Escolhas estilísticas
 
-**Scene Construction**: [Typical scene structure and components]
+**Características da voz**:
 
-## Stylistic Choices
+**Densidade descritiva**:
 
-**Voice Characteristics**: [Formal/informal, poetic/straightforward, etc.]
+**Abordagem dos diálogos**:
 
-**Descriptive Density**: [Sparse vs. rich description, focal areas]
+**Tempo verbal**:
 
-**Dialogue Approach**: [Realistic vs. stylized, tag usage, etc.]
+**Recursos literários**:
 
-**Tense Choice**: [Past vs. present, consistency rules]
+## Convenções do gênero
 
-**Literary Devices**: [Metaphor, simile, alliteration usage patterns]
+**Elementos principais**:
 
-## Genre Conventions
+**Expectativas do leitor**:
 
-**Primary Genre Elements**: [Key elements included from main genre]
+**Convenções a respeitar**:
 
-**Secondary Genre Elements**: [Elements borrowed from other genres]
+**Convenções a subverter**:
 
-**Trope Usage**: [Common tropes embraced or subverted]
+**Convenções a evitar**:
 
-**Reader Expectations**: [Genre expectations honored or challenged]
+## Observações
 
-## Recurring Patterns
-
-**Motifs**: [Repeated images, concepts, or phrases]
-
-**Symbolism**: [Key symbols and their significance]
-
-**Thematic Reinforcement**: [How themes are emphasized throughout]
-
-**Character Parallels**: [Deliberate similarities/contrasts between characters]
-
-## Notes
-
-[Any additional narrative considerations that don't fit elsewhere]
+Preserve a voz do autor e a coerência temática. Atualize este documento quando uma decisão estrutural alterar o rumo da história.

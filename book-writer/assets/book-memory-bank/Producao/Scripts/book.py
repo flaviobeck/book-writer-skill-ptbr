@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Book Tools: one command for checking and exporting a book.
 
-    python3 book-memory-bank/Production/Scripts/book.py check
+    python3 Memoria_do_Livro/Producao/Scripts/book.py check
 
 Commands:
     doctor               Show what is set up and what is optional
@@ -523,7 +523,7 @@ def book_findings(results, ignores):
             names.update(DEFAULT_NAMES.findall(paragraph.text))
     for name, _ in names.most_common():
         if name.lower() not in ignores:
-            notes.append(f"'{name}' is a name AI models overuse. If you chose it, add it to audit_ignore.txt.")
+            notes.append(f"'{name}' é um nome usado em excesso por modelos de IA. Se você o escolheu, adicione-o a ignorar_na_auditoria.txt.")
     return notes
 
 
@@ -583,9 +583,9 @@ def command_audit(args):
     print(report)
     if args.save:
         RESEARCH.mkdir(exist_ok=True)
-        target = RESEARCH / "prose_audit.md"
-        write_atomic(target, "# Prose Audit\n\n```text\n" + render_audit(results, notes, baseline, True) + "\n```\n")
-        print(f"\nSaved to {target}")
+        target = RESEARCH / "auditoria_de_prosa.md"
+        write_atomic(target, "# Auditoria de prosa\n\n```text\n" + render_audit(results, notes, baseline, True) + "\n```\n")
+        print(f"\nSalvo em {target}")
     return 0
 
 
@@ -925,7 +925,6 @@ def run_combine(strict):
 def brief_field(name):
     briefs = [
         BANK / "Essencial" / "resumo_do_projeto.md",
-        BANK / "Core" / "projectbrief.md",
     ]
     brief = next((path for path in briefs if path.is_file()), None)
     if brief is None:
@@ -1006,7 +1005,7 @@ def main(argv=None):
     audit.add_argument("chapters", nargs="*", help="chapter numbers, Prologue, or Epilogue (default: all)")
     audit.add_argument("--all", action="store_true", help="show every example")
     audit.add_argument("--json", action="store_true", help="print JSON for other tools")
-    audit.add_argument("--save", action="store_true", help="save to Research/prose_audit.md")
+    audit.add_argument("--save", action="store_true", help="salvar em Pesquisa/auditoria_de_prosa.md")
     audit.set_defaults(run=command_audit)
     voice = commands.add_parser("voice", help="learn the author's style")
     voice.add_argument("files", nargs="+", help="text or Markdown files the author wrote")

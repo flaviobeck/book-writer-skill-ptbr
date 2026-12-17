@@ -1,4 +1,4 @@
-# World Gita — {{Book Title}} ({{Setting / Time Period / Genre}})
+# Guia do mundo — {{TITULO_DO_LIVRO}} ({{Cenário / período / gênero}})
 
 This document defines the technology, magic, factions, lore, and physical rules of your world. It serves as the ultimate source of truth, ensuring consistency in how the world functions, looks, and feels.
 
