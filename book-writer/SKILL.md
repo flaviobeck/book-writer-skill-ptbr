@@ -1,29 +1,21 @@
 ---
 name: book-writer
 description: |
- Assistente de escrita de livros e manutenção de memória, com português brasileiro como padrão. Use também para pedidos como:
- - "quero escrever um livro", "começar um livro" ou "criar um projeto de livro"
- - "planejar capítulos", "escrever o capítulo", "revisar o capítulo" ou "verificar continuidade"
- - "atualizar a memória do livro", "humanizar a escrita" ou "exportar o livro"
- - "escrever um livro infantil", "criar personagens" ou "criar uma obra derivada"
- Also use when tasked with:
- - Writing books, novels, fiction, non-fiction, biography, memoir, popular science, or any long-form manuscript
- - Creating characters, outlining chapters, building worlds
- - Drafting, reviewing, or revising chapters
- - Writing children's books, picture books, rhyming stories, or songs for ages 2–9
- - "initialize memory bank", "update memory bank", "start a new book", "let's start building"
- - Planning book structure (MVB, short book, full book, literary novel, picture book)
- - Checking continuity or consistency across chapters
- - Humanizing prose, removing AI-sounding patterns or em dashes, matching an author's voice, or running a cold read
- - Compiling a manuscript or exporting it to Word or EPUB
- - Writing a blurb, synopsis, query letter, or logline
- - Starting a spinoff, companion book, prequel, or side story
- - Any request involving book chapters, manuscripts, or story development
+ Assistente para planejar, escrever, revisar e exportar livros em português brasileiro, mantendo a memória do projeto entre sessões. Use para:
+ - iniciar um projeto de livro ou atualizar a memória do livro
+ - planejar capítulos, criar personagens e desenvolver universos
+ - escrever ou revisar capítulos, verificar continuidade e aprimorar a voz narrativa
+ - criar livros infantis, ilustrados, rimados ou canções para crianças de 2 a 9 anos
+ - escrever ficção, não ficção, biografias, memórias, divulgação científica ou outros manuscritos longos
+ - humanizar a prosa, remover padrões artificiais ou travessões e fazer uma leitura crítica sem contexto
+ - compilar um manuscrito ou exportar o livro para Word ou EPUB
+ - escrever textos de apresentação, sinopses, cartas de apresentação editorial ou frases de venda
+ - criar uma obra derivada, prequela ou história paralela
 
- Provides specialized guidelines to write like a master author while maintaining an automated book memory bank to preserve context across sessions. Includes children's book writing, parallel chapter workflows, and multi-genre support.
+Este projeto destina-se exclusivamente à escrita em português. Inclui orientações especializadas de escrita, memória automatizada do livro, fluxos de trabalho para capítulos e suporte a vários gêneros.
 ---
 
-# Book Writer
+# Assistente de escrita de livros
 
 ## Context Efficiency Rule
 
