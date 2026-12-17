@@ -34,8 +34,9 @@ arquivos produzidos pelas ferramentas também fazem parte da experiência.
   o repositório original. Não haverá suporte de compatibilidade ou migração
   desses projetos neste fork.
 
-Os nomes definitivos dos demais arquivos e pastas do livro serão definidos
-durante a implementação.
+Os nomes de arquivos e pastas aprovados estão registrados na
+[tabela de nomes e formatos](../tabela-nomes-ptbr.md); detalhes não especificados
+serão definidos durante a implementação.
 
 ## Consequências
 

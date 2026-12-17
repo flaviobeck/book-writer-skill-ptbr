@@ -1,20 +1,20 @@
-# Proposta de nomes e formatos em português
+# Nomes e formatos em português
 
 ## Situação
 
 Esta tabela apoia a etapa 1 do [plano do projeto](plano-projeto.md). Os nomes
-em português abaixo são **propostas para revisão**, não funcionalidades já
-implementadas. O marcador de pesquisa e a possibilidade de manter nomes e
-comandos internos em inglês estão definidos na
+propostos foram **aprovados em 17/12/2026**, mas ainda não estão implementados.
+O marcador de pesquisa e a possibilidade de manter nomes e comandos internos
+em inglês estão definidos na
 [ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md).
 
 Os caminhos da coluna “atual” descrevem a versão existente da skill. As
-propostas referem-se à documentação do repositório ou a projetos de livros
+definições referem-se à documentação do repositório ou a projetos de livros
 novos, conforme indicado em cada seção. Não está prevista compatibilidade com
 projetos da versão original.
 
-Como convenção inicial para discussão, os nomes de arquivos e pastas do livro
-são propostos sem acentos e sem espaços. Textos apresentados ao escritor,
+Os nomes definidos para arquivos e pastas do livro não usam acentos nem espaços.
+Textos apresentados ao escritor,
 incluindo títulos e mensagens, devem usar acentuação normal. Os nomes de scripts,
 comandos e argumentos internos não precisam ser traduzidos: o agente interpreta
 os pedidos do escritor e executa as ferramentas.
@@ -39,7 +39,7 @@ encontradas durante a implementação.
 ## Documentação da skill neste repositório
 
 Estes arquivos explicam a instalação e os recursos da skill; não são arquivos
-gerados para o livro do escritor. Os nomes abaixo são propostas para revisão.
+gerados para o livro do escritor.
 
 | Atual | Proposta | Função e ajustes |
 |---|---|---|
@@ -60,7 +60,7 @@ gerados para o livro do escritor. Os nomes abaixo são propostas para revisão.
 O conteúdo destes arquivos precisa ser adaptado porque orienta o agente e
 pode influenciar conversas e livros. **Não é necessário renomear seus
 arquivos internos apenas para traduzi-los**; os nomes técnicos abaixo são
-mantidos como proposta, sujeitos à verificação de referências e compatibilidade
+mantidos, sujeitos à verificação de referências e compatibilidade
 com o mecanismo de skills.
 
 | Arquivo atual | Tratamento |
@@ -157,9 +157,9 @@ ordem de leitura coerentes em **B** e **C**.
 | `README.md` do projeto do livro | `LEIA-ME.md` | Apresentação gerada para o livro. | A, R, D |
 | `BOOK_README.md` | `LEIA-ME_DO_LIVRO.md` | Alternativa quando a apresentação principal já existir e o autor não quiser substituí-la. | A, R |
 
-Ambos os nomes propostos se referem à apresentação do **livro do escritor**,
-não ao README deste repositório. A proposta ainda precisa de aprovação e exige
-revisar as instruções de substituição, os links gerados e a apresentação
+Ambos os nomes aprovados se referem à apresentação do **livro do escritor**,
+não ao README deste repositório. A implementação exige revisar as instruções
+de substituição, os links gerados e a apresentação
 automática em plataformas como o GitHub.
 
 ## Arquivos da memória do livro
@@ -210,9 +210,7 @@ seus nomes e referências revisados conforme a convenção aprovada.
 ## Ferramentas copiadas para o projeto
 
 Os nomes dos scripts e arquivos internos de configuração podem ser mantidos em
-inglês. Os caminhos propostos são relativos a `Memoria_do_Livro/Producao/`;
-a pasta principal da memória e sua pasta de produção continuam sendo propostas
-para revisão.
+inglês. Os caminhos definidos são relativos a `Memoria_do_Livro/Producao/`.
 
 | Atual | Proposta | Envolvidos |
 |---|---|---|
@@ -230,7 +228,7 @@ rótulos decorativos.
 | Atual | Proposta | Uso e envolvidos |
 |---|---|---|
 | `**Title**`, `**Author**`, `**Language**` em `projectbrief.md` | `**Título**`, `**Autor**`, `**Idioma**` | **B** lê esses campos para metadados do EPUB; alinhar **M**, **A**, **R** e **T**. |
-| Idioma ausente: `en` | Idioma ausente: `pt-BR` | Padrão proposto para EPUB; manter o idioma explicitamente escolhido pelo autor. **B**, **M**, **R**, **D**, **T**. |
+| Idioma ausente: `en` | Idioma ausente: `pt-BR` | Padrão para EPUB; manter o idioma explicitamente escolhido pelo autor. **B**, **M**, **R**, **D**, **T**. |
 | `## Memory Status & File Index` | `## Estado da memória e índice de arquivos` | O agente usa o índice e **T** verifica o título; alinhar **M**, **A** e **R**. |
 | Seção `Characters`: `Name`, `Aliases`, `Dies In`, `Notes` | `Personagens`: `Nome`, `Apelidos`, `Morre no capítulo`, `Observações` | Registro de continuidade; **B** lê seções e colunas literalmente. Alinhar **M**, **A**, **R** e **T**. |
 | Seção `Promises`: `Promise`, `Keywords`, `Planted In`, `Pays Off In`, `Notes` | `Promessas`: `Promessa`, `Palavras-chave`, `Introduzida no capítulo`, `Resolvida no capítulo`, `Observações` | Verificação de introdução e resolução; **B**, **M**, **A**, **R**, **T**. |
@@ -238,8 +236,8 @@ rótulos decorativos.
 | Seção `Facts`: `Subject`, `Attribute`, `Value`, `Since` | `Fatos`: `Sujeito`, `Atributo`, `Valor`, `Desde o capítulo` | Verificação de fatos e cronologia; **B**, **M**, **A**, **R**, **T**. |
 | Valores de atributos e cores em inglês, como `eyes`, `hair` e `green` | Valores em português, como `olhos`, `cabelo` e `verde` | A detecção atual depende de palavras inglesas; adaptar também reconhecimento de acentos e variações. **B**, **M**, **T**. |
 | `[NEED RESEARCH: descrição]` | `[PESQUISA NECESSARIA: descrição]` | Marcador **já decidido**; **B** e **C** o verificam, inclusive no bloqueio da exportação final. Alinhar **A**, **M**, **R**, **D**, **E** e **T**. |
-| `[FICTION]` | `[FICCAO]` | Marcação de elementos fictícios; proposta a alinhar em **A**, **M**, **R** e **D**. |
-| `[SPINOFF ADDITION]` | `[ADICAO A OBRA DERIVADA]` | Marcação de adições a uma obra derivada; proposta a alinhar em **R**. |
+| `[FICTION]` | `[FICCAO]` | Marcação de elementos fictícios; alinhar em **A**, **M**, **R** e **D**. |
+| `[SPINOFF ADDITION]` | `[ADICAO A OBRA DERIVADA]` | Marcação de adições a uma obra derivada; alinhar em **R**. |
 | `{{TOKEN:...}}` e demais campos entre chaves dos modelos | Traduzir descrições destinadas ao escritor; identificadores internos podem ser mantidos. | Revisar preenchimento e remoção em **A**, **M** e **R**. |
 
 Os nomes de colunas devem ser testados como parte do formato completo das
@@ -268,13 +266,11 @@ isso pode ser feito pelo agente ou pela própria ferramenta. Identificadores
 internos não precisam ser traduzidos, mas itens que o escritor deva preencher
 ou interpretar precisam ser tratados na experiência em português.
 
-## Critérios para aprovação e implementação
+## Critérios para implementação
 
-1. Revisar as propostas com o responsável pelo projeto, inclusive a convenção
-   de acentos e os nomes de arquivos e pastas do livro.
-2. Atualizar criação, leitura, referências, documentação e testes de cada
+1. Atualizar criação, leitura, referências, documentação e testes de cada
    formato em conjunto; não manter nomes antigos por compatibilidade.
-3. Testar capítulos fora de ordem, duplicatas, cópias antigas, pesquisa
+2. Testar capítulos fora de ordem, duplicatas, cópias antigas, pesquisa
    pendente, rascunho, exportação e metadados do EPUB.
-4. Testar os campos traduzidos do registro de continuidade com dados em
+3. Testar os campos traduzidos do registro de continuidade com dados em
    português e preservar os arquivos do autor em caso de falha.

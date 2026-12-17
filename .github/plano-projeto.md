@@ -39,8 +39,8 @@ alteração da licença, dos créditos ou do histórico original.
 
 ### 1. Definir o padrão da experiência — prioridade alta
 
-- Definir nomes em português para pastas, arquivos e campos do livro usados
-  pelo escritor.
+- Nomes em português para pastas, arquivos e campos do livro aprovados em
+  17/12/2026; consultar a [tabela de nomes e formatos](tabela-nomes-ptbr.md).
 - Estabelecer o português brasileiro como padrão, respeitando as escolhas do
   autor.
 - Identificar onde cada nome é criado, lido ou exibido, para coordenar as
