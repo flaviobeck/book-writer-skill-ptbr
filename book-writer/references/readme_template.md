@@ -1,6 +1,6 @@
-# README Template — Book Writer Skill
+# Modelo de apresentação do livro
 
-This template is used by the AI to generate a `README.md` in the user's book project root immediately after initialization.
+Este modelo serve para gerar `LEIA-ME.md` na raiz do projeto do livro após a inicialização.
 
 **Instructions for the AI:**
 1. Read all `{{TOKEN}}` placeholders below
@@ -8,13 +8,13 @@ This template is used by the AI to generate a `README.md` in the user's book pro
 3. Delete any section whose data is entirely TBD (except the Progress and Status sections — always include those)
 4. If GitHub visibility is `none`, remove the badges block entirely
 5. If GitHub visibility is `private`, keep badges but use `#` as the URL and add the note below the badges
-6. Write the completed README to `README.md` in the project root. If that file already exists, ask before replacing it. If the author declines, save it as `BOOK_README.md`
-7. After writing, do NOT ask the user to review it unless they ask — it is a living document they can edit anytime
+6. Salve o resultado como `LEIA-ME.md` na raiz do projeto. Se já existir, pergunte antes de substituir; se o autor não quiser, use `LEIA-ME_DO_LIVRO.md`.
+7. Não peça que o autor revise o arquivo, a menos que ele solicite. O documento pode ser editado a qualquer momento.
 
 ---
 
 <!-- ============================================================ -->
-<!-- BEGIN README TEMPLATE — everything below goes into README.md -->
+<!-- INÍCIO DO MODELO — o conteúdo abaixo será salvo em LEIA-ME.md -->
 <!-- ============================================================ -->
 
 <div align="center">
@@ -68,14 +68,15 @@ Remove this table entirely if scope is TBD -->
 {{PROJECT_ROOT_NAME}}/
 ├── Capitulos/ # Capítulos do livro
 ├── Planejamento/
-│ └── Master_Outline.md # Estrutura da história e anotações dos capítulos
+│ ├── Plano_Geral.md # Estrutura da história
+│ └── Capitulos/ # Planos dos capítulos
 ├── Pesquisa/ # Controle de pesquisa e relatórios de continuidade
 ├── Revisoes/ # Cópias anteriores às revisões
 ├── Manuscrito/ # Livro compilado
-├── book-memory-bank/ # Memória do livro
+├── Memoria_do_Livro/ # Memória do livro
 │ ├── Essencial/ # Resumo do projeto, estrutura, personagens e progresso
 │ └── Estilo/ # Guia de estilo e convenções de voz
-└── .agents/ # Configuração da skill e do agente
+└── LEIA-ME.md # Apresentação deste livro
 ```
 
 ---
@@ -165,7 +166,7 @@ conforme o projeto avança.
 | `{{BOOK_TAGLINE}}` | AI generates from premise; 8–12 words |
 | `{{REPO_URL}}` | Forge Step 8; use `#` if private, omit block if no GitHub |
 | `{{CHAPTER_COUNT}}` | Start at 0; update on each chapter write |
-| `{{CHAPTERS_DIR}}` | `Chapters` (default) |
+| `{{CHAPTERS_DIR}}` | `Capitulos` (padrão) |
 | `{{GENRE_BADGE}}` | URL-encoded genre string (e.g., `historical%20fiction`) |
 | `{{PREMISE_PARAGRAPH}}` | Forge Step 4; expand to 2–3 sentences |
 | `{{OPENING_QUOTE}}` | Optional; from user's draft or AI-suggested; remove block if none |

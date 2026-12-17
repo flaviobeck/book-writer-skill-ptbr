@@ -16,7 +16,7 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 - `"help me write a book"`
 - `"new book project"`
 
-**If the memory bank Core files already exist → skip the Forge entirely.** The user has already onboarded. Just read the memory bank and assist.
+**Se os arquivos essenciais de `Memoria_do_Livro` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
 
 ---
 
@@ -68,7 +68,7 @@ If the user says anything like:
 → **Immediately initialize with defaults and skip all Forge questions.**
 
 **Before leaving this step on either fast track:** if the request or provided material involves real historical figures, real events, or a real era, apply **Historical Genre Features** (see below) and record it in the project brief. Skipping questions never skips these rules.
-Record the selected ebook language in the project brief's `Language` field;
+Record the selected ebook language in the project brief's `Idioma` field;
 when none was selected, use `pt-BR` even on the fast track.
 
 ---
@@ -221,7 +221,7 @@ language. If the language is already clear, do not ask again. Otherwise ask:
 
 Accept the answer or "pular"; skipping keeps Brazilian Portuguese as the
 default. Record the ebook language code as `pt-BR` in the project brief's
-`Language` field unless the author selected another language. If appropriate
+`Idioma` field unless the author selected another language. If appropriate
 and not already specified, ask separately:
 
 > "Você gostaria de usar alguma variedade regional ou outro idioma nas falas?"
@@ -283,7 +283,7 @@ GitHub: [público, privado ou não informado]
 Está pronto para começar ou deseja ajustar algo?
 ```
 
-On approval → run Workflow 1 initialization (copy memory bank, fill Core files, generate README.md).
+Com a aprovação, execute o fluxo de inicialização: copie a memória, preencha os arquivos essenciais e gere `LEIA-ME.md`.
 
 ---
 
@@ -324,7 +324,7 @@ The AI applies the correct form of address based on where the narrative currentl
 - If writing about Pratap Singh before 1572: *Pratap Singh* or *Kunwar Pratap*
 - If writing about him after 1572: *Maharana Pratap*
 
-**Recording in memory bank:** When a new historical figure is added to `world_and_characters.md`, always include a `Title Timeline` section:
+**Recording in memory bank:** When a new historical figure is added to `mundo_e_personagens.md`, always include a `Title Timeline` section:
 ```
 ### [Figure Name]
 - Birth name: ...

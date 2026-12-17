@@ -27,12 +27,12 @@ Prose drafting of sequential novel chapters is **inherently stateful and sequent
 
 ## Parallel Chapter Outlining & Scene-Cards
 
-Since outlining follows a top-down structure derived from `Master_Outline.md`, outlining multiple chapters can be safely performed in parallel.
+Since outlining follows a top-down structure derived from `Planejamento/Plano_Geral.md`, outlining multiple chapters can be safely performed in parallel.
 
 ### Workflow
 1. Approve `Planejamento/Plano_Geral.md`.
 2. Launch one background agent per chapter to write detailed scene cards and chapter-level outlines.
-3. Save output to `Planejamento/Capitulos/Chapter[NN]_Outline.md`.
+3. Save output to `Planejamento/Capitulos/Capitulo[NN]_Plano.md`.
 
 ---
 
@@ -42,7 +42,7 @@ Review and revision passes look for specific patterns (grammar, pacing, voice, s
 
 ### Workflow
 1. Verify all target chapters have completed drafts in `Capitulos/`.
-2. Copy each target and the files immediately before and after it in reading order (Prologue, chapters, Interludes, Epilogue) to a new `Revisoes/<YYYY-MM-DD_HHMMSS>/` folder. If that folder exists, add `-2`, `-3`, and so on. This is both the backup and the stable copy for continuity.
+2. Copy each target and the files immediately before and after it in reading order (`Prologo.md`, chapters, `InterludioNN.md`, `Epilogo.md`) to a new `Revisoes/<YYYY-MM-DD_HHMMSS>/` folder. If that folder exists, add `-2`, `-3`, and so on. This is both the backup and the stable copy for continuity.
 3. Launch one background task per chapter. Each task edits only its own chapter.
 4. Once all review tasks finish, run a **Sequential Continuity Check** across the whole set.
 
@@ -56,8 +56,8 @@ TASK: Review and gently refine Chapter [N] draft.
 EXPECTED OUTCOME: Improved draft preserving author's style, intent, and emotional subtlety.
 
 REQUIRED CONTEXT FILES TO READ:
-- Capitulos/Chapter[NN].md (current draft)
-- Planejamento/Capitulos/Chapter[NN]_Outline.md (original plan)
+- Capitulos/Capitulo[NN].md (current draft)
+- Planejamento/Capitulos/Capitulo[NN]_Plano.md (original plan)
 - Revisoes/<snapshot>/<previous file in reading order> (if any, for backward continuity)
 - Revisoes/<snapshot>/<next file in reading order> (if any, for forward continuity)
 - Memoria_do_Livro/Estilo/guia_de_estilo.md (voz e tom)
@@ -77,7 +77,7 @@ REVISION PRINCIPLES:
 
 MUST DO: Cross-check with outline, prior/next chapters, and context files.
 MUST NOT: Introduce new scenes, events, or characters. Resolve future conflicts.
-OUTPUT: Save refined draft to Capitulos/Chapter[NN].md. Do not edit any other chapter.
+OUTPUT: Save refined draft to Capitulos/Capitulo[NN].md. Do not edit any other chapter.
 ```
 
 ---
@@ -86,7 +86,7 @@ OUTPUT: Save refined draft to Capitulos/Chapter[NN].md. Do not edit any other ch
 
 For prose writing, chapters must be drafted one by one:
 1. **Prepare Context:** Read the memory bank files, the approved Chapter N-1 prose, and the outline for Chapter N.
-2. **Draft Prose:** Write Chapter N and save to `Capitulos/Chapter[NN].md`.
+2. **Draft Prose:** Write Chapter N and save to `Capitulos/Capitulo[NN].md`.
 3. **Execute Memory Update:** Run the Memory Updating Protocol to record character additions, plot turns, and timeline events in the memory bank files.
 4. **Context Carryover:** Move to Chapter N+1 using the updated memory files and Chapter N's final prose.
 

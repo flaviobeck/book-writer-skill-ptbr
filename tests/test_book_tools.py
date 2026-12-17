@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests Book Tools against throwaway book projects. Uses only the standard library."""
 
+import base64
 import json
 import os
 import shutil
@@ -34,11 +35,6 @@ class Book:
         self.root = Path(tempfile.mkdtemp())
         (self.root / "Capitulos").mkdir()
         shutil.copytree(BANK, self.root / "Memoria_do_Livro")
-        old_ledger = self.root / "Memoria_do_Livro" / "Core" / "continuity_ledger.md"
-        new_ledger = self.root / "Memoria_do_Livro" / "Essencial" / "registro_de_continuidade.md"
-        new_ledger.parent.mkdir(parents=True, exist_ok=True)
-        if old_ledger.is_file():
-            shutil.copyfile(old_ledger, new_ledger)
         self.script = self.root / "Memoria_do_Livro" / "Producao" / "Scripts" / "book.py"
 
     def chapter(self, name, text):
@@ -69,54 +65,54 @@ class Base(unittest.TestCase):
 
 class AuditTests(Base):
     def test_clean_prose_has_no_fix_items(self):
-        self.book.chapter("Chapter01", "# One\n\n" + CLEAN * 4)
+        self.book.chapter("Capitulo01", "# One\n\n" + CLEAN * 4)
         data = json.loads(self.book.run("audit", "--json").stdout)
         levels = [finding["level"] for finding in data["chapters"][0]["findings"]]
         self.assertNotIn("FIX", levels)
 
     def test_finds_ai_patterns(self):
-        self.book.chapter("Chapter01", "# One\n\n" + SLOP)
+        self.book.chapter("Capitulo01", "# One\n\n" + SLOP)
         found = self.book.rules()
         for rule in ("em_dash", "beat_cliche", "silence_cliche", "explained_subtext", "theme_statement",
                      "label_on_cue", "ai_vocabulary", "chatbot"):
             self.assertIn(rule, found)
 
     def test_audit_never_changes_chapter(self):
-        self.book.chapter("Chapter01", SLOP)
-        path = self.book.root / "Capitulos" / "Chapter01.md"
+        self.book.chapter("Capitulo01", SLOP)
+        path = self.book.root / "Capitulos" / "Capitulo01.md"
         before = path.read_bytes()
         self.book.run("check")
         self.book.run("audit", "--save")
         self.assertEqual(before, path.read_bytes())
 
     def test_interrupted_dialogue_dash_is_allowed(self):
-        self.book.chapter("Chapter01", CLEAN * 2 + '\n\n"I never said I was going to—"\n\n"Stop," he said.\n')
+        self.book.chapter("Capitulo01", CLEAN * 2 + '\n\n"I never said I was going to—"\n\n"Stop," he said.\n')
         found = self.book.rules()
         self.assertNotIn("dialogue_dash", found)
         self.assertNotIn("em_dash", found)
 
     def test_dialogue_voice_not_flagged_as_narration(self):
-        self.book.chapter("Chapter01", CLEAN * 2 + '\n\n"This intricate tapestry is pivotal," the consultant said.\n')
+        self.book.chapter("Capitulo01", CLEAN * 2 + '\n\n"This intricate tapestry is pivotal," the consultant said.\n')
         self.assertNotIn("ai_vocabulary", self.book.rules())
 
     def test_scene_break_and_code_are_not_em_dashes(self):
-        self.book.chapter("Chapter01", CLEAN + "\n\n---\n\n" + CLEAN + "\n\n```\nthis — is code\n```\n")
+        self.book.chapter("Capitulo01", CLEAN + "\n\n---\n\n" + CLEAN + "\n\n```\nthis — is code\n```\n")
         self.assertNotIn("em_dash", self.book.rules())
 
     def test_nested_code_fence_is_not_prose(self):
-        self.book.chapter("Chapter01", CLEAN + "\n\n~~~~\n~~~\nthis — is code\n~~~~\n\n" + CLEAN)
+        self.book.chapter("Capitulo01", CLEAN + "\n\n~~~~\n~~~\nthis — is code\n~~~~\n\n" + CLEAN)
         self.assertNotIn("em_dash", self.book.rules())
-        self.book.chapter("Chapter01", CLEAN + "\n\n~~~~\ncode\n~~~~\n\nThe door — open — waited.\n")
+        self.book.chapter("Capitulo01", CLEAN + "\n\n~~~~\ncode\n~~~~\n\nThe door — open — waited.\n")
         self.assertIn("em_dash", self.book.rules())
 
     def test_wisdom_closer_only_at_scene_end(self):
-        self.book.chapter("Chapter01", CLEAN + "It would have to be enough.\n\n---\n\n" + CLEAN)
+        self.book.chapter("Capitulo01", CLEAN + "It would have to be enough.\n\n---\n\n" + CLEAN)
         self.assertIn("wisdom_closer", self.book.rules())
 
     def test_author_baseline_protects_their_dashes(self):
         sample = self.book.root / "sample.md"
         sample.write_text(("He ran — fast — to the door and knocked. " + CLEAN) * 12, encoding="utf-8")
-        self.book.chapter("Chapter01", ("He ran — fast — to the door and knocked. " + CLEAN) * 4)
+        self.book.chapter("Capitulo01", ("He ran — fast — to the door and knocked. " + CLEAN) * 4)
         self.assertIn("em_dash", self.book.rules())
         self.assertEqual(self.book.run("voice", "sample.md").returncode, 0)
         self.assertNotIn("em_dash", self.book.rules())
@@ -128,20 +124,20 @@ class AuditTests(Base):
         self.assertNotIn("Traceback", result.stderr)
 
     def test_ignore_file(self):
-        self.book.chapter("Chapter01", SLOP)
+        self.book.chapter("Capitulo01", SLOP)
         ignore = self.book.root / "Memoria_do_Livro" / "Estilo" / "ignorar_na_auditoria.txt"
         ignore.parent.mkdir(parents=True, exist_ok=True)
         ignore.write_text("em_dash\n", encoding="utf-8")
         self.assertNotIn("em_dash", self.book.rules())
 
     def test_select_single_chapter(self):
-        self.book.chapter("Chapter01", CLEAN)
-        self.book.chapter("Chapter02", SLOP)
+        self.book.chapter("Capitulo01", CLEAN)
+        self.book.chapter("Capitulo02", SLOP)
         self.assertFalse(self.book.rules("1"))
         self.assertTrue(self.book.rules("2"))
 
     def test_unknown_chapter_is_friendly(self):
-        self.book.chapter("Chapter01", CLEAN)
+        self.book.chapter("Capitulo01", CLEAN)
         result = self.book.run("audit", "9")
         self.assertEqual(result.returncode, 1)
         self.assertIn("Não foi possível encontrar", result.stderr)
@@ -155,7 +151,7 @@ class AuditTests(Base):
     def test_repeated_phrase_across_chapters(self):
         openings = ("The ferry docked late.", "Snow closed the pass.", "Her cousin sold the boat.")
         for number, opening in enumerate(openings, 1):
-            self.book.chapter(f"Chapter0{number}", f"{opening} Then the scar through his eyebrow caught the lamp.")
+            self.book.chapter(f"Capitulo0{number}", f"{opening} Then the scar through his eyebrow caught the lamp.")
         self.assertIn("eyebrow", self.book.run("audit").stdout)
 
 
@@ -195,9 +191,9 @@ LEDGER = """# Ledger
 class ContinuityTests(Base):
     def test_finds_contradictions(self):
         self.book.ledger(LEDGER)
-        self.book.chapter("Chapter01", "Jussi knew the will was forged. His letter sat on the table. Jusi waved.")
-        self.book.chapter("Chapter02", "Jussi rubbed his blue eyes.")
-        self.book.chapter("Chapter03", "Anneli walked into the room holding the brass key.")
+        self.book.chapter("Capitulo01", "Jussi knew the will was forged. His letter sat on the table. Jusi waved.")
+        self.book.chapter("Capitulo02", "Jussi rubbed his blue eyes.")
+        self.book.chapter("Capitulo03", "Anneli walked into the room holding the brass key.")
         result = self.book.run("continuity")
         self.assertEqual(result.returncode, 1)
         for text in ("appears after dying", "before it is planted", "before learning", "should be green",
@@ -205,7 +201,7 @@ class ContinuityTests(Base):
             self.assertIn(text, result.stdout)
 
     def test_template_ledger_is_quiet(self):
-        self.book.chapter("Chapter01", CLEAN)
+        self.book.chapter("Capitulo01", CLEAN)
         result = self.book.run("continuity")
         self.assertEqual(result.returncode, 0)
         self.assertIn("concorda", result.stdout)
@@ -213,8 +209,8 @@ class ContinuityTests(Base):
     def test_fact_can_change_over_time(self):
         self.book.ledger("## Facts\n\n| Subject | Attribute | Value | Since |\n|---|---|---|---|\n"
                          "| Jussi | hair | black | |\n| Jussi | hair | white | Ch 2 |\n")
-        self.book.chapter("Chapter01", "Jussi pushed back his black hair.")
-        self.book.chapter("Chapter02", "Jussi pushed back his white hair.")
+        self.book.chapter("Capitulo01", "Jussi pushed back his black hair.")
+        self.book.chapter("Capitulo02", "Jussi pushed back his white hair.")
         result = self.book.run("continuity")
         self.assertEqual(result.returncode, 0)
         self.assertNotIn("should be", result.stdout)
@@ -223,11 +219,16 @@ class ContinuityTests(Base):
 @unittest.skipUnless(shutil.which("pandoc"), "pandoc not found")
 class ExportTests(Base):
     def test_epub_and_docx(self):
-        self.book.chapter("Prologue", "# Prologue\n\n" + CLEAN)
-        self.book.chapter("Chapter01", "# One\n\n" + CLEAN)
+        self.book.chapter("Prologo", "# Prologue\n\n" + CLEAN)
+        self.book.chapter("Capitulo01", "# One\n\n" + CLEAN)
         brief = self.book.root / "Memoria_do_Livro" / "Essencial" / "resumo_do_projeto.md"
         brief.parent.mkdir(parents=True, exist_ok=True)
         brief.write_text("**Título**: The Harbor\n\n**Autor**: A. Writer\n\n**Idioma**: pt-BR\n", encoding="utf-8")
+        cover = self.book.root / "Manuscrito" / "capa.png"
+        cover.parent.mkdir(parents=True, exist_ok=True)
+        cover.write_bytes(base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwj8AAAAASUVORK5CYII="
+        ))
         result = self.book.run("export", "all")
         self.assertEqual(result.returncode, 0, result.stderr)
         manuscript = self.book.root / "Manuscrito"
@@ -235,12 +236,28 @@ class ExportTests(Base):
         with zipfile.ZipFile(manuscript / "LIVRO.epub") as archive:
             opf = next(name for name in archive.namelist() if name.endswith(".opf"))
             metadata = archive.read(opf).decode("utf-8")
+            self.assertIn("EPUB/text/cover.xhtml", archive.namelist())
+            self.assertTrue(any(name.startswith("EPUB/media/") and name.endswith(".png")
+                                for name in archive.namelist()))
         self.assertIn("The Harbor", metadata)
         self.assertIn("A. Writer", metadata)
+        self.assertIn("pt-BR", metadata)
+
+        brief.write_text("**Title**: Legacy title\n\n**Author**: Legacy author\n\n**Language**: en\n",
+                         encoding="utf-8")
+        result = self.book.run("export", "epub")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(manuscript / "LIVRO.epub") as archive:
+            opf = next(name for name in archive.namelist() if name.endswith(".opf"))
+            metadata = archive.read(opf).decode("utf-8")
+        self.assertIn(self.book.root.name, metadata)
+        self.assertIn("pt-BR", metadata)
+        self.assertNotIn("Legacy title", metadata)
+        self.assertNotIn("Legacy author", metadata)
         self.assertEqual([p.name for p in manuscript.iterdir() if p.name.startswith(".")], [])
 
     def test_flags_block_final_but_not_draft(self):
-        self.book.chapter("Chapter01", CLEAN + "[PESQUISA NECESSARIA: data]")
+        self.book.chapter("Capitulo01", CLEAN + "[PESQUISA NECESSARIA: data]")
         manuscript = self.book.root / "Manuscrito"
         manuscript.mkdir()
         (manuscript / "LIVRO.epub").write_text("PREVIOUS", encoding="utf-8")
@@ -259,7 +276,7 @@ class MiscTests(Base):
         self.assertIn("Optional tools", result.stdout)
 
     def test_export_without_pandoc_is_friendly(self):
-        self.book.chapter("Chapter01", CLEAN)
+        self.book.chapter("Capitulo01", CLEAN)
         env = dict(os.environ, PATH="")
         result = subprocess.run([sys.executable, str(self.book.script), "export"], text=True, encoding="utf-8",
                                 capture_output=True, env=env, check=False)

@@ -1,14 +1,14 @@
 # Combine chapter files into Manuscrito\LIVRO_COMPILADO.md.
 #
 # Reading order: Prologue, Chapter 1..N (InterludeN follows ChapterN), Epilogue.
-# Names may use spaces, underscores, or hyphens: Chapter01.md, chapter-1.md,
-# "Chapter 1 - The Road.md". Old copies such as Chapter01_old.md are skipped.
+# Names may use spaces, underscores, or hyphens: Capitulo01.md, capitulo-1.md,
+# "Capitulo 1 - A Estrada.md". Old copies such as Capitulo01_antigo.md are skipped.
 #
 # Usage: combine_chapters.ps1 [-Strict]
 #   -Strict  Stop if any chapter still contains a [PESQUISA NECESSARIA] flag.
 #
 # Exit codes: 0 success, 1 assembly error, 3 open research flags.
-# The previous COMBINED.md is only replaced after a complete, successful build.
+# The previous LIVRO_COMPILADO.md is only replaced after a complete, successful build.
 
 param([switch]$Strict)
 

@@ -113,7 +113,7 @@ Portuguese text and do not claim it catches every inconsistency.
 ### 1. Initialization: Starting a New Book Project
 When the user asks to start a new book project or "initialize the memory bank", follow these steps:
 
-0. **Run The Story Forge.** Read `references/story_forge.md` in full and follow its instructions. Ask questions one at a time to gather book details. Every question is skippable. If the memory bank Core files already exist, skip this step entirely — just read the memory bank and assist.
+0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Faça uma pergunta por vez; todas podem ser puladas. Se os arquivos essenciais de `Memoria_do_Livro` já existirem, pule esta etapa e consulte a memória.
 0a. **Offer companion skills once, after the genre is known.** Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
    - For narrative non-fiction, popular science, biography, or history, offer `research-dojo` if it is missing:
      > *"A skill `research-dojo` pode ajudar a verificar datas e detalhes de artigos científicos para este livro. Você quer que eu a instale?"*
@@ -128,14 +128,14 @@ When the user asks to start a new book project or "initialize the memory bank", 
 4. Use `references/character_worldbuilding_tables.md` para perfis estruturados e tabelas do mundo. Ofereça criar `arcos_dos_personagens.md`, `temas_e_motivos.md` ou `guia_do_mundo.md` usando os modelos em `assets/book-memory-bank/Essencial/Modelos/`.
 5. **Ofereça o planejamento de ritmo.** Pergunte se o usuário deseja planejar a curva estrutural usando `Essencial/Modelos/modelo_planejamento_de_ritmo.md`. Salve o resultado como `Essencial/planejamento_de_ritmo.md`.
 6. Registre esses elementos nos arquivos Markdown em `Memoria_do_Livro/Essencial/` e `Memoria_do_Livro/Estilo/`.
-7. **Generate the project README.** Read `references/readme_template.md`, fill all `{{TOKEN}}` placeholders using answers from The Story Forge and the newly written memory bank files, and write the completed file as `README.md` in the project root. If `README.md` already exists, ask before replacing it. If the author declines, save the new file as `BOOK_README.md`. Do not otherwise ask the user to review it.
+7. **Gere a apresentação do livro.** Leia `references/readme_template.md`, preencha os campos `{{TOKEN}}` com as respostas do Story Forge e os arquivos da memória e salve como `LEIA-ME.md` na raiz do projeto. Se o arquivo já existir, pergunte antes de substituí-lo; se o autor não quiser, salve como `LEIA-ME_DO_LIVRO.md`. Não peça uma revisão adicional, a menos que o autor solicite.
 
 ### 2. Writing & Outlining
 When the user asks to outline or write chapters:
 1. **Initialize the Smart-Reading Protocol:** 
    - Leia `Memoria_do_Livro/Essencial/contexto_atual.md` e verifique recursos auxiliares conforme o fluxo de inicialização.
    - **Dojo Synergy:** Se `research-dojo` estiver instalado, examine `Pesquisa/` e registre a integração no contexto atual.
-   - Use the `Memory Status & File Index` in `activeContext.md` and the task loading table in `references/book_memory_protocol.md` to decide which other files to load.
+   - Use o índice de arquivos em `Memoria_do_Livro/Essencial/contexto_atual.md` e a tabela de leitura em `references/book_memory_protocol.md` para decidir quais arquivos consultar.
 2. Adopt the instructions in `references/author_rules.md` for generating high-quality narrative prose, realistic dialogue, and engaging scenes.
 3. Consult `references/chapter_craft.md` for chapter structure templates, opening/closing formulas, and engagement techniques appropriate to the book type.
 4. **For children's books (ages 2–9):** Also consult `references/childrens_book_craft.md` for age-appropriate vocabulary, rhyming/meter, illustration notes, and educational integration.
@@ -160,7 +160,7 @@ Maintaining the Book Memory Bank is essential for consistency. You must seamless
 
 ### 5. Chapter Review & Revision
 When the user asks to review, revise, or polish a chapter:
-1. Read the chapter draft, its outline, the files before and after it in reading order (for continuity), `activeContext.md`, the style guide, and `world_and_characters.md`.
+1. Leia o rascunho do capítulo, seu plano, os arquivos imediatamente anterior e posterior na ordem de leitura, `Memoria_do_Livro/Essencial/contexto_atual.md`, `guia_de_estilo.md` e `mundo_e_personagens.md`.
 2. Consult `references/revision_checklist.md` for the quality gates and review focus areas. For Portuguese, review the prose in context without relying on the English-oriented audit; for English, run `book.py audit <chapter>`.
 3. **If reviewing Chapter 1**, also load `references/opening_chapter_checklist.md` and run its additional gates.
 4. Conduct a **Scene Tension Map** analysis to ensure proper structural pacing.
@@ -202,10 +202,10 @@ When the user mentions "spinoff", "companion book", "same world, different story
 1. **Read `references/spinoff_guide.md` in full** before doing anything else.
 2. Run the **Spinoff Forge** — the lightweight onboarding conversation defined in that file. Ask one question at a time; everything is skippable.
 3. After approval, **initialize the spinoff directory structure** inside the parent project root:
- - Create `<spinoff-name>/book-memory-bank/` with Core and Style subdirectories
+ - Crie `<nome-da-obra-derivada>/Memoria_do_Livro/` com as pastas `Essencial/` e `Estilo/`.
  - Set up memory bank files per the reference-based Inheritance Model in `references/spinoff_guide.md`
- - Link shared characters and world sections from the parent's `world_and_characters.md` using relative Markdown links, rather than duplicating the entire content blocks.
-4. At the start of every subsequent spinoff session, read the spinoff's memory bank files and resolve/read any referenced sections of the parent's `world_and_characters.md` as needed.
+ - Link shared characters and world sections from the parent's `mundo_e_personagens.md` using relative Markdown links, rather than duplicating the entire content blocks.
+4. At the start of every subsequent spinoff session, read the spinoff's memory bank files and resolve/read any referenced sections of the parent's `mundo_e_personagens.md` as needed.
 5. After every spinoff chapter, run the **Cross-Reference Protocol** to flag potential canon conflicts before saving.
 
 ### 10. Humanizing & Voice
@@ -225,7 +225,7 @@ When operating in a project with both `book-writer` and `research-dojo` installe
 
 ## Chapter Titles Guide
 
-**After chapter outlines are finalized, auto-generate a `chapter-titles-guide.md` inside the `Planejamento/` directory.** No separate user approval is needed.
+**Após finalizar os planos dos capítulos, gere automaticamente `Planejamento/guia_de_titulos.md`.** Não é necessário pedir aprovação separada.
 
 → **Full instructions and column guide:** `references/chapter_titles_guide.md`
 → **Modelo:** `assets/book-memory-bank/Essencial/Modelos/modelo_guia_de_titulos.md`

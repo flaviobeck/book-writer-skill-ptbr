@@ -101,21 +101,21 @@ Spinoffs live as siblings to the parent project's content directories, under the
 <project-root>/
 ├── Capitulos/                    ← parent chapters
 ├── Planejamento/                    ← parent outlines
-├── book-memory-bank/            ← parent memory bank
+├── Memoria_do_Livro/            ← memória do projeto original
 └── <spinoff-name>/
     ├── Capitulos/                ← spinoff chapters
     ├── Planejamento/
-    │   ├── Chapter_Planejamento/
-    │   └── Master_Outline.md
-    ├── book-memory-bank/
+    │   ├── Capitulos/
+    │   └── Plano_Geral.md
+    ├── Memoria_do_Livro/
     │   ├── Essencial/
-    │   │   ├── projectbrief.md          ← FRESH
-    │   │   ├── story_structure.md       ← FRESH
-    │   │   ├── activeContext.md         ← FRESH
-    │   │   ├── progress.md              ← FRESH
-    │   │   └── world_and_characters.md  ← LINKS to parent + new sections
+    │   │   ├── resumo_do_projeto.md       ← FRESH
+    │   │   ├── estrutura_da_historia.md   ← FRESH
+    │   │   ├── contexto_atual.md          ← FRESH
+    │   │   ├── progresso.md               ← FRESH
+    │   │   └── mundo_e_personagens.md     ← LINKS to parent + new sections
     │   └── Estilo/
-    │       └── style_guide.md           ← FORKED or FRESH
+    │       └── guia_de_estilo.md       ← FORKED or FRESH
     ├── Pesquisa/
     ├── Revisoes/
     └── Manuscrito/
@@ -129,19 +129,19 @@ For same-world new stories (no shared characters at all), the parent memory bank
 
 | Memory Bank File | Treatment | Rule |
 |---|---|---|
-| `world_and_characters.md` | **Reference-Based** | Insert relative links pointing directly to the parent's `world_and_characters.md` for shared characters and settings. Do NOT copy parent profiles. Append spinoff-only characters below. |
-| `style_guide.md` | **Forked or Fresh** | Author's choice (Step 5 of Spinoff Forge). Copy parent style or start fresh. |
-| `projectbrief.md` | **Fresh** | New title, premise, protagonist. Reference parent title under "Connected Projects". |
-| `story_structure.md` | **Fresh** | New themes, arcs, emotional core. |
-| `continuity_ledger.md` | **Fresh** | List inherited characters and facts the spinoff depends on. |
-| `activeContext.md` | **Fresh** | Tracks spinoff-specific current status. |
-| `progress.md` | **Fresh** | Tracks spinoff chapter completion. |
+| `mundo_e_personagens.md` | **Reference-Based** | Insert relative links pointing directly to the parent's `mundo_e_personagens.md` for shared characters and settings. Do NOT copy parent profiles. Append spinoff-only characters below. |
+| `guia_de_estilo.md` | **Forked or Fresh** | Author's choice (Step 5 of Spinoff Forge). Copy parent style or start fresh. |
+| `resumo_do_projeto.md` | **Fresh** | New title, premise, protagonist. Reference parent title under "Connected Projects". |
+| `estrutura_da_historia.md` | **Fresh** | New themes, arcs, emotional core. |
+| `registro_de_continuidade.md` | **Fresh** | List inherited characters and facts the spinoff depends on. |
+| `contexto_atual.md` | **Fresh** | Tracks spinoff-specific current status. |
+| `progresso.md` | **Fresh** | Tracks spinoff chapter completion. |
 | `Planejamento/` | **Fresh** | Spinoff-specific outlines only. |
 | `Capitulos/` | **Fresh** | Spinoff chapters only. |
 
 ### Marking Inherited Content
 
-In the spinoff's `world_and_characters.md`, reference any character inherited from the parent using a relative Markdown file link pointing to their specific profile section:
+In the spinoff's `mundo_e_personagens.md`, reference any character inherited from the parent using a relative Markdown file link pointing to their specific profile section:
 
 ```markdown
 ## [Nome do personagem]
@@ -173,12 +173,12 @@ These rules prevent parent and spinoff from contradicting each other:
 
 When updating the spinoff's memory bank after a chapter:
 
-1. Check if any written event **contradicts** a fact in the parent's `world_and_characters.md` or timeline. If yes, flag it before saving.
-2. Check if any written event **adds new canon** that the parent should know about. If yes, note it at the bottom of the spinoff's `activeContext.md`:
+1. Check if any written event **contradicts** a fact in the parent's `mundo_e_personagens.md` or timeline. If yes, flag it before saving.
+2. Check if any written event **adds new canon** that the parent should know about. If yes, note it at the bottom of the spinoff's `contexto_atual.md`:
 
 ```markdown
 ## Adições propostas à obra original
-- [Capítulo X da obra derivada]: [Nome] estabeleceu [fato]. Considerar inclusão no world_and_characters.md da obra original.
+- [Capítulo X da obra derivada]: [Nome] estabeleceu [fato]. Considerar inclusão no mundo_e_personagens.md da obra original.
 ```
 
 3. Only backport to the parent's memory bank with explicit author approval.
@@ -190,11 +190,11 @@ When updating the spinoff's memory bank after a chapter:
 On approval of the Spinoff Forge summary:
 
 1. Create the spinoff directory structure inside the project root (see Directory Structure above).
-2. Copy the memory bank asset template into `<spinoff-name>/book-memory-bank/`.
-3. For `world_and_characters.md` — construct relative Markdown links pointing directly to the inherited characters and world-building sections inside the parent's `world_and_characters.md` file. Append new spinoff-specific characters below these references.
-4. For `style_guide.md` — copy from parent (if "same") or start fresh (if "different").
-5. Fill `projectbrief.md` with the spinoff's premise, protagonist, and a "Connected Projects" entry pointing to the parent.
-6. Generate a spinoff `README.md` or section in the project README noting the spinoff relationship.
+2. Copy the memory bank asset template into `<nome-da-obra-derivada>/Memoria_do_Livro/`.
+3. For `mundo_e_personagens.md` — construct relative Markdown links pointing directly to the inherited characters and world-building sections inside the parent's `mundo_e_personagens.md` file. Append new spinoff-specific characters below these references.
+4. For `guia_de_estilo.md` — copy from parent (if "same") or start fresh (if "different").
+5. Fill `resumo_do_projeto.md` with the spinoff's premise, protagonist, and a "Connected Projects" entry pointing to the parent.
+6. Gere `LEIA-ME.md` para a obra derivada ou uma seção no `LEIA-ME.md` principal, indicando a relação entre os projetos.
 7. Announce initialization complete and offer to begin outlining.
 
 ---
@@ -203,6 +203,6 @@ On approval of the Spinoff Forge summary:
 
 At the start of every spinoff session:
 
-1. Read `<spinoff-name>/Memoria_do_Livro/Essencial/contexto_atual.md`, then load other spinoff files by task using the Smart-Reading Protocol.
+1. Read `<nome-da-obra-derivada>/Memoria_do_Livro/Essencial/contexto_atual.md`, then load other spinoff files by task using the Smart-Reading Protocol.
 2. Read the linked sections of the parent's `Memoria_do_Livro/Essencial/mundo_e_personagens.md` when shared characters or world facts are involved.
 3. Do NOT re-read the entire parent's memory bank every session — only the world/character file unless a specific continuity question arises.

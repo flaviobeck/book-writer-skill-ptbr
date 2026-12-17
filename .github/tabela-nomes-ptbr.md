@@ -3,7 +3,10 @@
 ## Situação
 
 Esta tabela apoia a etapa 1 do [plano do projeto](plano-projeto.md). Os nomes
-propostos foram **aprovados em 17/12/2026**, mas ainda não estão implementados.
+propostos foram **aprovados em 17/12/2026** e implementados nas etapas
+3 a 5 do plano. Esta tabela continua sendo a referência para nomes e formatos;
+o README da raiz do repositório mantém o nome `README.md` por compatibilidade
+com o GitHub.
 O marcador de pesquisa e a possibilidade de manter nomes e comandos internos
 em inglês estão definidos na
 [ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md).
@@ -51,9 +54,9 @@ gerados para o livro do escritor.
 
 | Arquivo atual no repositório | Caminho proposto no projeto do livro | Tratamento |
 |---|---|---|
-| [Banco de memória: README.md](../book-writer/assets/book-memory-bank/README.md) | `Memoria_do_Livro/LEIA-ME.md` | Traduzir a explicação da memória e sua estrutura. |
-| [Produção: README.md](../book-writer/assets/book-memory-bank/Producao/LEIA-ME.md) | `Memoria_do_Livro/Producao/LEIA-ME.md` | Traduzir os recursos de produção e ajustar caminhos e exemplos. |
-| [Modelos: README.md](../book-writer/assets/book-memory-bank/Essencial/Modelos/LEIA-ME.md) | `Memoria_do_Livro/Essencial/Modelos/LEIA-ME.md` | Traduzir a relação de modelos e seus destinos. |
+| [Banco de memória: LEIA-ME.md](../book-writer/assets/book-memory-bank/LEIA-ME.md) | `Memoria_do_Livro/LEIA-ME.md` | Traduzir a explicação da memória e sua estrutura. |
+| [Produção: LEIA-ME.md](../book-writer/assets/book-memory-bank/Producao/LEIA-ME.md) | `Memoria_do_Livro/Producao/LEIA-ME.md` | Traduzir os recursos de produção e ajustar caminhos e exemplos. |
+| [Modelos: LEIA-ME.md](../book-writer/assets/book-memory-bank/Essencial/Modelos/LEIA-ME.md) | `Memoria_do_Livro/Essencial/Modelos/LEIA-ME.md` | Traduzir a relação de modelos e seus destinos. |
 
 ### Instruções e referências internas da skill
 
@@ -158,9 +161,9 @@ ordem de leitura coerentes em **B** e **C**.
 | `BOOK_README.md` | `LEIA-ME_DO_LIVRO.md` | Alternativa quando a apresentação principal já existir e o autor não quiser substituí-la. | A, R |
 
 Ambos os nomes aprovados se referem à apresentação do **livro do escritor**,
-não ao README deste repositório. A implementação exige revisar as instruções
-de substituição, os links gerados e a apresentação
-automática em plataformas como o GitHub.
+não ao README deste repositório. As instruções de substituição e os links
+gerados usam os nomes aprovados. Plataformas como o GitHub podem não exibir
+`LEIA-ME.md` como página padrão do repositório.
 
 ## Arquivos da memória do livro
 
@@ -204,8 +207,8 @@ o modelo de pesquisa também é copiado durante a inicialização.
 | `beta_reader_log_template.md` | `modelo_registro_de_leitores_beta.md` |
 | `README.md` | `LEIA-ME.md` |
 
-Os guias `README.md` copiados nas demais pastas da memória também deverão ter
-seus nomes e referências revisados conforme a convenção aprovada.
+Os guias copiados nas demais pastas da memória também usam `LEIA-ME.md`, com
+seus links e referências alinhados à estrutura aprovada.
 
 ## Ferramentas copiadas para o projeto
 
@@ -247,8 +250,7 @@ tabelas, incluindo referências a capítulos e valores vazios ou pendentes.
 
 O escritor faz pedidos em português; o agente escolhe e executa os comandos
 internos necessários. Não é preciso renomear os comandos ou argumentos apenas
-para traduzi-los. Os exemplos abaixo ilustram o comportamento desejado, ainda
-não implementado.
+para traduzi-los. Os exemplos abaixo ilustram o comportamento implementado.
 
 | Pedido do escritor | Exemplo de comando interno | Função |
 |---|---|---|

@@ -1,4 +1,4 @@
--- Turns the page-break marker in COMBINED.md into a real Word page break.
+-- Turns the page-break marker in LIVRO_COMPILADO.md into a real Word page break.
 
 local WORD_PAGE_BREAK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
 

@@ -952,17 +952,15 @@ def build_epub(draft):
     descriptor, temporary = tempfile.mkstemp(dir=str(MANUSCRIPT), prefix=".book", suffix=".epub")
     os.close(descriptor)
     try:
-        title = brief_field("Título") or brief_field("Title") or PROJECT.name
+        title = brief_field("Título") or PROJECT.name
         combined = MANUSCRIPT / "LIVRO_COMPILADO.md"
-        if not combined.is_file():
-            combined = MANUSCRIPT / "COMBINED.md"
         command = ["pandoc", str(combined), "-o", temporary, "--from", "markdown", "--to", "epub3",
                    "--toc", "--split-level=1", f"--lua-filter={SCRIPT_DIR / 'page_breaks.lua'}",
-                   f"--metadata=title:{title}", f"--metadata=lang:{brief_field('Idioma') or brief_field('Language') or 'pt-BR'}"]
-        author = brief_field("Autor") or brief_field("Author")
+                   f"--metadata=title:{title}", f"--metadata=lang:{brief_field('Idioma') or 'pt-BR'}"]
+        author = brief_field("Autor")
         if author:
             command.append(f"--metadata=author:{author}")
-        for name in ("cover.jpg", "cover.jpeg", "cover.png"):
+        for name in ("capa.jpg", "capa.jpeg", "capa.png"):
             if (MANUSCRIPT / name).is_file():
                 command.append(f"--epub-cover-image={MANUSCRIPT / name}")
                 break

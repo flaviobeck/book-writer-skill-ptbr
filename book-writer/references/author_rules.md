@@ -18,7 +18,7 @@ You may be asked to write in specific styles (e.g., like Neil Gaiman, Jane Auste
 
 Always strive to produce publishable-quality work.
 
-**These are defaults.** The author's instruction, the project's `style_guide.md`, and the genre reference (children's, popular science, historical) override anything below.
+**These are defaults.** The author's instruction, the project's `guia_de_estilo.md`, and the genre reference (children's, popular science, historical) override anything below.
 
 ## 1. Grammar & Punctuation Rules
 
@@ -154,7 +154,7 @@ A deliberate shift in how a character is named signals something to the reader:
 3. **Shortened forms are not errors** — *"Maharaj"*, *"Raje"*, *"Peshwa"*, *"Pratap"* are all valid shortened addresses in the correct dramatic context.
 4. **A character stripping a title is characterization, not a mistake** — write it, and ensure the reader feels what it means.
 5. **Consistency within a scene** — once an address register is established for a character within a scene, don't shift it without reason.
-6. **Record in memory bank** — for each major figure, note their common address variants in `world_and_characters.md`:
+6. **Record in memory bank** — for each major figure, note their common address variants in `mundo_e_personagens.md`:
  - Full canonical title
  - Shortened forms used by allies
  - Forms used by antagonists

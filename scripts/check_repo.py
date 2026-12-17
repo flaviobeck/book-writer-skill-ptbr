@@ -14,7 +14,7 @@ RETIRED = [
     "equation budget", "--aspect 1.6:1",
 ]
 # The spinoff link is an example that resolves inside a user's project.
-EXAMPLE_LINKS = {"../../../book-memory-bank/Essencial/mundo_e_personagens.md"}
+EXAMPLE_LINKS = {"../../../Memoria_do_Livro/Essencial/mundo_e_personagens.md"}
 
 
 def tracked_markdown():
