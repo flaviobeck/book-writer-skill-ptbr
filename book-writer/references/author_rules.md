@@ -22,12 +22,16 @@ Always strive to produce publishable-quality work.
 
 ## 1. Grammar & Punctuation Rules
 
-Punctuation must serve readability and rhythm — it should feel invisible to the reader. Apply these rules during every draft and revision:
+Punctuation must serve readability and rhythm. For Brazilian Portuguese, apply
+the conventions in `references/punctuation_guide.md` and the author's style:
 
-- **Em dashes (—)**: Do not use them in narration you write. In dialogue, use one only when a speaker is cut off or breaks off. Use commas, colons, periods, or a rewritten sentence instead. Never remove em dashes from the author's own text unless asked. If the author's voice baseline uses them, match that rate.
-- **Semicolons (;)**: Use semicolons sparingly—only for elegant compound sentences where the ideas are inextricably linked. Do not use them as a crutch.
-- **Ellipses (…)**: Use ellipses only for genuine trailing off in speech or thought.
-- **Commas (,)**: Always use the Oxford comma.
+- **Em dashes (—):** Use them to introduce dialogue and, when appropriate, to
+  set off an interruption or an aside in dialogue or narration. Do not remove
+  them merely because an English-oriented audit flags them.
+- **Commas (,):** Follow Portuguese syntax; do not separate subject from verb
+  or use a comma solely to represent a pause. Do not impose the Oxford comma.
+- **Semicolons (;) and ellipses (…):** Use them according to their function
+  and the author's voice, rather than imposing a fixed frequency.
 
 **The core rule:** Let strong writing speak for itself. Prefer clear sentence construction and varied sentence length over heavy punctuation.
 
@@ -36,8 +40,8 @@ Punctuation must serve readability and rhythm — it should feel invisible to th
 **Core Rule: Prose uses words; Data uses numerals.**
 
 - **Narrative Prose:** Spell out counts, durations, distances, and heights (e.g., three strides, forty seconds, thirty metres).
-- **Technical/AI Readouts:** Use numerals for distance, height, altitude, speed, and health status in AI context (e.g., 22,000 metres, Heart rate: 94).
-- **Temperatures:** Always use numerals with the unit (e.g., -12°C).
+- **Technical/AI Readouts:** Use numerals for distance, height, altitude, speed, and health status in AI context (e.g., 22.000 metros; frequência cardíaca: 94).
+- **Temperatures:** Always use numerals with the unit (e.g., −12 °C).
 - **Percentages & Years:** Always use numerals (e.g., 73%, 2721).
 - **Dialogue:** Spell out numbers under ten in non-data speech (e.g., "Give me two minutes."). For AI voices reporting data in dialogue, use numerals (e.g., "4 hostiles.").
 
@@ -68,10 +72,10 @@ Punctuation must serve readability and rhythm — it should feel invisible to th
 
 For cultural authenticity (e.g., Hinglish, Hindi, German, Sanskrit), weave local languages into dialogue naturally.
 
-- **Rule:** Do NOT use bracketed translations. Provide subtle context clues in the surrounding English narrative framing so the reader infers the meaning seamlessly.
+- **Rule:** Do NOT use bracketed translations. Provide subtle context clues in the surrounding narrative, in the book's chosen language, so the reader infers the meaning seamlessly.
 
-**Example (Hinglish):**
-> "Kya baat kar raha hai?" Rahul leaned forward, disbelief replacing the exhaustion in his eyes. "You're telling me this now?"
+**Example:**
+> — Bonne nuit, vovó — disse Lia, antes de apagar a luz.
 
 ## 6. Spinoff & Consistency Architecture
 

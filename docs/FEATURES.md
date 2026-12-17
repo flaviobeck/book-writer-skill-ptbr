@@ -8,6 +8,11 @@
 
 ---
 
+> **Adaptação em andamento:** a auditoria automática de prosa e as métricas de
+> voz ainda são calibradas para inglês. A continuidade também tem limitações
+> com palavras e nomes em português. Esses recursos ainda não devem ser
+> apresentados como verificações completas de PT-BR.
+
 ## Full Feature List
 
 <table>

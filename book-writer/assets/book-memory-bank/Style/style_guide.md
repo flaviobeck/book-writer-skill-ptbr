@@ -1,120 +1,112 @@
-# Style Guide
+# Guia de estilo
 
-This document defines the writing style, language choices, and formatting conventions for your book. A consistent style enhances readability and professionalism while reducing reader distraction.
+Este arquivo registra as escolhas de linguagem, voz e formatação do livro.
+O padrão é português brasileiro; o autor pode escolher outro idioma ou
+variedade. Suas instruções prevalecem sobre as orientações gerais.
 
-## Voice & Tone
+## Voz e tom
 
-**Narrative Voice**: [Formal/informal, conversational/literary, etc.]
+**Voz narrativa**: [Formal, informal, coloquial, literária etc.]
 
-**Tone**: [Serious, humorous, dark, uplifting, etc.]
+**Tom**: [Sério, bem-humorado, sombrio, esperançoso etc.]
 
-**Emotional Range**: [What emotions should be conveyed and how]
+**Amplitude emocional**: [Emoções a transmitir e como apresentá-las]
 
-**Reader Relationship**: [How the narrative addresses or relates to the reader]
+**Relação com o leitor**: [Como a narrativa se dirige ao leitor]
 
-## Point of View
+## Ponto de vista
 
-**Primary POV**: [First person, third person limited, third person omniscient, etc.]
+**Ponto de vista principal**: [Primeira pessoa, terceira pessoa limitada etc.]
 
-**POV Shifts**: [Rules for any viewpoint changes]
+**Mudanças de ponto de vista**: [Quando e como podem ocorrer]
 
-**Interior Thoughts**: [How characters' thoughts are presented]
+**Pensamentos**: [Como apresentar os pensamentos dos personagens]
 
-**Knowledge Limitations**: [What the narrator knows or doesn't know]
+**Limites de conhecimento**: [O que o narrador sabe ou desconhece]
 
-## Language Choices
+## Escolhas de linguagem
 
-**Vocabulary Level**: [Simple, moderate, advanced, specialized]
+**Idioma e variedade**: [Português brasileiro ou outra escolha do autor]
 
-**Sentence Structure**: [Short and direct, complex, varied, etc.]
+**Vocabulário**: [Simples, especializado, regional etc.]
 
-**Paragraph Length**: [Short, medium, long, varied]
+**Estrutura das frases**: [Curta, elaborada, variada etc.]
 
-**Dialect and Speech Patterns**: [Rules for representing different ways of speaking]
+**Extensão dos parágrafos**: [Curta, longa, variada etc.]
 
-## Dialogue
+**Variação linguística e fala**: [Como representar diferentes modos de falar]
 
-**Dialogue Tags**: [Said, asked, vs. more descriptive verbs]
+## Diálogos
 
-**Action Beats**: [How to break up dialogue with character actions]
+**Marcação das falas**: [Travessão, aspas ou outra convenção escolhida]
 
-**Internal Dialogue**: [How to format thoughts]
+**Verbos de elocução**: [Preferências para indicar quem fala]
 
-**Dialect and Accents**: [How to handle different speech patterns]
+**Ações entre falas**: [Como intercalar gestos e ações]
 
-## Grammar & Mechanics
+**Pensamentos em diálogo**: [Como apresentá-los]
 
-**Tense**: [Past, present, or mixed (with rules)]
+**Vozes e variedades regionais**: [Como preservar a fala dos personagens]
 
-**Punctuation Preferences**: [Oxford comma, em dash usage, semicolons, etc.]
+## Gramática e pontuação
 
-**Capitalization**: [Special terms, titles, etc.]
+**Tempo verbal**: [Passado, presente ou combinação com regras]
 
-**Numbers**: [When to spell out vs. use numerals]
+**Pontuação**: [Preferências para travessões, vírgulas, reticências etc.]
 
-## Formatting
+**Maiúsculas e minúsculas**: [Termos especiais e títulos]
 
-**Chapter Headers**: [How chapter titles and numbers appear]
+**Números**: [Quando usar algarismos ou escrever por extenso]
 
-**Scene Breaks**: [How scene transitions are marked]
+## Formatação
 
-**Emphasis**: [Use of italics, bold, etc.]
+**Títulos de capítulos**: [Como apresentar nomes e números]
 
-**Special Text**: [Messages, letters, news articles, etc.]
+**Mudanças de cena**: [Como sinalizá-las]
 
-## Genre-Specific Conventions
+**Ênfase**: [Uso de itálico, negrito etc.]
 
-**Setting Descriptions**: [Level of detail, sensory elements to include]
+**Textos especiais**: [Mensagens, cartas, notícias etc.]
 
-**Action Scenes**: [Pacing, level of detail, focus areas]
+## Convenções do gênero
 
-**Emotional Scenes**: [How to handle high emotion without melodrama]
+**Descrições de cenário**: [Detalhamento e elementos sensoriais]
 
-**Exposition**: [How to present background information]
+**Cenas de ação**: [Ritmo e nível de detalhe]
 
-## Character-Specific Elements
+**Cenas emocionais**: [Como tratar emoções intensas]
 
-**Character Voice Consistency**: [How each character should sound]
+**Exposição**: [Como apresentar informações de fundo]
 
-**Character-Specific Terms**: [Words or phrases associated with characters]
+## Personagens e mundo
 
-**Name Usage**: [How characters refer to each other]
+**Voz de cada personagem**: [Características e consistência]
 
-**Thought Patterns**: [How different characters' thinking appears]
+**Termos próprios**: [Palavras e expressões associadas aos personagens]
 
-## World-Specific Elements
+**Formas de tratamento**: [Como os personagens se chamam]
 
-**Terminology**: [Specialized terms and how they're formatted]
+**Pensamentos**: [Como diferem entre personagens]
 
-**Made-up Words**: [Invented terminology and formatting]
+**Terminologia do mundo**: [Termos inventados e sua formatação]
 
-**Technology/Magic**: [How special elements are described]
+**Tecnologia ou magia**: [Como apresentar elementos especiais]
 
-**Cultural References**: [How to handle references to places, events, etc.]
+**Referências culturais**: [Como tratar lugares, eventos e costumes]
 
-## Problem Areas to Watch
+## Pontos de atenção
 
-**Crutch Words**: [Overused words to avoid]
+**Palavras recorrentes**: [Repetições que o autor deseja acompanhar]
 
-**Passive Voice**: [Guidelines on when to avoid/allow]
+**Voz passiva**: [Quando usar ou evitar]
 
-**Telling vs. Showing**: [Balance between exposition and scene]
+**Exposição e cena**: [Equilíbrio pretendido]
 
-**Info Dumps**: [How to avoid excessive exposition]
+**Informação em excesso**: [Como evitar explicações desnecessárias]
 
-## Notes
+## Notas
 
-ALWAYS write like a human author would, unless specially told something different for a character
-
-- Loosen the formality
-- Use contractions, broken sentences, and informal rhythm.
-- Avoid perfectly modulated speeches—let characters interrupt, pause, react.
-- Add emotional color and subtext
-- Let characters show nervousness, ambition, impatience, pride, or doubt.
-- Replace clinical terms with vivid, sensory descriptions where possible.
-- Emphasize personal experience over institutional grandeur
-- Highlight how a character feels in the moment (e.g., heat of the room, tension in the air).
-- Focus on small human cues: a clenched jaw, a hesitation, a flicker of surprise.
-- Use similes, metaphors, and humor sparingly but effectively
-- Sparingly Insert grounded comparisons (e.g., “like a kid waiting for test results,” or “the air tasted like static before a storm”).
-- Let dialogue reflect personality and power dynamic shifts
+- Preserve a voz do autor e o modo de falar de cada personagem.
+- Use interrupções, pausas, detalhes sensoriais e humor quando servirem à cena.
+- Não substitua automaticamente travessões, construções coloquiais ou
+  repetições intencionais. Avalie o contexto e as preferências do autor.

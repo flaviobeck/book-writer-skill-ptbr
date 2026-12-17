@@ -25,6 +25,13 @@ On Windows, use `python` or `py` in place of `python3`.
 
 Checks never edit your chapters. To stop a check from flagging something, add its name to `Style/audit_ignore.txt`.
 
+**Limitação para português:** a auditoria de prosa, as métricas de voz e as
+regras incluídas do Vale foram calibradas para inglês. Elas podem interpretar
+travessões de diálogo incorretamente e não substituem uma revisão em português.
+O comando `lint` também pode executar o Harper; não presuma que ele revise
+português. A verificação de continuidade também tem limitações com palavras e
+nomes em português. Peça ao assistente que revise os resultados em contexto.
+
 Python 3.8+ is the only requirement for checks. Export needs [Pandoc](https://pandoc.org/installing.html). [Vale](https://vale.sh), [Harper](https://github.com/Automattic/harper), and [EPUBCheck](https://www.w3.org/publishing/epubcheck/) are optional.
 
 For an EPUB cover, save `cover.jpg` or `cover.png` in `Manuscript/`.

@@ -1,7 +1,12 @@
 ---
 name: book-writer
 description: |
- Comprehensive book writing assistant and memory maintainer. Use when tasked with:
+ Assistente de escrita de livros e manutenção de memória, com português brasileiro como padrão. Use também para pedidos como:
+ - "quero escrever um livro", "começar um livro" ou "criar um projeto de livro"
+ - "planejar capítulos", "escrever o capítulo", "revisar o capítulo" ou "verificar continuidade"
+ - "atualizar a memória do livro", "humanizar a escrita" ou "exportar o livro"
+ - "escrever um livro infantil", "criar personagens" ou "criar uma obra derivada"
+ Also use when tasked with:
  - Writing books, novels, fiction, non-fiction, biography, memoir, popular science, or any long-form manuscript
  - Creating characters, outlining chapters, building worlds
  - Drafting, reviewing, or revising chapters
@@ -52,6 +57,14 @@ This skill has many reference files. Do NOT pre-load them all. Use **lazy loadin
 
 ## Project Conventions
 
+**Language.** Communicate with the author in Brazilian Portuguese by default,
+including questions, explanations, reports and generated documents. Draft and
+revise the book in Brazilian Portuguese unless the author chooses another
+language. Respect the author's register, regional variety, character voices and
+explicit choices; do not normalize dialogue or informal usage indiscriminately.
+These language instructions apply to examples and templates in the reference
+files as well.
+
 **Style precedence.** When rules conflict, follow the first that applies:
 1. The author's current instruction
 2. `book-memory-bank/Style/style_guide.md`
@@ -82,6 +95,20 @@ python3 book-memory-bank/Production/Scripts/book.py check
 
 These commands never edit a chapter. Audit hits are prompts to read, not proof of AI writing, so never describe them as a detector result. If Python is unavailable, apply `references/humanizing_prose.md` by judgment.
 
+**Portuguese limitation:** The current prose audit, voice-pattern checks and
+Vale rules are calibrated for English; the audit also does not recognize
+dialogue introduced by a Brazilian dash. Do not rely on their results for
+Portuguese, describe them as Portuguese grammar or spelling checks, or remove
+dialogue dashes because of a warning. The `lint` command also invokes Harper
+when installed; do not offer it as a Portuguese checker without verifying its
+support. For Portuguese prose, review language and style in context instead.
+If the author explicitly requests `audit`, `voice`, `lint`, or `check`, explain
+these limitations and report what was and was not checked. `check` still runs
+the English-oriented audit alongside continuity and research checks. The
+continuity check also uses English words for some physical attributes and
+ASCII-only name heuristics, so supplement it with a contextual review of
+Portuguese text and do not claim it catches every inconsistency.
+
 ## Workflows
 
 ### 1. Initialization: Starting a New Book Project
@@ -90,10 +117,10 @@ When the user asks to start a new book project or "initialize the memory bank", 
 0. **Run The Story Forge.** Read `references/story_forge.md` in full and follow its instructions. Ask questions one at a time to gather book details. Every question is skippable. If the memory bank Core files already exist, skip this step entirely — just read the memory bank and assist.
 0a. **Offer companion skills once, after the genre is known.** Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
    - For narrative non-fiction, popular science, biography, or history, offer `research-dojo` if it is missing:
-     > *"The `research-dojo` skill can help verify dates and scientific paper details for this book. Would you like me to install it?"*
+     > *"A skill `research-dojo` pode ajudar a verificar datas e detalhes de artigos científicos para este livro. Você quer que eu a instale?"*
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill research-dojo`
    - For any genre, offer `calligraph-sensei` if it is missing:
-     > *"Would you like me to install `calligraph-sensei`? It can polish chapters, enhance sensory language, and vary sentence structure."*
+     > *"Você quer que eu instale a skill `calligraph-sensei`? Ela pode ajudar a revisar capítulos, descrições sensoriais e ritmo."*
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill calligraph-sensei`
    - Never install without a clear yes. If the author declines, continue and do not ask again.
 1. Copy `assets/book-memory-bank/` to `book-memory-bank/` in the project root. Create `Chapters/`, `Outlines/Chapter_Outlines/`, `Research/`, `Revisions/`, and `Manuscript/` in the project root. Copy `Core/Templates/research_tracker_template.md` to `Research/research_tracker.md`.
@@ -115,7 +142,7 @@ When the user asks to outline or write chapters:
 4. **For children's books (ages 2–9):** Also consult `references/childrens_book_craft.md` for age-appropriate vocabulary, rhyming/meter, illustration notes, and educational integration.
 5. Write outlines in the `Outlines/Chapter_Outlines/` directory. For fiction, run the Story-Level Checks in `references/humanizing_prose.md` on the master outline before drafting.
 6. **After all chapter outlines are created**, auto-generate a `chapter-titles-guide.md` inside the `Outlines/` directory (see [Chapter Titles Guide](#chapter-titles-guide) below).
-7. Write chapters in the `Chapters/` directory using the file names in Project Conventions. Follow the Em Dash Rule in `references/humanizing_prose.md`. After drafting, run `book.py audit <chapter>`, fix real problems in your own draft, and update `Core/continuity_ledger.md`.
+7. Write chapters in the `Chapters/` directory using the file names in Project Conventions. Follow the punctuation guidance in `references/humanizing_prose.md`. For Portuguese, review the draft in context instead of relying on the English-oriented audit; for English, run `book.py audit <chapter>` and evaluate hits in context. Update `Core/continuity_ledger.md`.
 8. **For multi-chapter workflows**, consult `references/parallel_workflows.md`. Recommend sequential drafting for prose chapters to preserve narrative continuity, and reserve parallel workflows (background agents) strictly for outlining, creating scene cards, and conducting edit/review passes.
 
 ### 3. Compilation
@@ -135,7 +162,7 @@ Maintaining the Book Memory Bank is essential for consistency. You must seamless
 ### 5. Chapter Review & Revision
 When the user asks to review, revise, or polish a chapter:
 1. Read the chapter draft, its outline, the files before and after it in reading order (for continuity), `activeContext.md`, the style guide, and `world_and_characters.md`.
-2. Consult `references/revision_checklist.md` for the quality gates and review focus areas, and run `book.py audit <chapter>`.
+2. Consult `references/revision_checklist.md` for the quality gates and review focus areas. For Portuguese, review the prose in context without relying on the English-oriented audit; for English, run `book.py audit <chapter>`.
 3. **If reviewing Chapter 1**, also load `references/opening_chapter_checklist.md` and run its additional gates.
 4. Conduct a **Scene Tension Map** analysis to ensure proper structural pacing.
 5. Review in this order: Language → Emotion → Dialogue → Pacing → Continuity.
@@ -162,7 +189,7 @@ When multiple chapters need drafting, outlining, or reviewing:
 
 ### 8. Complete & Present
 After all chapters are drafted, reviewed, and continuity-checked:
-1. Run `book.py check`. Cross-reference any `[NEED RESEARCH]` flags against `Research/research_tracker.md`. All open items must be resolved or explicitly flagged before the manuscript is finalized.
+1. For Portuguese, run `book.py continuity` and inspect the chapters for `[NEED RESEARCH]` flags; do not treat the English-oriented prose audit as a Portuguese check. For English, run `book.py check`. Cross-reference flags against `Research/research_tracker.md`. All open items must be resolved or explicitly flagged before the manuscript is finalized.
 2. Present a final verification summary listing all created files:
  - Foundation files (Characters, Worldbuilding, Synopsis, Timeline, Conflict, Style)
  - Chapter outlines and chapter titles guide
@@ -185,9 +212,9 @@ When the user mentions "spinoff", "companion book", "same world, different story
 ### 10. Humanizing & Voice
 When the user asks to humanize, de-AI, remove em dashes, match their voice, or asks why something "sounds like AI":
 1. Read `references/humanizing_prose.md`.
-2. If the author has their own writing available, run `book.py voice <file>` first. Never treat text the AI drafted as a voice sample.
-3. Run `book.py audit <chapter>` and read each hit in context. Ask whether the text is the author's before changing it.
-4. Snapshot the chapter, make the smallest useful edits, then audit again to confirm one pattern did not turn into another.
+2. If the author has their own writing available, use it to understand their voice. For Portuguese, examine the sample in context rather than relying on the English-oriented voice metrics; for English, run `book.py voice <file>`. Never treat text the AI drafted as a voice sample.
+3. For Portuguese, review patterns in context without relying on the English-oriented audit; for English, run `book.py audit <chapter>` and read each hit in context. Ask whether the text is the author's before changing it.
+4. Snapshot the chapter, make the smallest useful edits, then review again to confirm one pattern did not turn into another.
 5. For an important chapter, offer a cold read using `references/cold_reader.md`.
 6. Never promise that text will pass an AI detector, and never use these tools to hide AI use from a publisher.
 

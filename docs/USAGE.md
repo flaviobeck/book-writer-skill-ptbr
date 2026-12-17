@@ -2,6 +2,12 @@
 
 > You don't need to memorize any commands. Just talk naturally. This guide shows you what's possible and exactly what the conversation looks like at every stage.
 
+> **Adaptação em andamento:** a auditoria automática de prosa e as métricas de
+> voz ainda são calibradas para inglês e podem interpretar diálogos em
+> português incorretamente. A continuidade também tem limitações com palavras
+> e nomes em português. O assistente deve revisar esses pontos em contexto;
+> não trate os resultados automáticos como uma correção completa em PT-BR.
+
 ---
 
 ## Quick Start

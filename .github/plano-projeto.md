@@ -50,6 +50,11 @@ alteração da licença, dos créditos ou do histórico original.
 
 ### 2. Adaptar as instruções de escrita — prioridade alta
 
+**Em andamento:** instruções centrais de idioma, pontuação, voz, início do
+projeto e escrita infantil adaptadas. A revisão das demais referências e a
+adaptação das ferramentas e dos nomes de arquivos continuam nas etapas
+seguintes.
+
 - Atualizar as instruções centrais e as referências do agente.
 - Adaptar ortografia, gramática, pontuação, diálogos e exemplos ao português
   brasileiro, inclusive o uso de travessão em falas.

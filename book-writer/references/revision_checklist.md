@@ -31,9 +31,9 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 ## Voice & Authenticity
 
 - [ ] Consistent with the established voice/style guide
-- [ ] Free from AI-isms: no "revolutionary," "profound," "game-changing," "transformative"
+- [ ] Repeated or exaggerated expressions were assessed in context, without treating individual words as proof of AI authorship
 - [ ] No excessive exclamation points or bold/italic
-- [ ] `book.py audit` hits were read in context (see `references/humanizing_prose.md`)
+- [ ] For Portuguese, prose was reviewed in context without relying on the English-oriented audit; for English, `book.py audit` hits were read in context
 - [ ] Revision did not over-correct: no fragment overuse, fake mistakes, or flattened character voices
 - [ ] Passes the Hype Test: strong content speaks for itself without labels
 - [ ] Emphasis is earned through careful development, not manufactured
@@ -47,12 +47,12 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 
 *(See `references/punctuation_guide.md` for the full rule set.)*
 
-- [ ] AI-written narration has no em dashes, and dialogue dashes mark a speaker being cut off
-- [ ] The author's own dashes were left alone unless they asked otherwise
-- [ ] Ellipses (…) appear only in dialogue or internal monologue during emotionally charged moments — not in narrative prose
+- [ ] Dialogue dashes and narrative asides follow Brazilian Portuguese conventions and the author's choices
+- [ ] The author's punctuation was preserved unless a change was requested or agreed upon
+- [ ] Ellipses (…) serve the meaning and the author's intended rhythm
 - [ ] Short, impactful sentences use periods, not ellipses, for dramatic effect
-- [ ] Commas are not overloaded — long comma chains are restructured into shorter sentences
-- [ ] Semicolons connect only two genuinely related independent clauses
+- [ ] Commas follow Portuguese syntax and do not separate the subject from its verb without a grammatical reason
+- [ ] Semicolons serve the sentence structure or separate items in a complex list
 - [ ] Colons introduce something of weight: an explanation, a list, or a revelation
 - [ ] Exclamation points are rare; urgency is conveyed through verb choice and sentence rhythm
 - [ ] Punctuation overall feels invisible — it guides the reader without announcing itself

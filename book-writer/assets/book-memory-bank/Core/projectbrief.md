@@ -15,7 +15,7 @@ This document serves as the foundation for your book project. It defines the cor
 
 **Category**: [Adult/YA/Middle Grade/etc.]
 
-**Language**: [Language code for the ebook, such as en, en-GB, hi, or fr]
+**Language**: [Código do idioma do livro e do ebook; use pt-BR por padrão]
 
 **High-Level Concept**: [1-2 sentence description of the core concept]
 
