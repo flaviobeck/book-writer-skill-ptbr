@@ -1,0 +1,110 @@
+# Plano de adaptação para português brasileiro
+
+## Objetivo
+
+Oferecer a escritores uma skill para criar livros em português brasileiro, com
+orientações, documentação, pastas e arquivos do livro, marcadores, mensagens e
+relatórios apresentados em português.
+
+As decisões de escopo estão registradas na
+[ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md).
+
+## Escopo
+
+- Adaptar instruções, exemplos e regras de escrita ao português brasileiro,
+  preservando a voz e as escolhas do autor.
+- Adaptar as ferramentas e os arquivos gerados, não apenas traduzir a
+  documentação.
+- Manter nomes e comandos internos dos scripts em inglês quando apropriado; o
+  agente interpreta os pedidos do escritor em português e executa as ferramentas.
+- Suportar somente projetos criados com a versão em português deste fork.
+- Usar `[PESQUISA NECESSARIA: descrição]` para indicar pesquisa pendente.
+
+Estão fora do escopo a compatibilidade ou migração de projetos criados com a
+versão original, a tradução de detalhes internos invisíveis ao escritor e a
+alteração da licença, dos créditos ou do histórico original.
+
+## Mapeamento
+
+| Área | Tratamento |
+|---|---|
+| [Instruções da skill](../book-writer/SKILL.md) e [referências](../book-writer/references) | Adaptar comportamento, regras linguísticas, exemplos e conteúdos gerados. |
+| [Banco de memória](../book-writer/assets/book-memory-bank), incluindo modelos | Traduzir arquivos e nomes visíveis; coordenar os formatos com os scripts. |
+| [Scripts de produção](../book-writer/assets/book-memory-bank/Production/Scripts) e [regras do Vale](../book-writer/assets/book-memory-bank/Production/Vale) | Adaptar a lógica necessária ao português sem exigir tradução dos nomes e comandos internos. |
+| [README](../README.md) e [documentação de uso](../docs) | Traduzir instalação, recursos, estrutura e exemplos de uso. |
+| [Testes](../tests) e [verificação do repositório](../scripts/check_repo.py) | Ajustar e acrescentar testes para os comportamentos modificados; não é necessário traduzir detalhes internos. |
+| [Licença](../LICENSE), [créditos](../book-writer/THIRD_PARTY_NOTICES.md) e [histórico](../CHANGELOG.md) | Preservar os conteúdos originais; registrar mudanças do fork em novas entradas quando necessário. |
+
+## Etapas
+
+### 1. Definir o padrão da experiência — prioridade alta
+
+- Definir nomes em português para pastas, arquivos e campos do livro usados
+  pelo escritor.
+- Estabelecer o português brasileiro como padrão, respeitando as escolhas do
+  autor.
+- Identificar onde cada nome é criado, lido ou exibido, para coordenar as
+  alterações entre agente, modelos, scripts, testes e documentação.
+
+**Resultado:** padrão de nomes e regras para orientar as próximas etapas.
+
+### 2. Adaptar as instruções de escrita — prioridade alta
+
+- Atualizar as instruções centrais e as referências do agente.
+- Adaptar ortografia, gramática, pontuação, diálogos e exemplos ao português
+  brasileiro, inclusive o uso de travessão em falas.
+- Adaptar rimas, ritmo e alfabetização nos recursos infantis.
+- Preservar a voz do autor e não tratar sinais estilísticos como prova de
+  texto gerado por IA.
+
+**Resultado:** o agente orienta a escrita e a revisão sem aplicar regras
+inglesas inadequadas.
+
+### 3. Adaptar ferramentas e formatos — prioridade alta
+
+- Atualizar os scripts e as regras de auditoria para os novos nomes e formatos.
+- Reconhecer falas com travessão e revisar padrões de auditoria e continuidade
+  para português brasileiro.
+- Reconhecer o marcador de pesquisa pendente e bloquear a exportação final
+  enquanto houver pendências, preservando a opção de rascunho.
+- Configurar o idioma correto na exportação e garantir que resultados e
+  mensagens apresentados ao escritor sejam compreensíveis em português.
+- Preservar os nomes e comandos internos dos scripts quando não houver motivo
+  funcional para alterá-los.
+- Verificar o suporte real das ferramentas opcionais antes de anunciar
+  correção automática de português.
+
+**Resultado:** as ferramentas funcionam com os nomes e marcadores em português
+dos projetos criados pelo fork, mantendo comandos internos quando apropriado.
+
+### 4. Adaptar memória e modelos — prioridade média
+
+- Traduzir e adequar os arquivos do banco de memória e os modelos de
+  planejamento, personagens, capítulos, pesquisa e publicação.
+- Coordenar campos e cabeçalhos traduzidos com os scripts que os interpretam.
+
+**Resultado:** os arquivos gerados são compreensíveis ao escritor e funcionam
+com o agente e as ferramentas.
+
+### 5. Traduzir a documentação de uso — prioridade média
+
+- Atualizar o README, o guia de uso, a lista de recursos e os guias de pastas,
+  modelos e produção.
+- Apontar a instalação para este fork e documentar suas limitações reais.
+- Revisar o [processo de atualização de versões](Howto_Update_Versions.md):
+  atualizações da origem também exigem revisão de código e formatos.
+
+**Resultado:** o escritor consegue instalar e usar o fork com orientações
+coerentes com a implementação.
+
+### 6. Validar o fluxo completo — obrigatório para conclusão
+
+Criar um projeto novo de teste e verificar:
+
+1. Inicialização e nomes dos arquivos do livro gerados para o escritor.
+2. Planejamento, escrita e revisão de capítulos em português brasileiro.
+3. Diálogos com travessão, acentos e atualização da memória.
+4. Continuidade e pesquisa pendente.
+5. Compilação e exportação, inclusive o idioma do EPUB.
+6. Preservação do texto do autor e dos backups durante revisões.
+7. Testes automatizados e verificação da documentação.
