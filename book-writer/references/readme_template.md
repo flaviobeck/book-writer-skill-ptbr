@@ -24,23 +24,23 @@ This template is used by the AI to generate a `README.md` in the user's book pro
 *{{BOOK_TAGLINE}}*
 
 <!-- BADGES: fill REPO_URL if public; use # if private; remove block entirely if no GitHub -->
-[![Status](https://img.shields.io/badge/status-in%20progress-orange?style=flat-square)]({{REPO_URL}})
-[![Chapters](https://img.shields.io/badge/chapters-{{CHAPTER_COUNT}}%20drafted-blue?style=flat-square)]({{REPO_URL}}/{{CHAPTERS_DIR}})
-[![Genre](https://img.shields.io/badge/genre-{{GENRE_BADGE}}-purple?style=flat-square)]({{REPO_URL}})
+[![Situação](https://img.shields.io/badge/situa%C3%A7%C3%A3o-em%20andamento-orange?style=flat-square)]({{REPO_URL}})
+[![Capítulos](https://img.shields.io/badge/cap%C3%ADtulos-{{CHAPTER_COUNT}}%20escritos-blue?style=flat-square)]({{REPO_URL}}/{{CHAPTERS_DIR}})
+[![Gênero](https://img.shields.io/badge/g%C3%AAnero-{{GENRE_BADGE}}-purple?style=flat-square)]({{REPO_URL}})
 
 </div>
 
 <!-- PRIVATE REPO NOTE: add this line below badges if visibility = private -->
-<!-- > *This repository is private. Update badge URLs above if you publish publicly.* -->
+<!-- > *Este repositório é privado. Atualize os links dos indicadores se ele se tornar público.* -->
 
 ---
 
-## About the Book
+## Sobre o livro
 
 **{{BOOK_TITLE}}** {{PREMISE_PARAGRAPH}}
 
 <!-- If writing in a historical genre, add this block: -->
-<!-- > *This is a work of narrative history. All dates, events, and biographical facts are grounded in historical record. Fictional elements, where present, are clearly marked.* -->
+<!-- > *Esta é uma obra de história narrativa. Datas, acontecimentos e fatos biográficos se baseiam em registros históricos. Elementos fictícios são identificados.* -->
 
 > *"{{OPENING_QUOTE}}"*
 
@@ -48,11 +48,11 @@ This template is used by the AI to generate a `README.md` in the user's book pro
 
 ---
 
-## Scope{{SCOPE_SUBTITLE}}
+## Escopo{{SCOPE_SUBTITLE}}
 
 {{SCOPE_DESCRIPTION}}
 
-| Period | Arc | Chapters |
+| Período | Arco | Capítulos |
 |---|---|---|
 {{SCOPE_TABLE_ROWS}}
 
@@ -62,27 +62,27 @@ Remove this table entirely if scope is TBD -->
 
 ---
 
-## Repository Structure
+## Estrutura do projeto
 
 ```
 {{PROJECT_ROOT_NAME}}/
-├── Chapters/ # Finished literary chapters
+├── Chapters/ # Capítulos do livro
 ├── Outlines/
-│ └── Master_Outline.md # Full story structure and chapter notes
-├── Research/ # Research tracker and continuity reports
-├── Revisions/ # Snapshots made before chapters are revised
-├── Manuscript/ # Compiled book output
-├── book-memory-bank/ # AI writing memory bank (context continuity)
-│ ├── Core/ # Project brief, story structure, characters, progress
-│ └── Style/ # Style guide and voice conventions
-└── .agents/ # Book-writer skill and AI agent configuration
+│ └── Master_Outline.md # Estrutura da história e anotações dos capítulos
+├── Research/ # Controle de pesquisa e relatórios de continuidade
+├── Revisions/ # Cópias anteriores às revisões
+├── Manuscript/ # Livro compilado
+├── book-memory-bank/ # Memória do livro
+│ ├── Core/ # Resumo do projeto, estrutura, personagens e progresso
+│ └── Style/ # Guia de estilo e convenções de voz
+└── .agents/ # Configuração da skill e do agente
 ```
 
 ---
 
-## Central Figures
+## Personagens centrais
 
-| Figure | Role |
+| Personagem | Papel |
 |---|---|
 {{FIGURES_TABLE_ROWS}}
 
@@ -93,7 +93,7 @@ Include protagonist, antagonist, and any key supporting figures gathered in the 
 
 ---
 
-## Key Events{{KEY_EVENTS_SUBTITLE}}
+## Acontecimentos importantes{{KEY_EVENTS_SUBTITLE}}
 
 {{KEY_EVENTS_LIST}}
 
@@ -103,27 +103,27 @@ Remove this section if no key events were defined -->
 
 ---
 
-## Writing Approach
+## Abordagem de escrita
 
 {{WRITING_APPROACH_PARAGRAPH}}
 
 <!-- If a style reference was given:
 The prose aims for the register of **{{STYLE_REFERENCE}}** — {{STYLE_DESCRIPTION}}.
-If historical genre: Historical claims are hedged where evidence is uncertain. [FICTION] elements are marked in the memory bank. -->
+If historical genre: Historical claims are hedged where evidence is uncertain. [FICCAO] elements are marked in the memory bank. -->
 
 ---
 
-## Progress
+## Progresso
 
-| Component | Status |
+| Item | Situação |
 |---|---|
 {{PROGRESS_TABLE_ROWS}}
 
 <!-- PROGRESS_TABLE_ROWS: generate one row per chapter/component.
-Start with all chapters as Not started. AI updates this table on each chapter write.
+Start with all chapters as Não iniciado. AI updates this table on each chapter write.
 Format:
 | {{CHAPTER_NAME}} | {{STATUS_EMOJI}} {{STATUS_TEXT}} |
-Status options: ✅ Complete / ✏️ Draft / ⬜ Not yet written -->
+Status options: ✅ Concluído / ✏️ Rascunho / ⬜ Não iniciado -->
 
 ---
 
@@ -131,23 +131,24 @@ Status options: ✅ Complete / ✏️ Draft / ⬜ Not yet written -->
 
 <!-- SOURCES_SECTION: include only if user provided sources during the Forge.
 Format:
-## Sources
+## Fontes
 
-**Primary:**
+**Primárias:**
 - {{SOURCE_1}}
 
-**Secondary:**
+**Secundárias:**
 - {{SOURCE_2}}
 
 Remove entire section if no sources were given -->
 
 ---
 
-## Status
+## Situação
 
-This book is actively being written. The repository serves as the living manuscript — chapters are added and revised as the project progresses.
+Este livro está em desenvolvimento. Os capítulos são adicionados e revisados
+conforme o projeto avança.
 
-*Started: {{START_DATE}}*
+*Início: {{START_DATE}}*
 
 <!-- ============================================================ -->
 <!-- END README TEMPLATE -->
@@ -174,6 +175,6 @@ This book is actively being written. The repository serves as the living manuscr
 | `{{FIGURES_TABLE_ROWS}}` | Forge Step 5 characters; include life dates if historical |
 | `{{KEY_EVENTS_LIST}}` | Historical events or plot beats from the Forge or draft |
 | `{{WRITING_APPROACH_PARAGRAPH}}` | Forge Step 7 style reference + historical genre note |
-| `{{PROGRESS_TABLE_ROWS}}` | One row per chapter, all start as Not yet written |
+| `{{PROGRESS_TABLE_ROWS}}` | One row per chapter, all start as Não iniciado |
 | `{{SOURCES_SECTION}}` | Forge Step 1 draft sources or user-mentioned sources |
 | `{{START_DATE}}` | Current month + year at time of initialization |

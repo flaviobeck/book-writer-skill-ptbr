@@ -14,13 +14,15 @@ Read this file in full when the user wants to create a spinoff, companion book, 
 | **Prequel** | A story set before the parent — same protagonist lineage; use this guide if the cast or premise differs substantially |
 | **Same-World New Story** | Entirely new characters in the same world with no direct cast overlap |
 
-If the user is unsure, ask: *"Is this continuing the same protagonist's main arc (sequel), or starting a new story in the same world (spinoff)?"*
+If the user is unsure, ask: *"Você quer continuar a história principal do mesmo protagonista ou começar outra história no mesmo universo?"*
 
 ---
 
 ## Trigger Phrases
 
 Activate the Spinoff Forge when the user says any of:
+- "obra derivada", "livro no mesmo universo" ou "história sobre [personagem]"
+- "prequela" ou "história paralela"
 - "spinoff" / "spin-off"
 - "companion book"
 - "same world, different story" / "same universe"
@@ -36,7 +38,7 @@ A lighter version of The Story Forge, focused on *what carries over* and *what i
 
 ### Step 1 — Identify the Parent Project
 
-> "Which existing project is this spinning off from? Share the project name or folder path, and I'll read its memory bank to understand what we're inheriting."
+> "De qual projeto existente esta história deriva? Informe o nome ou o caminho da pasta para que eu consulte a memória do livro original."
 
 Read the parent's `book-memory-bank/Core/` files silently before asking anything else.
 
@@ -44,7 +46,7 @@ Read the parent's `book-memory-bank/Core/` files silently before asking anything
 
 ### Step 2 — Inheritance Declaration
 
-> "From the parent project, what are you bringing into this spinoff? Tell me what carries over — characters, world, factions, technology, lore — and what is completely new."
+> "Quais elementos do projeto original você quer aproveitar nesta história, como personagens, mundo ou tecnologia? O que será novo?"
 
 Use their answer to populate the **Inheritance Table** (see below). If they skip, infer reasonable defaults from the parent's memory bank and confirm with one follow-up.
 
@@ -52,19 +54,19 @@ Use their answer to populate the **Inheritance Table** (see below). If they skip
 
 ### Step 3 — New Protagonist
 
-> "Who is the central character of this spinoff? This can be a secondary character from the parent, or someone brand new."
+> "Quem será o personagem central? Pode ser alguém do livro original ou um personagem novo."
 
 ---
 
 ### Step 4 — New Premise & Time Period
 
-> "What's the core story? One or two sentences — or say 'skip' if you're still working it out. Also, does this take place during, before, or after the parent's timeline?"
+> "Qual é a ideia central da história? Em que momento ela acontece em relação ao livro original? Você pode pular o que ainda não souber."
 
 ---
 
 ### Step 5 — Style Divergence (Optional)
 
-> "Should this spinoff have its own distinct voice and tone, or closely mirror the parent's style? (Say 'same' to copy the parent's style guide, 'different' to set a new one, or describe the difference.)"
+> "Esta história deve ter voz e tom próprios ou seguir o estilo do livro original? Você pode descrever a diferença ou pular."
 
 ---
 
@@ -73,18 +75,18 @@ Use their answer to populate the **Inheritance Table** (see below). If they skip
 Present a concise brief:
 
 ```
-Here's what we have for your spinoff:
+Até agora temos:
 
-Parent Project: [name]
-Spinoff Title: [title or TBD]
-Protagonist: [name or TBD]
-Time Period: [before / during / after parent — or TBD]
-Premise: [one line or TBD]
-Inherited: [list of carried-over elements]
-New: [list of new elements]
-Style: [same as parent / distinct — description]
+Projeto original: [nome]
+Título da obra derivada: [título ou a definir]
+Protagonista: [nome ou a definir]
+Época: [antes, durante ou depois da obra original; ou a definir]
+Premissa: [resumo ou a definir]
+Elementos herdados: [lista]
+Elementos novos: [lista]
+Estilo: [igual ao original ou distinto — descrição]
 
-Ready to initialize? Say yes — or adjust anything.
+Está pronto para começar ou deseja ajustar algo?
 ```
 
 On approval → run spinoff initialization (see below).
@@ -142,11 +144,11 @@ For same-world new stories (no shared characters at all), the parent memory bank
 In the spinoff's `world_and_characters.md`, reference any character inherited from the parent using a relative Markdown file link pointing to their specific profile section:
 
 ```markdown
-## [Character Name]
-> *Inherited from: [Parent Character Name](../../../book-memory-bank/Core/world_and_characters.md#character-heading)*
+## [Nome do personagem]
+> *Herdado de: [Personagem da obra original](../../../book-memory-bank/Core/world_and_characters.md#character-heading)*
 
-### Developments in [Spinoff Title]
-[Write ONLY spinoff-specific changes or actions here. Do not copy the base profile.]
+### Desenvolvimentos em [Título da obra derivada]
+[Registre apenas mudanças ou ações próprias desta obra. Não copie o perfil original.]
 ```
 
 Link to the character's heading rather than line numbers, because the parent file keeps growing. Keep each inherited character under their own heading in the parent so the link stays valid.
@@ -161,9 +163,9 @@ These rules prevent parent and spinoff from contradicting each other:
 
 1. **Parent canon is read-only in the spinoff by default.** The spinoff can expand on or reference parent events, but cannot retroactively change them.
 2. **Fate of inherited characters** — if the spinoff reveals a significant fate or change for a character who still has an open arc in the parent, flag it:
- > *"Canon Alert: [Character]'s fate in this spinoff may affect the parent's open arc. Confirm with author before writing."*
+ > *"Atenção à continuidade: o destino de [personagem] nesta obra pode afetar seu arco ainda aberto no livro original. Confirme com o autor antes de escrever."*
 3. **Timeline consistency** — use the parent's timeline as the fixed reference. Note spinoff events relative to parent chapters.
-4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[SPINOFF ADDITION]` and optionally backport them to the parent's memory bank.
+4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[ADICAO A OBRA DERIVADA]` and optionally backport them to the parent's memory bank.
 
 ---
 
@@ -175,8 +177,8 @@ When updating the spinoff's memory bank after a chapter:
 2. Check if any written event **adds new canon** that the parent should know about. If yes, note it at the bottom of the spinoff's `activeContext.md`:
 
 ```markdown
-## Proposed Parent Canon Additions
-- [Spinoff Ch. X]: [Name] established that [world fact]. Consider adding to parent's world_and_characters.md.
+## Adições propostas à obra original
+- [Capítulo X da obra derivada]: [Nome] estabeleceu [fato]. Considerar inclusão no world_and_characters.md da obra original.
 ```
 
 3. Only backport to the parent's memory bank with explicit author approval.

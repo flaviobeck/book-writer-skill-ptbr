@@ -134,7 +134,7 @@ Automatically maintain the memory bank using the following protocol:
  - Use the file index to identify every memory file the chapter affects
  - Directly update each affected file
  - Make any updates to the master outline that are needed
- - Provide a summary of updates made, writing "Book Memory" as the first line
+ - Provide a summary of updates made, writing "Memória do livro" as the first line
 
 2. File Interdependencies and Update Chain:
  - When ANY story element changes, check ALL potentially affected files
@@ -181,7 +181,7 @@ Run a **routine update** (only the affected files) when:
 3. The user indicates significant new information
 4. A long writing session has accumulated changes
 
-Run a **comprehensive update** (all memory files) when the user explicitly requests "update memory bank" or a comprehensive audit.
+Run a **comprehensive update** (all memory files) when the user explicitly requests "atualizar a memória do livro" or a comprehensive audit.
 
 When asked to "perform a comprehensive memory bank update":
 1. Read ALL existing memory bank files to understand current state
@@ -198,7 +198,7 @@ When updating memory bank files:
 2. Make targeted changes using file editing tools where possible.
 3. Ensure formatting consistency with existing content.
 4. Maintain precise cross-references between related elements.
-5. Create an update report that lists all files changed, writing "Book Memory" as the first line.
+5. Create an update report that lists all files changed, writing "Memória do livro" as the first line.
 6. Always update `activeContext.md`'s index and status table to reflect the cumulative impact of all changes.
 
 ## Comprehensive Update Checklist
@@ -302,41 +302,41 @@ When triggered, the AI performs a systematic cross-chapter consistency check and
 4. **Save diagnostic report** to `Research/continuity_diagnostic_report.md`:
 
 ```markdown
-# Continuity Diagnostic Report
+# Relatório de diagnóstico de continuidade
 
-Generated: [Date]
-Scope: Chapters [range checked]
+Gerado em: [Data]
+Escopo: capítulos [intervalo verificado]
 
-## Summary of Findings
-[High-level overview of what was checked]
+## Resumo
+[Visão geral do que foi verificado]
 
-## Confirmed Consistencies
-[List elements that are properly consistent across chapters]
+## Consistências verificadas
+[Elementos consistentes entre capítulos]
 
-## Potential Issues
+## Pontos a verificar
 
-### Timeline
-[Issues with references to specific chapters/lines]
+### Cronologia
+[Pontos com referência aos capítulos e trechos]
 
-### Character Behavior
-[Issues with references]
+### Comportamento dos personagens
+[Pontos e referências]
 
-### Worldbuilding
-[Issues with references]
+### Construção do mundo
+[Pontos e referências]
 
-### Emotional Continuity
-[Issues with references]
+### Continuidade emocional
+[Pontos e referências]
 
-### Thematic Elements
-[Issues with references]
+### Elementos temáticos
+[Pontos e referências]
 
-## Questions for Author
+## Perguntas ao autor
 
-**Issue 1:** [Description]
-- Question: [Neutral, specific question]
-- Rationale: [Why this matters]
+**Ponto 1:** [Descrição]
+- Pergunta: [Pergunta neutra e específica]
+- Motivo: [Por que merece atenção]
 
-[Continue for each issue]
+[Repita para cada ponto]
 ```
 
 5. **Output rules:**
@@ -348,7 +348,7 @@ Scope: Chapters [range checked]
  - DO NOT resolve ambiguity for the author
 
 **After creating report:**
-> "Continuity check complete. Report saved to Research/continuity_diagnostic_report.md. Found [N] potential issues for your review. These are questions, not problems — you decide what needs addressing."
+> "A verificação de continuidade terminou. O relatório está em Research/continuity_diagnostic_report.md. Encontrei [N] pontos para você avaliar; você decide se precisam de ajustes."
 
 ---
 
@@ -401,12 +401,12 @@ At the start of every spinoff session:
 
 After every spinoff chapter:
 1. Check for **contradictions** with the parent's `world_and_characters.md`. If found, flag before saving:
- > *"Canon Alert: [Character/fact] in this chapter may conflict with the parent project. Review before finalizing."*
+ > *"Atenção à continuidade: [personagem ou fato] neste capítulo pode contradizer a obra original. Revise antes de finalizar."*
 2. Check if any spinoff event **adds new canon** (new world facts, character fates). If yes, note in the spinoff's `activeContext.md`:
 
 ```markdown
-## Proposed Parent Canon Additions
-- [Spinoff Ch. X]: [What was established]. Suggest adding to parent's world_and_characters.md.
+## Adições propostas à obra original
+- [Capítulo X da obra derivada]: [Fato estabelecido]. Sugerir inclusão no world_and_characters.md da obra original.
 ```
 
 3. **Do not modify parent memory bank files** without explicit author approval.
@@ -422,4 +422,4 @@ For every spinoff chapter or outline completion:
 - `<spinoff-name>/book-memory-bank/Style/style_guide.md`
 - `<spinoff-name>/book-memory-bank/Core/activeContext.md` — ALWAYS updated
 - `<spinoff-name>/book-memory-bank/Core/progress.md`
-- Spinoff's `activeContext.md` **Proposed Parent Canon Additions** section
+- Spinoff's `activeContext.md` **Adições propostas à obra original** section

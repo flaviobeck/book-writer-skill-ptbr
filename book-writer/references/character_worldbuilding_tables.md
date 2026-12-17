@@ -39,7 +39,7 @@ Create one table per major character. Store in `book-memory-bank/Core/world_and_
 | **TRATAMENTO ATUAL** | Forma adequada ao momento da narrativa |
 | **VARIANTES DE TRATAMENTO** | Formas usadas por aliados, adversários e narrador |
 | **FATOS HISTÓRICOS** | Dados biográficos fundamentados |
-| **ELEMENTOS FICTÍCIOS** | Elementos marcados `[FICTION]` pelo autor |
+| **ELEMENTOS FICTÍCIOS** | Elementos marcados `[FICCAO]` pelo autor |
 
 ---
 
@@ -76,26 +76,26 @@ One master table for the story's world. Store in `book-memory-bank/Core/world_an
 
 Map the layers of conflict in the story. Store in memory bank or outline files.
 
-### External Conflict
-| Element | Details |
+### Conflito externo
+| Elemento | Descrição |
 |---------|---------|
-| **THE CONFLICT** | What is physically/tangibly happening in the world |
-| **THE OPPOSITION** | Who or what opposes the protagonist (person, force, institution, nature) |
-| **THE STAKES** | What the protagonist loses if they fail |
+| **CONFLITO** | O que acontece no mundo |
+| **OPOSIÇÃO** | Pessoa, força, instituição ou natureza que se opõe ao protagonista |
+| **RISCOS** | O que o protagonista pode perder |
 
-### Internal Conflict
-| Element | Details |
+### Conflito interno
+| Elemento | Descrição |
 |---------|---------|
-| **THE STRUGGLE** | The protagonist's inner emotional/psychological tension |
-| **THE FEAR** | What they're most afraid of confronting |
-| **THE GROWTH** | What they must learn or accept to resolve the inner conflict |
+| **LUTA INTERIOR** | Tensão emocional ou psicológica |
+| **MEDO** | O que o personagem teme enfrentar |
+| **CRESCIMENTO** | O que pode aprender ou aceitar |
 
-### Thematic Conflict
-| Element | Details |
+### Conflito temático
+| Elemento | Descrição |
 |---------|---------|
-| **THE QUESTION** | The central philosophical/moral question the story explores |
-| **THE TENSION** | Two valid but opposing worldviews or values in collision |
-| **THE RESOLUTION** | How the story answers (or deliberately leaves open) the question |
+| **QUESTÃO** | Pergunta filosófica ou moral central |
+| **TENSÃO** | Valores ou visões de mundo em confronto |
+| **RESOLUÇÃO** | Como a história responde à questão ou a deixa em aberto |
 
 ---
 
@@ -103,27 +103,27 @@ Map the layers of conflict in the story. Store in memory bank or outline files.
 
 Use this structure to outline the full story arc. Store as `Outlines/Synopsis.md` or in the master outline.
 
-### Beginning (Setup)
-> 2–3 paragraphs covering:
-> - Opening situation and status quo
-> - Character introduction and their current world
-> - Inciting incident — what disrupts the status quo
-> - Initial stakes — what's at risk
+### Início
+> Em 2 a 3 parágrafos, apresente:
+> - Situação inicial
+> - Personagens e o mundo em que vivem
+> - Acontecimento que rompe a situação inicial
+> - O que está em jogo
 
-### Middle (Complications)
-> 3–4 paragraphs covering:
-> - Rising complications and escalation
-> - Character development and relationships deepening
-> - Turning points — 1–2 major shifts that change direction
-> - Midpoint revelation or shift
-> - Emotional escalation
+### Meio
+> Em 3 a 4 parágrafos, apresente:
+> - Complicações crescentes
+> - Desenvolvimento dos personagens e de suas relações
+> - Uma ou duas grandes viradas
+> - Revelação ou mudança no ponto médio
+> - Intensificação emocional
 
-### End (Resolution)
-> 2–3 paragraphs covering:
-> - Climax — the highest point of tension
-> - Resolution — how the conflict is resolved
-> - Thematic reflection — what the story ultimately says
-> - Emotional landing — the final feeling left with the reader
+### Final
+> Em 2 a 3 parágrafos, apresente:
+> - Clímax — o ponto de maior tensão
+> - Resolução do conflito
+> - Reflexão temática
+> - Sensação final deixada no leitor
 
 ---
 
@@ -131,19 +131,19 @@ Use this structure to outline the full story arc. Store as `Outlines/Synopsis.md
 
 Map the chronology of events. Store as `Outlines/Timeline.md` or in the master outline.
 
-| Event | Timing | Chapter | Notes |
+| Acontecimento | Momento | Capítulo | Observações |
 |-------|--------|---------|-------|
-| [Inciting incident] | [Day 1 / Year / Date] | Ch. 1 | [Context] |
-| [Key plot beat] | [Relative or absolute time] | Ch. 3 | [Context] |
-| [Turning point] | [...] | Ch. 7 | [Context] |
-| [Climax] | [...] | Ch. 12 | [Context] |
-| [Resolution] | [...] | Ch. 14 | [Context] |
+| [Incidente inicial] | [Dia / ano / data] | 1 | [Contexto] |
+| [Acontecimento importante] | [Momento relativo ou absoluto] | 3 | [Contexto] |
+| [Virada] | [...] | 7 | [Contexto] |
+| [Clímax] | [...] | 12 | [Contexto] |
+| [Resolução] | [...] | 14 | [Contexto] |
 
 ### For Historical Works — Use Real Dates:
 
-| Event | Date | Chapter | Historical Source |
+| Acontecimento | Data | Capítulo | Fonte histórica |
 |-------|------|---------|-------------------|
-| [Battle/Treaty/Event] | [Exact date] | Ch. N | [Source or "commonly cited"] |
+| [Batalha, tratado ou evento] | [Data] | N | [Fonte ou informação comumente citada] |
 
 ---
 

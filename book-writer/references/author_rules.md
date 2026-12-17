@@ -110,7 +110,7 @@ A historical figure's title or honorific must only be used from the moment in th
 - *Bajirao* is correct before his appointment as Peshwa (1720). Afterward: *Peshwa Bajirao*.
 
 When uncertain of the conferral date, flag it explicitly rather than guess:
-> *"The date [figure] received the title '[title]' is uncertain — marking as circa [year]."*
+> *"A data em que [pessoa] recebeu o título '[título]' é incerta; vou registrá-la como aproximada e indicar a dúvida."*
 
 This rule applies throughout: in prose, in dialogue attribution, in chapter headings, and in memory bank character entries.
 

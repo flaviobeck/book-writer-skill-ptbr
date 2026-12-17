@@ -293,7 +293,7 @@ On approval → run Workflow 1 initialization (copy memory bank, fill Core files
 
 ### Rules
 - All dates, names, battle outcomes, and biographical facts default to historically recorded values.
-- If the user wants a fictional element (invented character, altered timeline, fictitious event), they prefix it with `[FICTION]` in conversation or in their draft. The AI accepts it, marks it as `[FICTION]` in the memory bank, and never treats it as historical fact.
+- If the user wants a fictional element (invented character, altered timeline, fictitious event), they prefix it with `[FICCAO]` in conversation or in their draft. The AI accepts it, marks it as `[FICCAO]` in the memory bank, and never treats it as historical fact.
 - When encountering gaps or disputed facts, the AI flags them:
  > *"As fontes não são conclusivas sobre a data de X. Você prefere usar a data mais citada ou indicá-la como aproximada?"*
 - Historical accuracy applies to: names, dates of birth/death, battles, political events, titles, geographic names, and genealogy.

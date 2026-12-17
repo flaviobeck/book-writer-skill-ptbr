@@ -89,7 +89,7 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 
 - [ ] All dates, battles, and biographical facts match historical record
 - [ ] Titles and honorifics are timeline-correct
-- [ ] Fictional elements are explicitly marked `[FICTION]` in memory bank
+- [ ] Fictional elements are explicitly marked `[FICCAO]` in memory bank
 - [ ] Disputed facts are flagged with the approach taken
 - [ ] Cultural customs and language are period-appropriate
 

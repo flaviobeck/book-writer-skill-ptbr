@@ -57,7 +57,7 @@ NON-FICTION
 
 **You:** *"2 — Historical Fiction."*
 
-**AI:** *"Historical genre features are now active. All dates, titles, and events default to the historical record. You can mark invented elements with `[FICTION]` anytime. What's the story about?"*
+**AI:** *"Historical genre features are now active. All dates, titles, and events default to the historical record. You can mark invented elements with `[FICCAO]` anytime. What's the story about?"*
 
 **You:** *"The rise of the Maratha Empire — seen through the eyes of Bajirao I."*
 
@@ -156,10 +156,10 @@ Applies automatically when your genre is historical or you mention real figures.
 ### Flagging a fiction element
 
 ```
-"[FICTION] Bajirao to have a childhood friend who fights at Palkhed."
+"[FICCAO] Bajirao to have a childhood friend who fights at Palkhed."
 ```
 
-> **AI:** *"Added and marked `[FICTION]`. He won't be treated as a historical figure. Do you have a name, or shall I suggest a period-appropriate one?"*
+> **AI:** *"Added and marked `[FICCAO]`. He won't be treated as a historical figure. Do you have a name, or shall I suggest a period-appropriate one?"*
 
 > **You:** *"Suggest one."*
 
@@ -540,7 +540,7 @@ A `README.md` is generated in your project root on initialization — title, bad
 | `"Create a scene card for Chapter N, Scene X"` | Atomic scene planning card |
 | `"Let's build out [character]"` | Character brainstorming with structured profile table |
 | `"Build a worldbuilding table"` | Structured world profile creation |
-| `"[FICTION] ..."` | Mark an invented element in historical genres |
+| `"[FICCAO] ..."` | Mark an invented element in historical genres |
 | `"Write chapter [N]"` | Writes the chapter |
 | `"Outline chapter [N]"` | Writes the chapter outline |
 | `"Write the master outline"` | Creates `Outlines/Master_Outline.md` |
@@ -589,7 +589,7 @@ Everything this skill can do, at a glance:
 |---|---|
 | **Initialization** | One-time Story Forge onboarding, fast-track mode, draft import, genre auto-detection |
 | **Genre Support** | Literary fiction, historical, fantasy, sci-fi, thriller, horror, romance, adventure, mystery, biographical, YA, children's, short stories |
-| **Historical** | Title/honorific timeline rules, `[FICTION]` marking, contextual address by speaker relationship, fact-checking with dispute flags |
+| **Historical** | Title/honorific timeline rules, `[FICCAO]` marking, contextual address by speaker relationship, fact-checking with dispute flags |
 | **Dialogue** | Multi-language support — Hinglish, Hindi, Marathi, French, Spanish, Italian, German and more woven naturally |
 | **Planning** | Book size options (MVB/Short/Full/Novel), Pacing Blueprint, narrative structure, emotional core discovery, synopsis templates, timeline mapping |
 | **Scene Planning** | Scene Card template — Goal-Conflict-Outcome-Aftermath engine for atomic scene-level planning |

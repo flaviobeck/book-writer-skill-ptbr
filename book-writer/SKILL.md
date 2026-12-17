@@ -157,7 +157,7 @@ Maintaining the Book Memory Bank is essential for consistency. You must seamless
 1. Consult `references/book_memory_protocol.md` for the strict rules on how and when to update the memory bank files.
 2. Keep `Core/continuity_ledger.md` current with characters, deaths, promises, secrets, and fixed facts.
 3. Consult `references/memory_update_prompts.md` for specific criteria on what changes should trigger file modifications (e.g., character traits, plot developments, world-building).
-4. If the user explicitly says "update memory bank", perform a comprehensive audit and update across all memory files based on the most recent chapter or outline. Always provide a clear summary of which files were updated and what changed.
+4. If the user explicitly says "atualizar a memória do livro" or requests an equivalent comprehensive update, perform a comprehensive audit and update across all memory files based on the most recent chapter or outline. Always provide a clear summary of which files were updated and what changed.
 
 ### 5. Chapter Review & Revision
 When the user asks to review, revise, or polish a chapter:

@@ -95,10 +95,10 @@ For prose writing, chapters must be drafted one by one:
 ## Status Communication
 
 When launching parallel outlining or review tasks:
-> "Launched [N] parallel agents for [task description]. Estimated time: [X] minutes."
+> "Iniciei [N] tarefas em paralelo para [descrição]."
 
 As tasks complete:
-> "Task [N] of [Total] completed."
+> "Tarefa [N] de [total] concluída."
 
 When all tasks are done:
-> "All [N] chapters processed. Ready for the final continuity check?"
+> "Os [N] capítulos foram processados. Podemos verificar a continuidade do conjunto."

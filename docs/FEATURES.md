@@ -105,7 +105,7 @@
 | **Cold Reader** | A fresh reader reports boredom, confusion, and what works |
 | **Title-Timeline Rule** | Correct historical address based on scene date |
 | **Contextual Address** | Different characters use different titles for same figure |
-| **`[FICTION]` Marking** | Explicit tagging of invented historical elements |
+| **`[FICCAO]` Marking** | Explicit tagging of invented historical elements |
 
 </td>
 </tr>
@@ -142,7 +142,7 @@
 | `"Export the book"` | Builds Word and EPUB files |
 | `"Check for consistency"` | Flags contradictions across memory bank |
 | `"Compile the book"` | Combines chapters in reading order into `Manuscript/` |
-| `"[FICTION] ..."` | Marks an invented element (historical genres) |
+| `"[FICCAO] ..."` | Marks an invented element (historical genres) |
 
 ---
 
@@ -153,7 +153,7 @@ Activates automatically when you choose a historical genre or mention real figur
 - All dates, battles, titles, and biographical facts historically verified
 - Figures addressed by titles they've earned *at the scene's point in time*
 - Different characters address the same figure differently — context matters
-- Invented elements accepted when prefixed with `[FICTION]`
+- Invented elements accepted when prefixed with `[FICCAO]`
 
 ---
 
