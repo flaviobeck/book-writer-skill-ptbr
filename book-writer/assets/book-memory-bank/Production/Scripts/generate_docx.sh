@@ -3,7 +3,7 @@
 # Build a Word document from the chapters.
 #
 # Usage: generate_docx.sh [--draft] [--no-open]
-#   --draft    Allow open [NEED RESEARCH] flags and write BOOK_DRAFT.docx.
+#   --draft    Permitir marcadores [PESQUISA NECESSARIA] e escrever LIVRO_RASCUNHO.docx.
 #   --no-open  Do not open the finished file (use this for automated runs).
 #
 # The previous document is only replaced after a successful conversion.
@@ -12,8 +12,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-MANUSCRIPT_DIR="$PROJECT_ROOT/Manuscript"
-COMBINED_FILE="$MANUSCRIPT_DIR/COMBINED.md"
+MANUSCRIPT_DIR="$PROJECT_ROOT/Manuscrito"
+COMBINED_FILE="$MANUSCRIPT_DIR/LIVRO_COMPILADO.md"
 REF_DOCX="$SCRIPT_DIR/reference.docx"
 LUA_FILTER="$SCRIPT_DIR/page_breaks.lua"
 
@@ -37,10 +37,10 @@ if ! command -v pandoc >/dev/null 2>&1; then
 fi
 
 if [ "$DRAFT" -eq 1 ]; then
-    DOCX_FILE="$MANUSCRIPT_DIR/BOOK_DRAFT.docx"
+    DOCX_FILE="$MANUSCRIPT_DIR/LIVRO_RASCUNHO.docx"
     bash "$SCRIPT_DIR/combine_chapters.sh"
 else
-    DOCX_FILE="$MANUSCRIPT_DIR/BOOK.docx"
+    DOCX_FILE="$MANUSCRIPT_DIR/LIVRO.docx"
     status=0
     bash "$SCRIPT_DIR/combine_chapters.sh" --strict || status=$?
     if [ "$status" -ne 0 ]; then

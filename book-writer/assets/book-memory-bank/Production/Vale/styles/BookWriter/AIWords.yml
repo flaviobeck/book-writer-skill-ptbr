@@ -1,5 +1,5 @@
 extends: existence
-message: "'%s' is overused in AI writing. Is there a plainer word?"
+message: "'%s' está entre palavras muito usadas em textos de IA. Há uma palavra mais direta?"
 level: suggestion
 ignorecase: true
 tokens:
@@ -16,3 +16,10 @@ tokens:
   - meticulously
   - showcasing
   - interplay
+  - intrincado
+  - intrincada
+  - intrínseco
+  - intrínseca
+  - fundamental
+  - crucial
+  - testemunho

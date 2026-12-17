@@ -32,15 +32,22 @@ SLOP = (
 class Book:
     def __init__(self):
         self.root = Path(tempfile.mkdtemp())
-        (self.root / "Chapters").mkdir()
-        shutil.copytree(BANK, self.root / "book-memory-bank")
-        self.script = self.root / "book-memory-bank" / "Production" / "Scripts" / "book.py"
+        (self.root / "Capitulos").mkdir()
+        shutil.copytree(BANK, self.root / "Memoria_do_Livro")
+        old_ledger = self.root / "Memoria_do_Livro" / "Core" / "continuity_ledger.md"
+        new_ledger = self.root / "Memoria_do_Livro" / "Essencial" / "registro_de_continuidade.md"
+        new_ledger.parent.mkdir(parents=True, exist_ok=True)
+        if old_ledger.is_file():
+            shutil.copyfile(old_ledger, new_ledger)
+        self.script = self.root / "Memoria_do_Livro" / "Production" / "Scripts" / "book.py"
 
     def chapter(self, name, text):
-        (self.root / "Chapters" / f"{name}.md").write_text(text, encoding="utf-8")
+        (self.root / "Capitulos" / f"{name}.md").write_text(text, encoding="utf-8")
 
     def ledger(self, text):
-        (self.root / "book-memory-bank" / "Core" / "continuity_ledger.md").write_text(text, encoding="utf-8")
+        ledger = self.root / "Memoria_do_Livro" / "Essencial" / "registro_de_continuidade.md"
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        ledger.write_text(text, encoding="utf-8")
 
     def run(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], cwd=str(self.root), text=True,
@@ -76,7 +83,7 @@ class AuditTests(Base):
 
     def test_audit_never_changes_chapter(self):
         self.book.chapter("Chapter01", SLOP)
-        path = self.book.root / "Chapters" / "Chapter01.md"
+        path = self.book.root / "Capitulos" / "Chapter01.md"
         before = path.read_bytes()
         self.book.run("check")
         self.book.run("audit", "--save")
@@ -122,7 +129,8 @@ class AuditTests(Base):
 
     def test_ignore_file(self):
         self.book.chapter("Chapter01", SLOP)
-        ignore = self.book.root / "book-memory-bank" / "Style" / "audit_ignore.txt"
+        ignore = self.book.root / "Memoria_do_Livro" / "Estilo" / "ignorar_na_auditoria.txt"
+        ignore.parent.mkdir(parents=True, exist_ok=True)
         ignore.write_text("em_dash\n", encoding="utf-8")
         self.assertNotIn("em_dash", self.book.rules())
 
@@ -136,7 +144,7 @@ class AuditTests(Base):
         self.book.chapter("Chapter01", CLEAN)
         result = self.book.run("audit", "9")
         self.assertEqual(result.returncode, 1)
-        self.assertIn("Could not find", result.stderr)
+        self.assertIn("Não foi possível encontrar", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
     def test_no_chapters_is_friendly(self):
@@ -200,7 +208,7 @@ class ContinuityTests(Base):
         self.book.chapter("Chapter01", CLEAN)
         result = self.book.run("continuity")
         self.assertEqual(result.returncode, 0)
-        self.assertIn("agrees", result.stdout)
+        self.assertIn("concorda", result.stdout)
 
     def test_fact_can_change_over_time(self):
         self.book.ledger("## Facts\n\n| Subject | Attribute | Value | Since |\n|---|---|---|---|\n"
@@ -217,14 +225,14 @@ class ExportTests(Base):
     def test_epub_and_docx(self):
         self.book.chapter("Prologue", "# Prologue\n\n" + CLEAN)
         self.book.chapter("Chapter01", "# One\n\n" + CLEAN)
-        brief = self.book.root / "book-memory-bank" / "Core" / "projectbrief.md"
-        brief.write_text(brief.read_text(encoding="utf-8").replace("[Your Book Title]", "The Harbor")
-                         .replace("[Author Name]", "A. Writer"), encoding="utf-8")
+        brief = self.book.root / "Memoria_do_Livro" / "Essencial" / "resumo_do_projeto.md"
+        brief.parent.mkdir(parents=True, exist_ok=True)
+        brief.write_text("**Título**: The Harbor\n\n**Autor**: A. Writer\n\n**Idioma**: pt-BR\n", encoding="utf-8")
         result = self.book.run("export", "all")
         self.assertEqual(result.returncode, 0, result.stderr)
-        manuscript = self.book.root / "Manuscript"
-        self.assertTrue((manuscript / "BOOK.docx").is_file())
-        with zipfile.ZipFile(manuscript / "BOOK.epub") as archive:
+        manuscript = self.book.root / "Manuscrito"
+        self.assertTrue((manuscript / "LIVRO.docx").is_file())
+        with zipfile.ZipFile(manuscript / "LIVRO.epub") as archive:
             opf = next(name for name in archive.namelist() if name.endswith(".opf"))
             metadata = archive.read(opf).decode("utf-8")
         self.assertIn("The Harbor", metadata)
@@ -232,14 +240,14 @@ class ExportTests(Base):
         self.assertEqual([p.name for p in manuscript.iterdir() if p.name.startswith(".")], [])
 
     def test_flags_block_final_but_not_draft(self):
-        self.book.chapter("Chapter01", CLEAN + "[NEED RESEARCH: date]")
-        manuscript = self.book.root / "Manuscript"
+        self.book.chapter("Chapter01", CLEAN + "[PESQUISA NECESSARIA: data]")
+        manuscript = self.book.root / "Manuscrito"
         manuscript.mkdir()
-        (manuscript / "BOOK.epub").write_text("PREVIOUS", encoding="utf-8")
+        (manuscript / "LIVRO.epub").write_text("PREVIOUS", encoding="utf-8")
         self.assertEqual(self.book.run("export", "epub").returncode, 1)
-        self.assertEqual((manuscript / "BOOK.epub").read_text(encoding="utf-8"), "PREVIOUS")
+        self.assertEqual((manuscript / "LIVRO.epub").read_text(encoding="utf-8"), "PREVIOUS")
         self.assertEqual(self.book.run("export", "epub", "--draft").returncode, 0)
-        self.assertTrue((manuscript / "BOOK_DRAFT.epub").is_file())
+        self.assertTrue((manuscript / "LIVRO_RASCUNHO.epub").is_file())
 
 
 class MiscTests(Base):

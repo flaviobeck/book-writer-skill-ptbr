@@ -3,23 +3,23 @@ setlocal
 
 rem Build a Word document from the chapters.
 rem Usage: generate_docx.bat [--draft] [--no-open]
-rem   --draft    Allow open [NEED RESEARCH] flags and write BOOK_DRAFT.docx.
+rem   --draft    Permitir marcadores [PESQUISA NECESSARIA] e escrever LIVRO_RASCUNHO.docx.
 rem   --no-open  Do not open the file or pause (use this for automated runs).
 rem The previous document is only replaced after a successful conversion.
 
 set "SCRIPTS=%~dp0"
-set "MANUSCRIPT=%~dp0..\..\..\Manuscript"
-set "COMBINED=%MANUSCRIPT%\COMBINED.md"
+set "MANUSCRIPT=%~dp0..\..\..\Manuscrito"
+set "COMBINED=%MANUSCRIPT%\LIVRO_COMPILADO.md"
 set "REFERENCE=%SCRIPTS%reference.docx"
 set "FILTER=%SCRIPTS%page_breaks.lua"
-set "OUTPUT=%MANUSCRIPT%\BOOK.docx"
+set "OUTPUT=%MANUSCRIPT%\LIVRO.docx"
 set "STRICT=-Strict"
 set "OPEN=1"
 
 :parse
 if "%~1"=="" goto parsed
 if /i "%~1"=="--draft" (
-    set "OUTPUT=%MANUSCRIPT%\BOOK_DRAFT.docx"
+    set "OUTPUT=%MANUSCRIPT%\LIVRO_RASCUNHO.docx"
     set "STRICT="
     shift
     goto parse

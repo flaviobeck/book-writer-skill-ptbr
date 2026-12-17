@@ -1,11 +1,11 @@
-# Combine chapter files into Manuscript\COMBINED.md.
+# Combine chapter files into Manuscrito\LIVRO_COMPILADO.md.
 #
 # Reading order: Prologue, Chapter 1..N (InterludeN follows ChapterN), Epilogue.
 # Names may use spaces, underscores, or hyphens: Chapter01.md, chapter-1.md,
 # "Chapter 1 - The Road.md". Old copies such as Chapter01_old.md are skipped.
 #
 # Usage: combine_chapters.ps1 [-Strict]
-#   -Strict  Stop if any chapter still contains a [NEED RESEARCH] flag.
+#   -Strict  Stop if any chapter still contains a [PESQUISA NECESSARIA] flag.
 #
 # Exit codes: 0 success, 1 assembly error, 3 open research flags.
 # The previous COMBINED.md is only replaced after a complete, successful build.
@@ -15,13 +15,13 @@ param([switch]$Strict)
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = (Get-Item $PSScriptRoot).Parent.Parent.Parent.FullName
-$chaptersDir = Join-Path $projectRoot 'Chapters'
-$manuscriptDir = Join-Path $projectRoot 'Manuscript'
-$outputFile = Join-Path $manuscriptDir 'COMBINED.md'
-$frontMatterFile = Join-Path $projectRoot 'Front_Matter.md'
-$backMatterFile = Join-Path $projectRoot 'Back_Matter.md'
+$chaptersDir = Join-Path $projectRoot 'Capitulos'
+$manuscriptDir = Join-Path $projectRoot 'Manuscrito'
+$outputFile = Join-Path $manuscriptDir 'LIVRO_COMPILADO.md'
+$frontMatterFile = Join-Path $projectRoot 'Elementos_Iniciais.md'
+$backMatterFile = Join-Path $projectRoot 'Elementos_Finais.md'
 $pageBreak = "<div style='page-break-before: always;'></div>"
-$flag = '[NEED RESEARCH'
+$flag = '[PESQUISA NECESSARIA'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Write-BookWarning([string]$Message) {
@@ -37,20 +37,20 @@ function Stop-Build([string]$Message, [int]$Code = 1) {
 # copy, and $null for a file that is not part of the book.
 function Get-ChapterKey([string]$Stem) {
     $name = $Stem.ToLowerInvariant()
-    if ($name -match '^prologue(.*)$') {
+    if ($name -match '^(?:pr(?:o|ó)logo|prologue)(.*)$') {
         $section = 0; $number = 0; $order = 0; $rest = $Matches[1]
-    } elseif ($name -match '^chapter[\s_.-]*(\d+)(.*)$') {
+    } elseif ($name -match '^(?:cap(?:i|í)tulo|chapter)[\s_.-]*(\d+)(.*)$') {
         $section = 1; $number = [int]$Matches[1]; $order = 0; $rest = $Matches[2]
-    } elseif ($name -match '^interlude[\s_.-]*(\d+)(.*)$') {
+    } elseif ($name -match '^(?:interl(?:u|ú)dio|interlude)[\s_.-]*(\d+)(.*)$') {
         $section = 1; $number = [int]$Matches[1]; $order = 1; $rest = $Matches[2]
-    } elseif ($name -match '^epilogue(.*)$') {
+    } elseif ($name -match '^(?:ep(?:i|í)logo|epilogue)(.*)$') {
         $section = 2; $number = 0; $order = 0; $rest = $Matches[1]
     } else {
         return $null
     }
 
     $rest = ($rest -replace '[()]', ' ') -replace '^[\s_.-]+', '' -replace '[\s_.-]+$', ''
-    if ($rest -match '^(old|draft|backup|bak|copy|wip|archive|prev|previous|v\d+|rev\d*)([\s_.-]*\d+)?$') {
+    if ($rest -match '^(antigo|rascunho|backup|copia|copy|bak|draft|old|reserva|arquivo|anterior|prev|previous|archive|wip|v\d+|rev\d*)([\s_.-]*\d+)?$') {
         return 'retired'
     }
     return [pscustomobject]@{ Section = $section; Number = $number; Order = $order }
@@ -108,7 +108,7 @@ function Format-SceneBreaks([string]$Text) {
 }
 
 if (-not (Test-Path -LiteralPath $chaptersDir -PathType Container)) {
-    Stop-Build "Chapters directory not found at $chaptersDir"
+    Stop-Build "Pasta de capítulos não encontrada em $chaptersDir"
 }
 New-Item -ItemType Directory -Force -Path $manuscriptDir | Out-Null
 
@@ -161,7 +161,7 @@ try {
         }
         $count = ([regex]::Matches($texts[$source], [regex]::Escape($flag))).Count
         if ($count -gt 0) {
-            Write-BookWarning "$(Split-Path -Leaf $source) has $count open [NEED RESEARCH] flag(s)"
+            Write-BookWarning "$(Split-Path -Leaf $source) tem $count marcador(es) [PESQUISA NECESSARIA] aberto(s)"
             $flagged += $count
         }
     }

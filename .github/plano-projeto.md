@@ -68,6 +68,11 @@ inglesas inadequadas.
 
 ### 3. Adaptar ferramentas e formatos — prioridade alta
 
+**Concluída:** scripts de montagem, Word e EPUB, auditoria, continuidade,
+marcadores de pesquisa e regras do Vale adaptados aos formatos aprovados em
+português brasileiro. Os caminhos, nomes de exportação e o idioma padrão
+`pt-BR` estão alinhados à tabela de nomes.
+
 - Atualizar os scripts e as regras de auditoria para os novos nomes e formatos.
 - Reconhecer falas com travessão e revisar padrões de auditoria e continuidade
   para português brasileiro.

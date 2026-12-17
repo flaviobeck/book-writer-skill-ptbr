@@ -31,14 +31,14 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT = SCRIPT_DIR.parents[2]
-CHAPTERS = PROJECT / "Chapters"
-BANK = PROJECT / "book-memory-bank"
-MANUSCRIPT = PROJECT / "Manuscript"
-RESEARCH = PROJECT / "Research"
-BASELINE = BANK / "Style" / "voice_baseline.json"
-IGNORE = BANK / "Style" / "audit_ignore.txt"
-LEDGER = BANK / "Core" / "continuity_ledger.md"
-FLAG = "[NEED RESEARCH"
+CHAPTERS = PROJECT / "Capitulos"
+BANK = PROJECT / "Memoria_do_Livro"
+MANUSCRIPT = PROJECT / "Manuscrito"
+RESEARCH = PROJECT / "Pesquisa"
+BASELINE = BANK / "Estilo" / "perfil_de_voz.json"
+IGNORE = BANK / "Estilo" / "ignorar_na_auditoria.txt"
+LEDGER = BANK / "Essencial" / "registro_de_continuidade.md"
+FLAG = "[PESQUISA NECESSARIA"
 MIN_SAMPLE_WORDS = 300
 GOOD_SAMPLE_WORDS = 1500
 
@@ -48,7 +48,7 @@ ABBREVIATIONS = re.compile(r"\b(Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|vs|etc)\.")
 
 # ---------------------------------------------------------------- Chapters
 
-RETIRED = re.compile(r"^(old|draft|backup|bak|copy|wip|archive|prev|previous|v\d+|rev\d*)([\s_.-]*\d+)?$")
+RETIRED = re.compile(r"^(antigo|rascunho|backup|copia|copy|bak|draft|old|reserva|arquivo|anterior|prev|previous|archive|wip|v\d+|rev\d*)([\s_.-]*\d+)?$")
 
 
 class BookError(Exception):
@@ -57,19 +57,19 @@ class BookError(Exception):
 
 def chapter_key(stem):
     name = stem.lower()
-    match = re.match(r"^prologue(.*)$", name)
+    match = re.match(r"^(?:pr(?:o|ó)logo|prologue)(.*)$", name)
     if match:
         key, rest = (0, 0, 0), match.group(1)
     else:
-        match = re.match(r"^chapter[\s_.-]*(\d+)(.*)$", name)
+        match = re.match(r"^(?:cap(?:i|í)tulo|chapter)[\s_.-]*(\d+)(.*)$", name)
         if match:
             key, rest = (1, int(match.group(1)), 0), match.group(2)
         else:
-            match = re.match(r"^interlude[\s_.-]*(\d+)(.*)$", name)
+            match = re.match(r"^(?:interl(?:u|ú)dio|interlude)[\s_.-]*(\d+)(.*)$", name)
             if match:
                 key, rest = (1, int(match.group(1)), 1), match.group(2)
             else:
-                match = re.match(r"^epilogue(.*)$", name)
+                match = re.match(r"^(?:ep(?:i|í)logo|epilogue)(.*)$", name)
                 if not match:
                     return None
                 key, rest = (2, 0, 0), match.group(1)
@@ -80,24 +80,24 @@ def chapter_key(stem):
 def label(key):
     section, number, order = key
     if section == 0:
-        return "Prologue"
+        return "Prólogo"
     if section == 2:
-        return "Epilogue"
-    return f"Interlude {number}" if order else f"Chapter {number}"
+        return "Epílogo"
+    return f"Interlúdio {number}" if order else f"Capítulo {number}"
 
 
 def parse_reference(text):
     text = (text or "").strip().lower().strip("*")
     if not text or text in {"-", "—", "–", "none", "n/a", "tbd", "open"}:
         return None
-    if text.startswith("prologue"):
+    if text.startswith("prólogo") or text.startswith("prologo") or text.startswith("prologue"):
         return (0, 0, 0)
-    if text.startswith("epilogue"):
+    if text.startswith("epílogo") or text.startswith("epilogo") or text.startswith("epilogue"):
         return (2, 0, 0)
-    match = re.match(r"^interlude\s*(\d+)", text)
+    match = re.match(r"^(?:interl(?:u|ú)dio|interlude)\s*(\d+)", text)
     if match:
         return (1, int(match.group(1)), 1)
-    match = re.match(r"^(?:chapter|ch\.?)?\s*(\d+)", text)
+    match = re.match(r"^(?:cap(?:i|í)tulo|cap\.?|cáp\.?|chapter|ch\.?)?\s*(\d+)", text)
     if match:
         return (1, int(match.group(1)), 0)
     return None
@@ -105,7 +105,7 @@ def parse_reference(text):
 
 def book_chapters():
     if not CHAPTERS.is_dir():
-        raise BookError(f"No Chapters folder found at {CHAPTERS}")
+        raise BookError(f"Pasta de capítulos não encontrada em {CHAPTERS}")
     found = {}
     for path in sorted(CHAPTERS.glob("*.md")):
         key = chapter_key(path.stem)
@@ -134,7 +134,7 @@ def select_chapters(requests):
     for request in requests:
         key = parse_reference(request)
         if key not in chapters:
-            raise BookError(f"Could not find chapter '{request}'")
+            raise BookError(f"Não foi possível encontrar o capítulo '{request}'")
         chosen[key] = chapters[key]
     return dict(sorted(chosen.items()))
 
@@ -165,6 +165,16 @@ def split_dialogue(text):
             start = None
     if start is not None:
         spans.append((start, len(text)))
+    for match in re.finditer(r"(?m)^[ \t]*[—–][^\n]*(?:\n|$)", text):
+        spans.append(match.span())
+    spans = sorted(set(spans))
+    merged = []
+    for begin, end in spans:
+        if merged and begin <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((begin, end))
+    spans = merged
     if not spans:
         pattern = r"(?:(?<=^)|(?<=[\s(]))[‘'](?=\S).+?[’'](?=[\s.,!?;:)]|$)"
         spans = [match.span() for match in re.finditer(pattern, text, flags=re.S)]
@@ -344,8 +354,10 @@ WISDOM_CLOSER = re.compile(
 )
 DEFAULT_NAMES = re.compile(r"\b(Elara|Elias|Kael|Kaelen|Seraphina|Lyra|Aris|Thorne|Voss|Blackwood|Eldora)\b")
 STOPWORDS = set(
-    "a an and are as at be but by for from had has have he her his i if in into is it its me my no not of on or our "
-    "she so than that the their them then there they this to up was we were what when which who will with would you".split()
+    "a ao aos as o os um uma uns umas e ou mas se que com de da das do dos em no na nos nas por para sobre "
+    "como quando enquanto porque sem seu sua seus suas ele ela eles elas meu minha meus minhas nosso nossa "
+    "nossos nossas isto isso aquilo lhe lhes foi são era eram será seria foi ter tenha têm tinha tinham "
+    "muito pouca pouco mais menos já ainda não nem aqui ali entre depois antes então".split()
 )
 RATE_RULE_IDS = {rule.id for rule in RATE_RULES}
 
@@ -518,7 +530,7 @@ def book_findings(results, ignores):
 def run_audit(requests):
     chapters = select_chapters(requests)
     if not chapters:
-        raise BookError("No chapters found yet. Add a file such as Chapters/Chapter01.md.")
+        raise BookError("Nenhum capítulo encontrado. Adicione um arquivo como Capitulos/Capitulo01.md.")
     baseline = load_baseline()
     ignores = audit_ignores()
     results = [audit_chapter(key, path, baseline, ignores) for key, path in chapters.items()]
@@ -534,11 +546,11 @@ def render_audit(results, notes, baseline, show_all=False):
     words = sum(item["words"] for item in results)
     fixes = sum(1 for item in results for finding in item["findings"] if finding["level"] == "FIX")
     reviews = sum(1 for item in results for finding in item["findings"] if finding["level"] == "REVIEW")
-    out = [f"Prose Audit: {len(results)} chapter(s), {words:,} words",
-           "These are patterns to read, not proof of AI writing. Nothing was changed."]
-    out.append("Compared with your own writing." if baseline else "Using default limits. Run the voice command to compare with your own style.")
+    out = [f"Auditoria de prosa: {len(results)} capítulo(s), {words:,} palavras",
+           "São padrões para leitura, não prova de texto feito por IA. Nada foi alterado."]
+    out.append("Comparação com a escrita do autor." if baseline else "Limites padrão. Use o comando voice com uma amostra da própria escrita.")
     if looks_non_english(results):
-        out.append("Note: these checks are built for English, so results for this text may not be useful.")
+        out.append("Observação: estas verificações não substituem uma revisão completa em português brasileiro.")
     out.append(f"\nSummary: {fixes} to fix, {reviews} to review")
     for item in results:
         if not item["findings"]:
@@ -606,25 +618,53 @@ def command_voice(args):
 
 # ---------------------------------------------------------------- Continuity
 
-COLORS = set("amber black blond blonde blue brown chestnut copper dark gold golden gray green grey hazel red silver violet white".split())
+COLORS = set(
+    "âmbar ambar preto preta loiro loira azul marrom castanho castanha cobre dourado dourada "
+    "cinza cinzento cinzenta ouro verde azulada avermelhado vermelho vermelha violeta violeta roxo roxa prata branco branca "
+    "mel avelã amber black blond blonde blue brown chestnut copper dark gold golden gray green grey hazel red silver violet white".split()
+)
 NOT_NAMES = set(
-    "about after again also always another before being both could down during each even every first from have here "
-    "just last later like many more most much never next nothing once only other over perhaps same since some still "
-    "such than that their them then there these they this those through under until very were what when where which "
-    "while with would chapter prologue epilogue interlude monday tuesday wednesday thursday friday saturday sunday".split()
+    "sobre depois novamente também sempre outro antes sendo ambos poderia durante cada mesmo cada primeiro "
+    "ter aqui apenas última depois como muitos mais muito nunca próximo nada uma vez somente outro talvez "
+    "mesmo desde alguns ainda tal que seus então lá estes estes aquela essas aqueles através sob até muito "
+    "eram o que quando onde qual enquanto com seria capítulo prólogo prologo epílogo epilogo interlúdio interludio "
+    "segunda terça quarta quinta sexta sábado domingo segunda-feira".split()
 )
 
 
 def parse_tables(text):
     tables, section, header = defaultdict(list), None, None
+    section_names = {
+        "personagens": "personagens", "characters": "personagens",
+        "promessas": "promessas", "promises": "promessas",
+        "segredos": "segredos", "secrets": "segredos",
+        "fatos": "fatos", "facts": "fatos",
+    }
+    header_names = {
+        "nome": "name", "name": "name",
+        "apelidos": "aliases", "aliases": "aliases",
+        "morre no capítulo": "dies in", "moreno capitulo": "dies in", "dies in": "dies in",
+        "observações": "notes", "observacoes": "notes", "notes": "notes",
+        "promessa": "promise", "promise": "promise",
+        "palavras-chave": "keywords", "palavras chave": "keywords", "keywords": "keywords",
+        "introduzida no capítulo": "planted in", "introduzida no capitulo": "planted in", "planted in": "planted in",
+        "resolvida no capítulo": "pays off in", "resolvida no capitulo": "pays off in", "pays off in": "pays off in",
+        "segredo": "secret", "secret": "secret",
+        "personagem": "character", "character": "character",
+        "descobre no capítulo": "learns in", "descobre no capitulo": "learns in", "learns in": "learns in",
+        "sujeito": "subject", "subject": "subject",
+        "atributo": "attribute", "attribute": "attribute",
+        "valor": "value", "value": "value",
+        "desde o capítulo": "since", "desde o capitulo": "since", "since": "since",
+    }
     for line in text.splitlines():
         stripped = line.strip()
         if stripped.startswith("## "):
-            section, header = stripped[3:].strip().lower(), None
+            section, header = section_names.get(stripped[3:].strip().lower(), stripped[3:].strip().lower()), None
         elif section and stripped.startswith("|"):
             cells = [cell.strip() for cell in stripped.strip("|").split("|")]
             if header is None:
-                header = [cell.lower() for cell in cells]
+                header = [header_names.get(cell.lower(), cell.lower()) for cell in cells]
             elif not all(re.fullmatch(r":?-+:?", cell) for cell in cells):
                 row = dict(zip(header, cells))
                 first = cells[0] if cells else ""
@@ -657,7 +697,7 @@ def check_continuity():
     """Returns (errors, warnings, notes). Uses the ledger as the source of truth."""
     errors, warnings, notes = [], [], []
     if not LEDGER.is_file():
-        return errors, warnings, ["No continuity ledger found, so continuity was not checked."]
+        return errors, warnings, ["Registro de continuidade não encontrado; a continuidade não foi verificada."]
     tables = parse_tables(read_text(LEDGER))
     chapters = {key: parse_prose(read_text(path)) for key, path in book_chapters().items()}
     full = {key: "\n".join(item.text for item in value) for key, value in chapters.items()}
@@ -672,7 +712,7 @@ def check_continuity():
         return key
 
     known = set()
-    for row in tables.get("characters", []):
+    for row in tables.get("personagens", tables.get("characters", [])):
         name = row.get("name", "")
         aliases = split_list(row.get("aliases"))
         terms = [name] + aliases
@@ -691,7 +731,7 @@ def check_continuity():
                     warnings.append(f"{label(key)}, line {line}: {name} appears after dying in {label(death)}. Is this a memory or flashback?")
                     break
 
-    for row in tables.get("promises", []):
+    for row in tables.get("promessas", tables.get("promises", [])):
         title = row.get("promise", "")
         planted, paid = reference(row, "planted in", title), reference(row, "pays off in", title)
         if planted and paid and paid < planted:
@@ -705,7 +745,7 @@ def check_continuity():
             if key in full and keywords and not any(contains(word, full[key]) for word in keywords):
                 warnings.append(f"Promise '{title}' should be {where} {label(key)}, but its keywords are not there.")
 
-    for row in tables.get("secrets", []):
+    for row in tables.get("segredos", tables.get("secrets", [])):
         title, person = row.get("secret", ""), row.get("character", "")
         learned = reference(row, "learns in", f"{title} ({person})")
         keywords = split_list(row.get("keywords"))
@@ -720,7 +760,7 @@ def check_continuity():
                     break
 
     grouped = defaultdict(list)
-    for row in tables.get("facts", []):
+    for row in tables.get("fatos", tables.get("facts", [])):
         subject, attribute = row.get("subject", ""), row.get("attribute", "")
         since = reference(row, "since", f"{subject} {attribute}") or (0, 0, 0)
         grouped[(subject, attribute.lower())].append((since, row.get("value", "")))
@@ -729,7 +769,11 @@ def check_continuity():
         for (first, one), (second, two) in zip(values, values[1:]):
             if first == second and one.lower() != two.lower():
                 errors.append(f"{subject}'s {attribute} is both '{one}' and '{two}' from the same point in the story.")
-        noun = {"eyes": r"eyes?", "eye color": r"eyes?", "eye colour": r"eyes?", "hair": r"hair"}.get(attribute)
+        noun = {
+            "olhos": r"olhos?", "cor dos olhos": r"olhos?",
+            "cabelo": r"cabelos?", "eyes": r"eyes?", "eye color": r"eyes?",
+            "eye colour": r"eyes?", "hair": r"hair",
+        }.get(attribute)
         if not noun:
             continue
         for key, text in full.items():
@@ -770,7 +814,7 @@ def render_continuity(errors, warnings, notes):
     out += [f"  CHECK   {item}" for item in warnings]
     out += [f"  NOTE    {item}" for item in notes]
     if not errors and not warnings and not notes:
-        out.append("  Everything in the ledger agrees with the chapters.")
+        out.append("  Tudo no registro concorda com os capítulos.")
     return "\n".join(out)
 
 
@@ -798,7 +842,7 @@ def command_check(_args):
     errors, warnings, continuity_notes = check_continuity()
     print("\n" + render_continuity(errors, warnings, continuity_notes))
     flags = research_flags()
-    print(f"\nResearch: {len(flags)} open [NEED RESEARCH] flag(s)")
+    print(f"\nPesquisa: {len(flags)} marcador(es) [PESQUISA NECESSARIA] aberto(s)")
     for item in flags[:10]:
         print(f"  {item}")
     if len(flags) > 10:
@@ -817,7 +861,7 @@ OPTIONAL_TOOLS = [
 def command_doctor(_args):
     print(f"Book Tools (Python {sys.version_info.major}.{sys.version_info.minor})")
     print(f"Project: {PROJECT}\n")
-    for name, path in (("Chapters", CHAPTERS), ("Memory bank", BANK), ("Continuity ledger", LEDGER), ("Voice baseline", BASELINE)):
+    for name, path in (("Capítulos", CHAPTERS), ("Memória do livro", BANK), ("Registro de continuidade", LEDGER), ("Perfil de voz", BASELINE)):
         print(f"  {'ok' if path.exists() else '--':<3} {name}")
     if CHAPTERS.is_dir():
         print(f"\n  {len(book_chapters())} chapter(s) found")
@@ -879,8 +923,12 @@ def run_combine(strict):
 
 
 def brief_field(name):
-    brief = BANK / "Core" / "projectbrief.md"
-    if not brief.is_file():
+    briefs = [
+        BANK / "Essencial" / "resumo_do_projeto.md",
+        BANK / "Core" / "projectbrief.md",
+    ]
+    brief = next((path for path in briefs if path.is_file()), None)
+    if brief is None:
         return None
     match = re.search(rf"^\*\*{name}\*\*:\s*(.+)$", read_text(brief), flags=re.M)
     if not match or match.group(1).strip().startswith("["):
@@ -901,15 +949,18 @@ def build_docx(draft):
 
 def build_epub(draft):
     run_combine(strict=not draft)
-    target = MANUSCRIPT / ("BOOK_DRAFT.epub" if draft else "BOOK.epub")
+    target = MANUSCRIPT / ("LIVRO_RASCUNHO.epub" if draft else "LIVRO.epub")
     descriptor, temporary = tempfile.mkstemp(dir=str(MANUSCRIPT), prefix=".book", suffix=".epub")
     os.close(descriptor)
     try:
-        title = brief_field("Title") or PROJECT.name
-        command = ["pandoc", str(MANUSCRIPT / "COMBINED.md"), "-o", temporary, "--from", "markdown", "--to", "epub3",
+        title = brief_field("Título") or brief_field("Title") or PROJECT.name
+        combined = MANUSCRIPT / "LIVRO_COMPILADO.md"
+        if not combined.is_file():
+            combined = MANUSCRIPT / "COMBINED.md"
+        command = ["pandoc", str(combined), "-o", temporary, "--from", "markdown", "--to", "epub3",
                    "--toc", "--split-level=1", f"--lua-filter={SCRIPT_DIR / 'page_breaks.lua'}",
-                   f"--metadata=title:{title}", f"--metadata=lang:{brief_field('Language') or 'en'}"]
-        author = brief_field("Author")
+                   f"--metadata=title:{title}", f"--metadata=lang:{brief_field('Idioma') or brief_field('Language') or 'pt-BR'}"]
+        author = brief_field("Autor") or brief_field("Author")
         if author:
             command.append(f"--metadata=author:{author}")
         for name in ("cover.jpg", "cover.jpeg", "cover.png"):

@@ -1,5 +1,5 @@
 extends: existence
-message: "'%s' is a stock phrase. Try something specific to this scene."
+message: "'%s' é uma frase pronta. Tente algo específico desta cena."
 level: suggestion
 ignorecase: true
 tokens:
@@ -12,3 +12,7 @@ tokens:
   - the ghost of a smile
   - smile didn't reach
   - would have to be enough
+  - pairou no ar
+  - o silêncio se estendeu
+  - algo mudou
+  - soltou o ar

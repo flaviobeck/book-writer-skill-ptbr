@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# Combine chapter files into Manuscript/COMBINED.md.
+# Combine chapter files into Manuscrito/LIVRO_COMPILADO.md.
 #
 # Reading order: Prologue, Chapter 1..N (InterludeN follows ChapterN), Epilogue.
 # Names may use spaces, underscores, or hyphens: Chapter01.md, chapter-1.md,
 # "Chapter 1 - The Road.md". Old copies such as Chapter01_old.md are skipped.
 #
 # Usage: combine_chapters.sh [--strict]
-#   --strict  Stop if any chapter still contains a [NEED RESEARCH] flag.
+#   --strict  Stop if any chapter still contains a [PESQUISA NECESSARIA] flag.
 #
 # Exit codes: 0 success, 1 assembly error, 2 bad usage, 3 open research flags.
 # The previous COMBINED.md is only replaced after a complete, successful build.
@@ -16,13 +16,13 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-CHAPTERS_DIR="$PROJECT_ROOT/Chapters"
-MANUSCRIPT_DIR="$PROJECT_ROOT/Manuscript"
-OUTPUT_FILE="$MANUSCRIPT_DIR/COMBINED.md"
-FRONT_MATTER_FILE="$PROJECT_ROOT/Front_Matter.md"
-BACK_MATTER_FILE="$PROJECT_ROOT/Back_Matter.md"
+CHAPTERS_DIR="$PROJECT_ROOT/Capitulos"
+MANUSCRIPT_DIR="$PROJECT_ROOT/Manuscrito"
+OUTPUT_FILE="$MANUSCRIPT_DIR/LIVRO_COMPILADO.md"
+FRONT_MATTER_FILE="$PROJECT_ROOT/Elementos_Iniciais.md"
+BACK_MATTER_FILE="$PROJECT_ROOT/Elementos_Finais.md"
 PAGE_BREAK="<div style='page-break-before: always;'></div>"
-FLAG='[NEED RESEARCH'
+FLAG='[PESQUISA NECESSARIA'
 
 STRICT=0
 for arg in "$@"; do
@@ -42,14 +42,14 @@ die() { echo "Error: $1" >&2; exit 1; }
 classify() {
     local stem rest section number order
     stem="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
-    if [[ "$stem" =~ ^prologue(.*)$ ]]; then
-        section=0; number=0; order=0; rest="${BASH_REMATCH[1]}"
-    elif [[ "$stem" =~ ^chapter[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
-        section=1; number=$((10#${BASH_REMATCH[1]})); order=0; rest="${BASH_REMATCH[2]}"
-    elif [[ "$stem" =~ ^interlude[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
-        section=1; number=$((10#${BASH_REMATCH[1]})); order=1; rest="${BASH_REMATCH[2]}"
-    elif [[ "$stem" =~ ^epilogue(.*)$ ]]; then
-        section=2; number=0; order=0; rest="${BASH_REMATCH[1]}"
+    if [[ "$stem" =~ ^(prologo|prologue)(.*)$ ]]; then
+        section=0; number=0; order=0; rest="${BASH_REMATCH[2]}"
+    elif [[ "$stem" =~ ^(capitulo|chapter)[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
+        section=1; number=$((10#${BASH_REMATCH[2]})); order=0; rest="${BASH_REMATCH[3]}"
+    elif [[ "$stem" =~ ^(interludio|interlude)[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
+        section=1; number=$((10#${BASH_REMATCH[2]})); order=1; rest="${BASH_REMATCH[3]}"
+    elif [[ "$stem" =~ ^(epilogo|epilogue)(.*)$ ]]; then
+        section=2; number=0; order=0; rest="${BASH_REMATCH[2]}"
     else
         return 0
     fi
@@ -57,7 +57,7 @@ classify() {
     rest="${rest//[()]/ }"
     while [[ "$rest" =~ ^[[:space:]_.-](.*)$ ]]; do rest="${BASH_REMATCH[1]}"; done
     while [[ "$rest" =~ ^(.*)[[:space:]_.-]$ ]]; do rest="${BASH_REMATCH[1]}"; done
-    if [[ "$rest" =~ ^(old|draft|backup|bak|copy|wip|archive|prev|previous|v[0-9]+|rev[0-9]*)([[:space:]_.-]*[0-9]+)?$ ]]; then
+    if [[ "$rest" =~ ^(antigo|rascunho|backup|copia|copy|bak|draft|old|reserva|arquivo|anterior|prev|previous|archive|wip|v[0-9]+|rev[0-9]*)([[:space:]_.-]*[0-9]+)?$ ]]; then
         echo "retired"
     else
         echo "$section $number $order"
@@ -115,7 +115,7 @@ normalize_scene_breaks() {
     ' "$1"
 }
 
-[ -d "$CHAPTERS_DIR" ] || die "Chapters directory not found at $CHAPTERS_DIR"
+[ -d "$CHAPTERS_DIR" ] || die "Pasta de capítulos não encontrada em $CHAPTERS_DIR"
 mkdir -p "$MANUSCRIPT_DIR"
 
 INDEX="$(mktemp "$MANUSCRIPT_DIR/.chapters.XXXXXX")"
@@ -172,7 +172,7 @@ FLAGGED=0
 for index in "${!SNAPSHOTS[@]}"; do
     count="$(grep -Fc "$FLAG" "${SNAPSHOTS[$index]}" || true)"
     if [ "$count" -gt 0 ]; then
-        warn "$(basename "${SOURCES[$index]}") has $count open [NEED RESEARCH] flag(s)"
+        warn "$(basename "${SOURCES[$index]}") tem $count marcador(es) [PESQUISA NECESSARIA] aberto(s)"
         FLAGGED=$((FLAGGED + count))
     fi
 done
