@@ -1,40 +1,36 @@
-# Modelo de ficha de cena
+# Ficha de cena
 
-**Purpose:** To plan scenes at the atomic level before drafting. A scene is the smallest unit of fiction — every scene must have conflict; a scene without conflict is summary, not a scene.
+Use uma ficha por cena. Uma cena é a menor unidade dramática e precisa conter conflito; sem conflito, pode ser apenas resumo.
 
-Use one card per scene. Store scene cards inside the relevant chapter outline file, or in a separate `Scene_Cards/` directory.
+## Cena: {{TOKEN:Nome ou identificador, por exemplo Cap3-Cena2}}
 
----
+### Situação
 
-## Scene Card: {{TOKEN:Scene Name / ID, e.g., Ch3-Sc2}}
+- **Personagem de ponto de vista:** {{TOKEN:Quem vivencia a cena?}}
+- **Local e momento:** {{TOKEN:Onde e quando acontece?}}
+- **Estado emocional inicial:** {{TOKEN:O que o personagem sente ao começar?}}
 
-### The Setup
-- **Point-of-View Character:** {{TOKEN:Who is experiencing this scene?}}
-- **Location & Time:** {{TOKEN:Where and when does this take place?}}
-- **Entering Emotional State:** {{TOKEN:What is the POV character feeling as the scene opens?}}
+### Objetivo, conflito e resultado
 
-### The Goal-Conflict-Outcome Engine
+| Elemento | Descrição |
+|---|---|
+| **Objetivo da cena** | {{TOKEN:O que o personagem quer alcançar?}} |
+| **Conflito ou obstáculo** | {{TOKEN:O que impede o objetivo?}} |
+| **Resultado** | {{TOKEN:Consegue, falha ou consegue com um custo?}} |
+| **Consequência e reação** | {{TOKEN:Como reage emocional e praticamente?}} |
 
-| Element | Description |
-|---------|-------------|
-| **Scene Goal** | {{TOKEN:What does the POV character want to achieve by the end of this scene?}} |
-| **Conflict / Obstacle** | {{TOKEN:What stands between them and that goal? Person, force, internal resistance?}} |
-| **Outcome** | {{TOKEN:Do they succeed, fail, or get a 'yes, but' / 'no, and'? Avoid straight wins — they kill tension.}} |
-| **Aftermath / Reaction** | {{TOKEN:How does the POV character react emotionally and practically after the outcome?}} |
+### Função na história
 
-### Story Function
-- **What this scene advances:** {{TOKEN:Plot / Character arc / Theme / Worldbuilding — pick the primary driver}}
-- **What hook pulls into next scene:** {{TOKEN:What question or tension does this scene open or leave unresolved?}}
-- **Motivos ativos nesta cena:** {{TOKEN:Consulte temas_e_motivos.md — quais símbolos incluir?}}
+- **O que a cena desenvolve:** {{TOKEN:Trama, arco, tema ou mundo}}
+- **Gancho para a próxima cena:** {{TOKEN:Que pergunta ou tensão fica aberta?}}
+- **Motivos ativos:** {{TOKEN:Consulte temas_e_motivos.md}}
 
-### Notes
-{{TOKEN:Any specific beats, lines of dialogue, or images that must appear}}
+### Observações
 
----
+{{TOKEN:Momentos, falas ou imagens que precisam aparecer}}
 
-*(Copy this card for each scene in a chapter)*
+Copie esta ficha para cada cena do capítulo.
 
----
+## Orientações de uso
 
-## Integration Notes for the AI
-*Read scene cards before drafting their chapter. Do NOT add new scene goals or outcomes not specified unless the outline explicitly marks a beat as flexible. Each scene should exit differently than it entered — POV character's emotional state must shift.*
+Consulte as fichas antes de redigir o capítulo. Não acrescente objetivos ou resultados que não estejam planejados, a menos que o plano deixe esse ponto em aberto. O estado do personagem deve mudar de algum modo entre o início e o fim da cena.

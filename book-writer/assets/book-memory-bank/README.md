@@ -34,7 +34,7 @@ SeuLivro/
 └── Manuscrito/     Arquivos compilados e exportados
 ```
 
-## How to Use It
+## Como usar
 
 Converse com o assistente em português:
 
@@ -47,8 +47,11 @@ Revise o estilo do capítulo 3
 Exporte o livro
 ```
 
-A good rhythm is outline, review, draft, review, then update memory. Read each chapter as it is written, because early corrections are much easier than late ones.
+Um bom ritmo é planejar, revisar o plano, redigir, revisar o capítulo e então
+atualizar a memória. Leia cada capítulo durante a escrita; correções precoces
+são mais simples que mudanças tardias.
 
-## Exporting Your Book
+## Exportação
 
-Consulte [Producao/LEIA-ME.md](Producao/LEIA-ME.md) para verificações e exportação em Word e EPUB.
+Consulte [Producao/LEIA-ME.md](Producao/LEIA-ME.md) para verificações e
+exportação em Word e EPUB.

@@ -1,95 +1,106 @@
 <div align="center">
 
-# 📚 Book Writer
+# 📚 Book Writer — português brasileiro
 
-**An AI writing studio that remembers your whole book.**
+**Uma assistente de escrita que mantém a memória do seu livro.**
 
-Plan it, draft it, revise it, and get it ready to publish, with characters and plots that stay consistent from the first chapter to the last.
+Planeje, escreva, revise e prepare seu livro para publicação, preservando a
+continuidade dos personagens e da trama.
 
-[![Version](https://img.shields.io/badge/version-3.0.0-8957e5?style=flat-square)](./CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](./LICENSE)
-[![Docs](https://img.shields.io/badge/docs-usage_guide-f78166?style=flat-square)](./docs/USAGE.md)
+[![Versão](https://img.shields.io/badge/version-3.0.0-8957e5?style=flat-square)](./CHANGELOG.md)
+[![Licença](https://img.shields.io/badge/licença-MIT-2ea043?style=flat-square)](./LICENSE)
+[![Documentação](https://img.shields.io/badge/documentação-guia_de_uso-f78166?style=flat-square)](./docs/USAGE.md)
 
 </div>
 
 ---
 
-## 🎉 New in 3.0
+## Instalação
 
-- 🪶 **Sounds like you:** learns your style and flags AI-sounding patterns.
-- 🧵 **Stays consistent:** checks deaths, secrets, promises, facts, and names.
-- 👁️ **Honest feedback:** a fresh cold reader tells you where a chapter drags.
-- 📖 **Ready for readers:** exports safely to Word and EPUB.
-
-## 🚀 Install
+Instale esta versão da skill:
 
 ```bash
-npx skills add https://github.com/kshanxs/book-writer-skill --skill book-writer
+npx skills add https://github.com/flaviobeck/book-writer-skill-ptbr --skill book-writer
 ```
 
-To update later:
+Para atualizar, use o comando de atualização do Skills CLI:
 
 ```bash
 npx skills update book-writer
 ```
 
-## 💬 Start writing
+Converse com a skill em português brasileiro. O idioma padrão do livro também
+é português brasileiro, mas você pode escolher outra língua ou variedade.
 
-Just tell your AI assistant what you want:
+## Comece um livro
+
+Peça, por exemplo:
 
 ```text
-Let's start building a new book
-Write a rhyming picture book about a shy dragon for ages 4-6
-I have some notes already. Here's my outline: ./outline.md
+Quero começar um livro.
+Escreva um livro infantil rimado sobre um dragão tímido para crianças de 4 a 6 anos.
+Tenho algumas anotações; leia ./anotacoes.md.
 ```
 
-It asks one question at a time, and you can skip any of them.
+A assistente conduz a criação do projeto e pode pular perguntas quando você
+preferir. Ela cria a memória do livro com os nomes em português definidos para
+este fork.
 
-Python 3.8+ powers the book checks, and [Pandoc](https://pandoc.org/installing.html) handles export. Your assistant can tell you if anything is missing.
+## O que a skill oferece
 
-## ✨ What you get
+- **Memória persistente:** registra personagens, trama, mundo, estilo e progresso.
+- **Planejamento:** ajuda com estrutura, planos de capítulos, fichas de cena e arcos.
+- **Escrita e revisão:** trabalha com ficção, não ficção, história, divulgação científica e livros infantis.
+- **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
+- **Produção:** compila capítulos e exporta para Word e EPUB.
+- **Publicação:** ajuda a preparar sinopse, texto de capa, carta de apresentação e prompts para capas.
 
-- 🧠 **Lasting memory:** characters, plot, world, and progress carry across sessions.
-- ✍️ **Craft for your genre:** fiction, non-fiction, history, popular science, and children's books.
-- 🗺️ **Story planning:** outlines, pacing blueprints, scene cards, and character arcs.
-- 🔍 **Careful revision:** focused passes, with a backup before every edit.
-- 📦 **Publishing kit:** blurbs, synopses, query letters, and cover prompts.
+## Exemplos de pedidos
 
-## 🗣️ Things you can say
-
-| Say this | What happens |
+| Pedido | O que acontece |
 |---|---|
-| `Write chapter 3` | Drafts the chapter from your book's memory |
-| `Do a Dialogue Pass on chapter 2` | Sharpens subtext and character voices |
-| `Learn my voice from ./sample.md` | Matches your natural style |
-| `Humanize chapter 4` | Removes AI-sounding patterns |
-| `Do a cold read of chapter 1` | Gets honest feedback from a fresh reader |
-| `Check the book` | Finds plot holes and prose problems |
-| `Export the book` | Builds your Word and EPUB files |
+| `Vamos começar um livro` | Inicia a conversa de planejamento |
+| `Escreva o capítulo 3` | Consulta a memória e redige o capítulo |
+| `Planeje o capítulo 3` | Cria o plano do capítulo |
+| `Revise o capítulo 2` | Faz uma revisão estruturada e preserva o texto original |
+| `Verifique a continuidade` | Examina relações entre capítulos e memória |
+| `Exporte o livro` | Compila e exporta os formatos solicitados |
 
-## 📁 Your project
+## Estrutura do projeto
 
 ```text
-YourBook/
-├── Chapters/          Your book
-├── Outlines/          Story and chapter plans
-├── Research/          Facts and continuity reports
-├── Revisions/         Automatic backups
-├── Manuscript/        Compiled book
-└── book-memory-bank/  What the AI remembers
+MeuLivro/
+├── Capitulos/          Texto do livro
+├── Planejamento/       Plano geral e planos de capítulos
+├── Pesquisa/           Pendências e relatórios
+├── Revisoes/           Cópias de segurança antes de revisões
+├── Manuscrito/         Arquivos compilados
+└── Memoria_do_Livro/   Contexto persistente do livro
 ```
 
-## 🤝 Companion skills
+Os projetos devem ser iniciados com esta versão em português. Este fork não
+oferece migração nem compatibilidade com projetos criados pela versão original.
 
-- 🔬 **[Research Dojo](https://github.com/kshanxs/skill-dojo/tree/main/skills/research-dojo)** checks facts, dates, and sources for non-fiction.
-- 🖋️ **[Calligraph Sensei](https://github.com/kshanxs/skill-dojo/tree/main/skills/calligraph-sensei)** polishes and proofreads prose while keeping your voice.
+## Ferramentas e limitações
 
-## 📖 Learn more
+As verificações dos scripts precisam de Python 3.8 ou superior. A exportação
+precisa do [Pandoc](https://pandoc.org/installing.html). Vale, Harper e
+EPUBCheck são opcionais.
 
-[Usage guide](./docs/USAGE.md) · [All features](./docs/FEATURES.md) · [Changelog](./CHANGELOG.md) · [Credits](./book-writer/THIRD_PARTY_NOTICES.md)
+A auditoria automática de prosa e o perfil de voz identificam padrões, não
+provam autoria por IA nem substituem uma revisão em português. Vale, Harper e
+as verificações de continuidade também podem ter limitações para português;
+avalie os resultados em contexto. A exportação EPUB usa `pt-BR` quando o
+projeto não especifica outro idioma.
+
+## Documentação
+
+[Guia de uso](./docs/USAGE.md) · [Recursos](./docs/FEATURES.md) ·
+[Histórico de versões](./CHANGELOG.md) ·
+[Créditos](./book-writer/THIRD_PARTY_NOTICES.md)
 
 ---
 
 <div align="center">
-<sub>MIT License · Made by <a href="https://github.com/kshanxs">Shubhanshu Shukla</a> for authors who care about their craft.</sub>
+<sub>Licença MIT · Fork em português brasileiro de Book Writer.</sub>
 </div>

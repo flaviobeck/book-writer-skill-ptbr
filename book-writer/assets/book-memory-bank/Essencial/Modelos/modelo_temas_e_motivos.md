@@ -1,41 +1,28 @@
 # Controle de temas e motivos
 
-**Purpose:** To elevate the narrative by tracking the core themes and recurring symbols/motifs across the book. Use this to ensure motifs grow and pay off, rather than appearing randomly.
-
----
+Acompanhe temas centrais e símbolos recorrentes para que se desenvolvam e tenham consequência na história.
 
 ## Temas centrais
 
-*Identify the 1–3 central thematic questions or arguments the book explores. Update Status as the book develops.*
+Registre de um a três temas ou questões que o livro explora. Atualize o estado conforme a narrativa avança.
 
-| Theme | Core Question / Argument | Resonance (How it connects to characters) | Status |
-|-------|-------------------------|-------------------------------------------|--------|
-| **{{TOKEN:Theme 1 Name}}** | {{TOKEN:e.g., Can love survive ambition?}} | {{TOKEN:e.g., Character A must choose between...}} | {{TOKEN:Introduced / Developing / Resolved}} |
-| **{{TOKEN:Theme 2 Name}}** | {{TOKEN:e.g., The cost of immortal life}} | {{TOKEN:e.g., Character B realizes...}} | {{TOKEN:Introduced / Developing / Resolved}} |
-
----
+| Tema | Questão ou argumento | Relação com os personagens | Estado |
+|---|---|---|---|
+| **{{TOKEN:Nome do tema}}** | {{TOKEN:O amor resiste à ambição?}} | {{TOKEN:Uma personagem precisa escolher entre...}} | {{TOKEN:Introduzido/Em desenvolvimento/Resolvido}} |
 
 ## Matriz de motivos e símbolos
 
-*Track recurring physical objects, weather patterns, colors, phrases, or actions that hold symbolic weight. Copy the template block below for each motif in the story — there is no limit.*
+Registre objetos, padrões climáticos, cores, frases ou ações recorrentes com valor simbólico. Copie o bloco para cada motivo.
 
----
+### Motivo: {{TOKEN:Nome, por exemplo, a bússola quebrada}}
 
-### Motif: {{TOKEN:Name of Motif, e.g., The Broken Compass}}
-- **Meaning / Symbolism:** {{TOKEN:What it represents}}
-- **First Appearance:** Ch {{TOKEN:N}} — {{TOKEN:Describe context briefly}}
-- **Active in Chapters:** {{TOKEN:e.g., Ch 1, 3, 7, 12 — list all chapters where it appears}}
-- **Progression / Evolution:**
- - Ch {{TOKEN:Y}} — {{TOKEN:How it changes or returns with new meaning}}
- - Ch {{TOKEN:Z}} — {{TOKEN:How it changes or returns with new meaning}}
-- **Ultimate Payoff:** {{TOKEN:How the motif resolves or climaxes by the end}}
+- **Significado ou simbolismo:** {{TOKEN:O que representa}}
+- **Primeira aparição:** Cap. {{TOKEN:N}} — {{TOKEN:Contexto}}
+- **Capítulos em que aparece:** {{TOKEN:Caps. 1, 3, 7}}
+- **Progressão:**
+  - Cap. {{TOKEN:N}} — {{TOKEN:Como retorna com novo sentido}}
+- **Consequência final:** {{TOKEN:Como se resolve ou culmina}}
 
----
+## Orientações de uso
 
-*(Copy the block above for each additional motif)*
-
----
-
-## Integration Notes for the AI
-
-*Antes de escrever um capítulo, consulte os capítulos ativos para saber quais motivos devem aparecer na cena. Use este arquivo junto com `mundo_e_personagens.md` e `Estilo/guia_de_estilo.md`. Não explique o simbolismo em excesso ao leitor; deixe a recorrência funcionar. Atualize os capítulos ativos após cada redação.*
+Antes de escrever um capítulo, consulte os motivos ativos para a cena. Use este arquivo junto com `mundo_e_personagens.md` e `Estilo/guia_de_estilo.md`. Não explique o simbolismo em excesso; atualize o registro após redigir.

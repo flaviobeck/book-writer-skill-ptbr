@@ -1,65 +1,52 @@
-# Guia do mundo — {{TITULO_DO_LIVRO}} ({{Cenário / período / gênero}})
+# Guia do mundo — {{TITULO_DO_LIVRO}} ({{CENARIO / PERIODO / GENERO}})
 
-This document defines the technology, magic, factions, lore, and physical rules of your world. It serves as the ultimate source of truth, ensuring consistency in how the world functions, looks, and feels.
+Este documento define tecnologia, magia, facções, conhecimentos e regras físicas do mundo. Use-o como referência para manter a coerência do cenário.
 
-> **Design Rule**: Technology or magic in this world should feel integrated and lived-in. It operates in the background of characters' lives until it glitches, fails, or is pushed to its absolute limits.
+> **Princípio de construção:** tecnologia e magia devem parecer integradas à vida cotidiana. Ganham destaque quando falham, surpreendem ou são levadas ao limite.
 
-> **The Tech/Magic Introduction Rule (One-Sentence Context Rule)**:
-> Every named technology, magic system, or unique world concept gets **exactly one warm sentence** of context on its first appearance in the narrative — enough for the reader to picture it and understand what it does (e.g., *"The fusion-drive, a compact thermal reactor, hummed quietly in the hangar."*).
-> - Do not include info-dumps or acronym expansions in the middle of active scenes. Provide name + identity + one clear image, then proceed.
-> - Normal/everyday technology or magic (e.g., standard doors, basic lights, common transportation) gets no introduction at all. Only unique, named systems get the one-sentence treatment.
+> **Apresentação de conceitos:** ao introduzir pela primeira vez uma tecnologia, sistema mágico ou conceito próprio, acrescente uma frase de contexto que ajude o leitor a imaginá-lo e entender sua função. Evite explicações longas durante cenas ativas. Elementos comuns não precisam de apresentação.
 
----
+## I. Vida cotidiana e sistemas
 
-## Part I: Everyday Life & Ambient Systems
+Descreva os recursos com que os personagens convivem:
 
-Describe the technologies, magic, or systems that characters interact with or rely on in their daily routines.
-* **Communication & Personal Assistants**: (e.g., personal AIs, sending-stones, comm-links, wearable displays, voice/mental protocols)
-* **Visual & Sensory Interfaces**: (e.g., holographic projections, illusion overlays, glowing runes, physical interfaces)
-* **Energy, Power, & Resources**: (e.g., quantum fusion cores, mana grids, steam pressure lines, power cells)
-* **Medicine, Bio-Tech, & Healing**: (e.g., nano-medical repair agents, healing spells, stabilization patches, biological adaptation screening)
+- Comunicação e assistentes pessoais
+- Interfaces visuais e sensoriais
+- Energia, recursos e abastecimento
+- Medicina, cura e adaptações biológicas
 
----
+## II. Transporte e logística
 
-## Part II: Transportation & Logistics
+Descreva como pessoas, cargas e informações circulam:
 
-Define how people, cargo, and signals travel through the world.
-* **Personal & Commuter Vehicles**: (e.g., levitating pods, terrestrial mounts, civilian carriages, short-range transit)
-* **High-Speed or Long-Range Vehicles**: (e.g., hypersonic jets, portal networks, colony voidships, orbital elevators)
-* **Infrastructure**: (e.g., private airstrips, terminal facilities, docking bays, launch pads)
+- Transporte pessoal e coletivo
+- Viagens rápidas ou de longa distância
+- Infraestrutura e pontos de conexão
 
----
+## III. Facções e instituições
 
-## Part III: Factions, Institutions, & Corporate/Political Entities
+- **Grupos principais:** nome, função, liderança e alcance
+- **Relações locais e globais:** alianças, disputas e influência
+- **Recursos institucionais:** tecnologia, magia, equipamentos e segurança
 
-Outline the organizations, companies, or groups that shape the setting.
-* **Key Factions & Subsidiaries**: Name, function, leadership, and operational scope
-* **The Global / Local Landscape**: Competitor relationships, market share, political influence, alliances
-* **Institutional Technology / Magic**: Standard-issue employee gear, institutional AI nodes, security overrides
+## IV. Sistemas militares e táticos
 
----
+- Equipamentos de proteção e suas limitações
+- Armas especializadas ou experimentais
+- Formações, equipes e protocolos
 
-## Part IV: Military & Tactical Systems
+## V. Recursos de adversários
 
-Detail the combat gear, armaments, and defense systems.
-* **Standard Combat Suits / Armor**: Kinetic impact absorption, environmental regulation, tactical visors, standard HUDs
-* **Specialized or Prototype Armaments**: Custom weapons, energy shields, high-yield blasters, custom AI overrides
-* **Combat Formations & Squads**: Reprogrammed units, human-humanoid joint operations, signal-blocking protocols
+- Estratégias para infiltrar, contornar ou controlar sistemas
+- Unidades e ameaças especializadas
+- Vulnerabilidades e contramedidas
 
----
+## VI. Detalhes cotidianos e sensoriais
 
-## Part V: Adversary / Antagonist Systems
+- Ambiente, clima e rotinas
+- Tradição em contraste com inovação
+- Cultura, entretenimento e objetos simbólicos
 
-Define the technology, magic, or strategies utilized by the opposing force.
-* **Infiltration & Overrides**: How the adversary accesses, compromises, or hijacks normal systems
-* **Specialized Threat Units**: (e.g., elite combat divisions, specialized constructs, hijacked ambient hardware)
-* **Vulnerabilities & Countermeasures**: Physical constraints, offline fallbacks, unhackable closed-loop protocols
+## Observações
 
----
-
-## Part VI: Everyday Details & Sensory Texture
-
-Provide small, vivid details to weave into scenes naturally to ground the reader:
-* **Ambient Environment**: Weather forecasts, automated wake-up routines, environmental responses
-* **Tradition vs. Innovation**: (e.g., handmade foods/items as a cultural pride vs. automated synthesis, temple bells vs. quantum engine hums)
-* **Culture & Entertainment**: Broadcasts, sports leagues, physical archives, sacred texts, or symbolic items
+Registre limites, exceções e consequências. Evite acrescentar novas regras durante a escrita sem atualizar esta referência.

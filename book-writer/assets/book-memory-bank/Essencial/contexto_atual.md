@@ -4,7 +4,7 @@ Este documento registra o estado atual do livro. Atualize-o com frequência para
 
 ## Estado da memória e índice de arquivos
 
-Update a row whenever its file changes. Agents use this table to decide what to load.
+Atualize a linha sempre que um arquivo mudar. A assistente usa esta tabela para decidir o que consultar.
 
 | Arquivo | Última atualização | Até o capítulo | Estado |
 |------|--------------|-----------------|--------|

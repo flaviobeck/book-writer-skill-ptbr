@@ -1,42 +1,27 @@
 # Matriz de arcos dos personagens
 
-**Purpose:** To track the emotional progression, internal lies, and micro-goals of major characters *chapter by chapter* or *part by part*. Ensure no character stalls in their development.
+Acompanhe objetivos, crenças e mudanças emocionais dos personagens ao longo dos capítulos ou das partes. Use o registro para que a evolução não fique estagnada nem seja esquecida.
 
----
+## Personagem: {{TOKEN:Nome}}
 
-## Character: {{TOKEN:Character Name}}
+### Ponto de partida
 
-### The Baseline
-- **The internal lie they believe:** {{TOKEN:e.g., I must do everything alone to be safe}}
-- **The truth they need to learn:** {{TOKEN:e.g., Vulnerability is strength}}
-- **The ghost (past trauma):** {{TOKEN:e.g., Abandoned as a child}}
+- **Crença equivocada:** {{TOKEN:Preciso fazer tudo sozinho para ficar em segurança}}
+- **Verdade a descobrir:** {{TOKEN:Aceitar ajuda também pode ser uma forma de força}}
+- **Ferida do passado:** {{TOKEN:Foi abandonado na infância}}
 
-### The Arc Progression
+### Progressão do arco
 
-| Chapter / Part | External Goal | Emotional State | Paradigm Shift (What changes?) |
-|----------------|---------------|-----------------|--------------------------------|
-| **{{TOKEN:Ch 1}}** | {{TOKEN:Survive the festival}} | {{TOKEN:Guarded, isolated}} | {{TOKEN:Meets X, forced to talk}} |
-| **{{TOKEN:Ch X}}** | {{TOKEN:Find the map}} | {{TOKEN:Frustrated, slightly trusting}} | {{TOKEN:Realizes X is useful}} |
-| **{{TOKEN:Ch Y}}** | {{TOKEN:Betray X}} | {{TOKEN:Conflicted, reverting to old habits}} | {{TOKEN:The lie is challenged directly}} |
-| **{{TOKEN:Ch Z}}** | {{TOKEN:Save X}} | {{TOKEN:Open, desperate}} | {{TOKEN:Accepts that they need X}} |
+| Capítulo ou parte | Objetivo externo | Estado emocional | Mudança de perspectiva |
+|---|---|---|---|
+| **{{TOKEN:Cap. 1}}** | {{TOKEN:Sobreviver à festa}} | {{TOKEN:Na defensiva, isolado}} | {{TOKEN:Conhece alguém e precisa conversar}} |
+| **{{TOKEN:Cap. N}}** | {{TOKEN:Encontrar o mapa}} | {{TOKEN:Frustrado, começando a confiar}} | {{TOKEN:Percebe que pode contar com alguém}} |
+| **{{TOKEN:Cap. N}}** | {{TOKEN:Salvar a outra pessoa}} | {{TOKEN:Vulnerável e determinado}} | {{TOKEN:Aceita que não precisa agir sozinho}} |
 
----
+## Outro personagem: {{TOKEN:Nome}}
 
-## Character: {{TOKEN:Character Name 2}}
+Repita os campos de ponto de partida e a tabela de progressão para cada personagem relevante.
 
-### The Baseline
-- **The internal lie they believe:** {{TOKEN:...}}
-- **The truth they need to learn:** {{TOKEN:...}}
-- **The ghost (past trauma):** {{TOKEN:...}}
+## Orientações de uso
 
-### The Arc Progression
-
-| Chapter / Part | External Goal | Emotional State | Paradigm Shift (What changes?) |
-|----------------|---------------|-----------------|--------------------------------|
-| **{{TOKEN:Ch 1}}** | {{TOKEN:...}} | {{TOKEN:...}} | {{TOKEN:...}} |
-| **{{TOKEN:Ch X}}** | {{TOKEN:...}} | {{TOKEN:...}} | {{TOKEN:...}} |
-
----
-
-## Integration Notes for the AI
-*When outlining or drafting a chapter, refer to this matrix to ensure the character's emotional state exactly matches their progression point. Do not let them learn the "truth" too early, and do not let them forget a paradigm shift in the next chapter.*
+Ao planejar ou redigir um capítulo, confira se o estado emocional corresponde ao ponto do arco. Não antecipe o aprendizado central e mantenha as mudanças já estabelecidas nos capítulos seguintes.

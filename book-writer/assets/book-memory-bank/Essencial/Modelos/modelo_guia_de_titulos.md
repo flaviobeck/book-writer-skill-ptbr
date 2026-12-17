@@ -1,135 +1,53 @@
-# {{BOOK_TITLE}} — Chapter Titles: Meaning & Story Connection
+# {{TITULO_DO_LIVRO}} — títulos e conexões com a história
 
-<!--
- TEMPLATE INSTRUCTIONS:
- - Replace all {{TOKENS}} with actual content from the project.
- - Use the STRUCTURE that matches your project type:
- 1. FLAT CHAPTERS → Use this file as-is (no parts).
- 2. SINGLE BOOK WITH PARTS → Duplicate the Part section for each part.
- 3. MULTI-BOOK PROJECT → Wrap parts inside Book sections (see bottom of template).
- - Delete unused structural sections and this comment block when done.
--->
+Preencha os campos entre chaves e mantenha apenas as seções adequadas ao projeto. Apague estas instruções quando terminar.
 
----
+## Livro sem divisões em partes
 
-<!-- ═══════════════════════════════════════════════════════════════
- STRUCTURE 1: FLAT CHAPTERS (no parts)
- Use this when the book has no part divisions.
- ═══════════════════════════════════════════════════════════════ -->
+| Capítulo | Título | Significado | Relação com a história |
+|---|---|---|---|
+| **Prólogo** | *{{TITULO}}* | {{Simbolismo, jogo de palavras ou referência cultural}} | {{Acontecimentos e viradas ligados ao título}} |
+| **1** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
+| **2** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
+| **Epílogo** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
 
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **Prologue** | *{{TITLE}}* | {{Why this title — symbolism, wordplay, dual meanings, cultural references}} | {{What happens in this chapter, key turning points, how title connects to events}} |
-| **1** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-| **2** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-| **3** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-<!-- Continue for all chapters... -->
-| **Epilogue** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
+## Padrão dos títulos
 
----
+{{Explique como os títulos evoluem no livro, por exemplo, do concreto ao abstrato ou do pessoal ao coletivo.}}
 
-## Title Pattern
+## Livro dividido em partes
 
-{{1-3 sentences analyzing how the titles evolve thematically across the book — e.g. from concrete to abstract, from personal to universal, mirroring the protagonist's arc.}}
+### Parte I — {{TITULO / PERIODO / TEMA}}
 
+| Capítulo | Título | Significado | Relação com a história |
+|---|---|---|---|
+| **1** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
 
-<!-- ═══════════════════════════════════════════════════════════════
- STRUCTURE 2: SINGLE BOOK WITH PARTS
- Duplicate the Part section below for each part in your book.
- Delete Structure 1 above if using this layout.
- ═══════════════════════════════════════════════════════════════ -->
+### Parte II — {{TITULO / PERIODO / TEMA}}
 
-<!--
-## PART I: {{PART_NAME}} ({{time period or theme}})
+| Capítulo | Título | Significado | Relação com a história |
+|---|---|---|---|
+| **N** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
 
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **Prologue** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-| **1** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-| **2** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
+## Série de livros
 
----
+### Livro 1 — {{TITULO}}
 
-## PART II: {{PART_NAME}} ({{time period or theme}})
+| Capítulo | Título | Significado | Relação com a história |
+|---|---|---|---|
+| **1** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
 
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **N** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
+### Livro 2 — {{TITULO}}
 
----
+| Capítulo | Título | Significado | Relação com a história |
+|---|---|---|---|
+| **1** | *{{TITULO}}* | {{Significado}} | {{Relação com a história}} |
 
-## PART III: {{PART_NAME}} ({{time period or theme}})
+**Padrão da série**: {{Como os títulos dialogam ou contrastam entre os livros.}}
 
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **N** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
+## Como preencher
 
----
-
-## Title Pattern
-
-{{Analysis of how titles shift across parts — e.g. "Part I titles are grounded and historical; Part III titles are transcendent and mythological, mirroring the protagonist's transformation."}}
--->
-
-
-<!-- ═══════════════════════════════════════════════════════════════
- STRUCTURE 3: MULTI-BOOK PROJECT
- Use this when working on a series or multi-book project.
- Delete Structures 1 and 2 above if using this layout.
- Replace the top-level heading with the series name.
- ═══════════════════════════════════════════════════════════════ -->
-
-<!--
-# {{SERIES_NAME}} — Chapter Titles Guide
-
----
-
-## Book 1: {{BOOK_TITLE}}
-
-### PART I: {{PART_NAME}}
-
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **1** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-
-### PART II: {{PART_NAME}}
-
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **N** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-
-#### Title Pattern (Book 1)
-{{Pattern analysis for this book}}
-
----
-
-## Book 2: {{BOOK_TITLE}}
-
-### PART I: {{PART_NAME}}
-
-| # | Title | Meaning | Story Connection |
-|---|-------|---------|-----------------|
-| **1** | *{{TITLE}}* | {{Meaning}} | {{Story Connection}} |
-
-#### Title Pattern (Book 2)
-{{Pattern analysis for this book}}
-
----
-
-## Series Title Pattern
-
-{{Cross-book analysis — how titling conventions evolve or contrast across books.}}
--->
-
-
-<!-- ═══════════════════════════════════════════════════════════════
- COLUMN GUIDELINES
- ═══════════════════════════════════════════════════════════════
-
- # → Chapter number (bold), or Prologue/Epilogue/Interlude
- Title → Chapter title in italics, or (Untitled) if unnamed
- Meaning → Layered meaning — symbolism, dual meanings, wordplay,
- cultural references. Explain ALL layers.
- Story Connection → What actually happens and how the title ties to events,
- character arcs, and turning points. Be specific.
- ═══════════════════════════════════════════════════════════════ -->
+- **Capítulo:** número ou prólogo, interlúdio e epílogo.
+- **Título:** título em itálico ou “Sem título”.
+- **Significado:** camadas de simbolismo, jogo de palavras e referências.
+- **Relação com a história:** acontecimentos, arcos e viradas ligados ao título.

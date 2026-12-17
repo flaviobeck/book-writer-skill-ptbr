@@ -47,24 +47,27 @@ Não há Pull request nesta etapa, porque a `release` já nasce com a tradução
 
 3. **Criar a branch de trabalho.** Com a `main` selecionada, crie `dev-ptbr-3.1-a1b2c3d`. Ela vem toda em inglês.
 
-4. **Traduzir somente os arquivos da lista** que forem de texto, com commit na própria `dev-ptbr-3.1-a1b2c3d`. Arquivos de código (scripts, testes) não precisam de tradução e entram na `release` pelo merge.
+4. **Revisar cada arquivo da lista**, não apenas os textos. Traduza e adapte documentação, instruções, modelos e formatos visíveis ao escritor. Se a origem alterar scripts, testes ou arquivos que criam/leem nomes, caminhos, campos ou marcadores, revise a lógica para manter o padrão deste fork e atualize os testes correspondentes. Não traduza identificadores internos sem necessidade funcional. Faça as alterações na própria `dev-ptbr-3.1-a1b2c3d`.
 
-5. **Abrir o Pull request.** Em **Pull requests → New pull request**:
+5. **Validar antes do PR.** Execute `python -m unittest tests/test_book_tools.py` e `python scripts/check_repo.py`. Execute também os testes de scripts no ambiente compatível disponível. Em Windows sem Bash, registre que `tests/test_scripts.sh` não foi executado; não declare essa cobertura como aprovada. Revise manualmente a instalação, os links, os exemplos e o comportamento dos formatos alterados.
+
+6. **Abrir o Pull request.** Em **Pull requests → New pull request**:
    - Em *base repository*, escolha `flaviobeck/book-writer-skill-ptbr`. O GitHub propõe por padrão o repositório da origem (`kshanxs`), e o PR não deve ir para lá.
    - Base: `release`. Compare: `dev-ptbr-3.1-a1b2c3d`.
    - Faça o merge.
 
-6. **Resolver conflitos, se aparecerem.** Em arquivos da lista que você traduziu, escolha a versão da `dev-ptbr-3.1-a1b2c3d`, pois ela contém a versão nova completa. Se a origem apagou um arquivo que você havia traduzido, o GitHub mostra um conflito de modificação e exclusão: decida se ele deve ser removido da `release`.
+7. **Resolver conflitos, se aparecerem.** Não escolha um lado automaticamente. Combine as mudanças novas da origem com os nomes, campos, marcadores e comportamento do fork. Se a origem apagou um arquivo, avalie os usos e referências antes de removê-lo da `release`.
 
-7. **Criar a tag** `3.1-a1b2c3d` na `release`, no mesmo procedimento da primeira versão.
+8. **Criar a tag** `3.1-a1b2c3d` na `release`, no mesmo procedimento da primeira versão.
 
-## Por que funciona sem retraduzir tudo
+## Como o merge preserva adaptações existentes
 
 O Git compara cada arquivo com o ancestral comum das duas branches, que é a versão anterior da `main` (a 3.0).
 
-- **Arquivo que a origem não mudou:** na `dev-ptbr-3.1-...` ele é igual à base. O Git mantém a versão traduzida da `release`.
-- **Arquivo que a origem mudou:** vem da `dev-ptbr-3.1-...`, já traduzido por você.
-- **Arquivo novo na origem:** aparece na lista do compare e entra no merge. Traduza se for de texto.
+- **Arquivo que a origem não mudou:** a versão adaptada da `release` normalmente permanece.
+- **Arquivo de texto alterado:** integre o conteúdo novo e adapte-o ao português brasileiro e aos formatos deste fork.
+- **Código ou formato alterado:** integre a lógica upstream apenas após verificar caminhos, campos, marcadores e testes usados pela versão em português.
+- **Arquivo novo na origem:** avalie se é documentação, recurso ou detalhe interno; adapte-o se fizer parte da experiência do escritor.
 
 ## Regras
 
@@ -80,6 +83,8 @@ O Git compara cada arquivo com o ancestral comum das duas branches, que é a ver
 - [ ] Hash novo copiado
 - [ ] Lista de arquivos obtida pelo compare, usando o hash da última tag
 - [ ] Branch `dev-ptbr-X.Y-<hash>` criada a partir da `main`
-- [ ] Arquivos de texto da lista traduzidos e commitados
+- [ ] Arquivos alterados revisados; código e formatos adaptados quando necessário
+- [ ] Testes Python e verificação de links executados
+- [ ] Testes de scripts executados ou limitação do ambiente registrada
 - [ ] PR com *base repository* correto, base `release`, e merge feito
 - [ ] Tag `X.Y-<hash>` criada na `release`

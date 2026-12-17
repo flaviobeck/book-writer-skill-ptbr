@@ -103,6 +103,11 @@ com o agente e as ferramentas.
 
 ### 5. Traduzir a documentação de uso — prioridade média
 
+**Concluída:** README, guia de uso, lista de recursos e guias do banco de
+memória foram adaptados ao fork, com a instalação apontando para este
+repositório e as limitações das verificações explicitadas. O procedimento de
+atualização agora exige revisar código e formatos, além dos textos.
+
 - Atualizar o README, o guia de uso, a lista de recursos e os guias de pastas,
   modelos e produção.
 - Apontar a instalação para este fork e documentar suas limitações reais.

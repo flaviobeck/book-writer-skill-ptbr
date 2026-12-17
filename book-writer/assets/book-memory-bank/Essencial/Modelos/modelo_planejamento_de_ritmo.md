@@ -1,52 +1,44 @@
 # Planejamento de ritmo do livro
 
-**Purpose:** To pre-plan the emotional tension curve and structural beats of the *entire book* before drafting begins. A perfectly paced chapter inside a structurally broken book still fails. Validate this blueprint before outlining chapters.
-
----
+Planeje a curva de tensão e os principais marcos estruturais antes de redigir. Use este quadro como referência flexível, não como fórmula obrigatória.
 
 ## Grade estrutural
 
-*Fill in approximate chapter or word-count targets for each major structural beat.*
+| Marco | Capítulo aproximado | Extensão aproximada | O que acontece |
+|---|---|---|---|
+| **Imagem de abertura** | Cap. 1 | {{TOKEN:0–1000 palavras}} | {{TOKEN:O mundo antes do início da história}} |
+| **Gancho ou incidente desencadeador** | {{TOKEN:Cap. N}} | {{TOKEN:Extensão ou percentual}} | {{TOKEN:Evento que rompe o estado inicial}} |
+| **Primeiro limiar** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual}} | {{TOKEN:O protagonista se compromete com a jornada}} |
+| **Complicações crescentes** | {{TOKEN:Caps. N–N}} | {{TOKEN:Percentual}} | {{TOKEN:Estacas aumentam e surgem custos}} |
+| **Virada do ponto médio** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual}} | {{TOKEN:Vitória ou derrota muda as possibilidades}} |
+| **Tudo está perdido** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual}} | {{TOKEN:O protagonista chega ao pior momento}} |
+| **Noite escura da alma** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual}} | {{TOKEN:Conflito interno e reflexão}} |
+| **Clímax** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual}} | {{TOKEN:Confronto ou decisão final}} |
+| **Resolução** | {{TOKEN:Cap. N}} | {{TOKEN:Percentual final}} | {{TOKEN:Novo equilíbrio e mudanças no mundo}} |
 
-| Beat | Approx. Chapter | Approx. Word Count | What Happens |
-|------|-----------------|-------------------|--------------|
-| **Opening Image** | Ch 1 | {{TOKEN:e.g., 0–1,000}} | {{TOKEN:The world before the story begins}} |
-| **Hook / Inciting Incident** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~3,000}} | {{TOKEN:The event that disrupts the status quo}} |
-| **First Threshold** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~10–15% in}} | {{TOKEN:Protagonist commits to the journey}} |
-| **Rising Complications** | {{TOKEN:Ch ? – ?}} | {{TOKEN:e.g., 15–40% in}} | {{TOKEN:Stakes escalate, costs mount}} |
-| **Midpoint Shift** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~50% in}} | {{TOKEN:False victory or false defeat — raises stakes again}} |
-| **All Is Lost** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~75–80% in}} | {{TOKEN:Protagonist hits rock bottom}} |
-| **Dark Night of the Soul** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~80% in}} | {{TOKEN:Reflection — the internal battle}} |
-| **Climax** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., ~85–90% in}} | {{TOKEN:The final confrontation or decision}} |
-| **Resolution** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., final 10%}} | {{TOKEN:New equilibrium; how the world has changed}} |
+## Curva de tensão
 
----
+Avalie a tensão pretendida de cada parte de 1 a 10. Procure uma progressão variada, não uma linha plana nem tensão máxima constante.
 
-## Curva de tensão do livro
+| Parte | Capítulos | Tensão | Nota emocional |
+|---|---|---|---|
+| **Abertura** | {{TOKEN:Caps. 1–N}} | {{TOKEN:3}} | {{TOKEN:Ambientação e curiosidade}} |
+| **Escalada** | {{TOKEN:Caps. N–N}} | {{TOKEN:4–7}} | {{TOKEN:Complicações crescentes}} |
+| **Ponto médio** | {{TOKEN:Cap. N}} | {{TOKEN:8}} | {{TOKEN:Mudança de direção}} |
+| **Segunda metade** | {{TOKEN:Caps. N–N}} | {{TOKEN:6–9}} | {{TOKEN:Estacas maiores}} |
+| **Clímax** | {{TOKEN:Cap. N}} | {{TOKEN:10}} | {{TOKEN:Tensão máxima}} |
+| **Desfecho** | {{TOKEN:Caps. N–fim}} | {{TOKEN:2–3}} | {{TOKEN:Alívio e resolução}} |
 
-*Rate the intended emotional tension of each part of the book (1–10). This should show a wave pattern — not a flat line, not a constant spike.*
+## Verificações
 
-| Section | Chapters | Intended Tension | Key Emotional Note |
-|---------|----------|-----------------|-------------------|
-| **Opening** | {{TOKEN:Ch 1–?}} | {{TOKEN:e.g., 3}} | {{TOKEN:Grounding, intrigue}} |
-| **Rising Action** | {{TOKEN:Ch ?–?}} | {{TOKEN:e.g., 4–7}} | {{TOKEN:Escalating complications}} |
-| **Midpoint** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., 8}} | {{TOKEN:Pivot, shift in direction}} |
-| **Second Half** | {{TOKEN:Ch ?–?}} | {{TOKEN:e.g., 6–9}} | {{TOKEN:Higher stakes, mounting dread}} |
-| **Climax** | {{TOKEN:Ch ?}} | {{TOKEN:e.g., 10}} | {{TOKEN:Maximum tension}} |
-| **Denouement** | {{TOKEN:Ch ?–end}} | {{TOKEN:e.g., 2–3}} | {{TOKEN:Release, resolution}} |
+Antes de escrever, confira:
 
----
+- [ ] Os principais personagens têm arcos visíveis.
+- [ ] O ponto médio muda de fato a direção da história.
+- [ ] O pior momento decorre das escolhas anteriores.
+- [ ] O clímax resolve a questão dramática central.
+- [ ] O final retoma a imagem de abertura sem apenas repeti-la.
 
-## Verificações estruturais
+## Orientações de uso
 
-Before writing, verify:
-- [ ] Every major character has an arc that begins and changes visibly by the end
-- [ ] The midpoint genuinely changes the direction of the story
-- [ ] "All Is Lost" is earned — it follows from choices made earlier
-- [ ] The climax resolves the central dramatic question established in the opening
-- [ ] The ending echoes (not repeats) the opening image
-
----
-
-## Integration Notes for the AI
-*Create this blueprint during initialization or outlining, before chapter outlines are written. When outlining individual chapters, cross-check that each chapter's role aligns with its position in this structural grid. If the pacing blueprint and chapter outlines contradict each other, raise it with the author.*
+Crie este planejamento durante a inicialização ou o planejamento geral. Ao elaborar os capítulos, confira se a função de cada um combina com sua posição na estrutura. Se houver contradições, converse com o autor.
