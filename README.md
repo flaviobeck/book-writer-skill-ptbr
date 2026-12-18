@@ -57,10 +57,20 @@ Code ou instalar a skill para o Codex.
    escolha **Agent** ou **Agente**. Esse modo permite que o assistente consulte
    e crie arquivos; revise as permissões e alterações solicitadas antes de
    aceitá-las.
-8. **Teste a skill com uma pergunta simples:** no chat, envie:
+8. **Teste a skill pedindo um diagnóstico do repositório:** no chat, envie:
 
    ```text
-   Podemos começar?
+   Execute um diagnóstico do repositório
+   ```
+
+   Após a execução, o retorno deverá ser semelhante a este:
+
+   ```text
+   Verificação concluída:
+
+   Diagnóstico do repositório: 0 problem(s) found
+   Testes: 22 executados, 20 aprovados e 2 ignorados
+   Resultado: todos os testes disponíveis passaram
    ```
 
    Essa pergunta deve acionar o fluxo inicial da skill. Confira a atividade do
