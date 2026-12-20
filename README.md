@@ -137,6 +137,7 @@ este fork.
 - **Escrita e revisão:** trabalha com ficção, não ficção, história, divulgação científica e livros infantis.
 - **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
 - **Produção:** compila capítulos e exporta para Word e EPUB.
+- **Pesquisa:** baixa transcrições de vídeos do YouTube em português a partir da URL.
 - **Publicação:** ajuda a preparar sinopse, texto de capa, carta de apresentação e prompts para capas.
 
 ## Exemplos de pedidos
@@ -149,6 +150,7 @@ este fork.
 | `Revise o capítulo 2` | Faz uma revisão estruturada e preserva o texto original |
 | `Verifique a continuidade` | Examina relações entre capítulos e memória |
 | `Exporte o livro` | Compila e exporta os formatos solicitados |
+| `Baixe a transcrição deste vídeo: <URL>` | Salva a transcrição em `Research/transcriptions/` |
 
 ## Estrutura do projeto
 
@@ -170,6 +172,12 @@ oferece migração nem compatibilidade com projetos criados pela versão origina
 As verificações dos scripts precisam de Python 3.8 ou superior. A exportação
 precisa do [Pandoc](https://pandoc.org/installing.html). Vale, Harper e
 EPUBCheck são opcionais.
+
+Para baixar transcrições do YouTube, é necessária a biblioteca opcional
+`youtube-transcript-api` (`python -m pip install youtube-transcript-api`).
+O vídeo precisa ter legendas disponíveis em português. As transcrições são
+salvas em `Research/transcriptions/` com o nome do canal e o título; arquivos
+existentes não são sobrescritos. A disponibilidade depende do YouTube e da rede.
 
 A auditoria automática de prosa e o perfil de voz identificam padrões, não
 provam autoria por IA nem substituem uma revisão em português. Vale, Harper e
