@@ -79,6 +79,30 @@ when none was selected, use `pt-BR` even on the fast track.
 
 ---
 
+### Step 0c — Workflow Overview
+
+For a new project that will continue through the standard Forge questions,
+present this overview **before Step 1**. Adapt it to the conversation and the
+book type, but do not add a question to the overview:
+
+> Antes de começarmos, vou explicar brevemente o caminho até termos o manuscrito e, se você quiser, os elementos visuais do livro. Vamos adaptar as etapas ao tipo de livro e ao que você já tiver pronto. Farei uma pergunta de cada vez; você pode pular qualquer uma. Se enviar anotações ou um rascunho, aproveito o que já estiver definido e evito perguntas repetidas.
+>
+> 1. **Conhecer o projeto:** entender a ideia, o gênero, o público, o objetivo e o estilo; desenvolver o mundo e os personagens quando forem importantes.
+> 2. **Planejar:** organizar a estrutura geral e planejar capítulos ou seções. Podemos aprofundar cenas e ritmo quando isso ajudar.
+> 3. **Escrever:** produzir o texto em sequência e manter a memória do livro atualizada.
+> 4. **Revisar:** ajustar linguagem, voz e ritmo, e conferir a continuidade do conjunto. Se houver fatos que precisem de pesquisa, vamos registrá-los e verificar as pendências.
+> 5. **Criar os elementos visuais (opcional):** planejar e, se você quiser, criar ilustrações e a capa, de acordo com o livro e o formato desejado.
+> 6. **Montar o manuscrito:** depois da revisão final, podemos reunir o texto em `Manuscrito/LIVRO_COMPILADO.md` e, se você quiser, exportá-lo para Word ou EPUB.
+>
+> Você acompanha as decisões em cada etapa, e podemos pausar ou ajustar o caminho. Para começar, vou perguntar se você já tem algum material do livro.
+
+Do not present this overview when the Story Forge is skipped because the
+project already has a memory bank, the request triggers the Spinoff Forge, or
+the user explicitly fast-tracks and asks to skip the onboarding questions.
+After the overview, continue with Step 1 and ask only its single question.
+
+---
+
 ### Step 1 — Draft Import
 
 Ask **only this**:

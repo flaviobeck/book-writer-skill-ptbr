@@ -46,8 +46,8 @@ os resultados devem ser avaliados pelo autor.
 - Compilação em ordem de prólogo, capítulos, interlúdios e epílogo.
 - Exportação para DOCX e EPUB por meio do Pandoc.
 - Idioma EPUB `pt-BR` quando o autor não especificar outro.
-- Instruções para desenvolver conceitos de capa e ferramentas opcionais de
-  estilo e gramática.
+- Orientações para planejar ilustrações e desenvolver conceitos de capa;
+  ferramentas opcionais de estilo e gramática.
 
 ## Comandos disponíveis
 
