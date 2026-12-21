@@ -1,1 +1,5 @@
-tests/
+/tests/
+/Livro/
+/.agents/
+/.claude/
+/skills-lock.json
