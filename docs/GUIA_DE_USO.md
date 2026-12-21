@@ -11,16 +11,17 @@ Quero começar um livro.
 ```
 
 Em um projeto novo pelo fluxo normal, antes das perguntas, a assistente
-apresenta uma visão geral das etapas até a montagem do manuscrito. Depois,
-pergunta uma coisa por vez; você pode pular perguntas ou compartilhar
-anotações e rascunhos para evitar repeti-las. Se o projeto já estiver
-inicializado ou você pedir para começar sem perguntas, esse panorama é
-dispensado.
+apresenta uma visão geral das etapas até a montagem do manuscrito, incluindo a
+criação visual opcional. Depois, pergunta uma coisa por vez; você pode pular
+perguntas ou compartilhar anotações e rascunhos para evitar repeti-las. Se o
+projeto já estiver inicializado ou você pedir para começar sem perguntas, esse
+panorama é dispensado.
 
 O caminho geral é conhecer a proposta, planejar a estrutura e os capítulos,
-escrever em sequência, revisar e conferir a continuidade. Ao final, você pode
-pedir para reunir o texto em `Manuscrito/LIVRO_COMPILADO.md` e, se desejar,
-exportá-lo para Word ou EPUB. As etapas se adaptam ao tipo de livro.
+escrever em sequência, revisar e conferir a continuidade. Se quiser, também
+podemos planejar e criar ilustrações e a capa. Ao final, você pode pedir para
+reunir o texto em `Manuscrito/LIVRO_COMPILADO.md` e, se desejar, exportá-lo
+para Word ou EPUB. As etapas se adaptam ao tipo de livro.
 
 Para iniciar sem perguntas, diga:
 
@@ -46,6 +47,7 @@ capítulos, planejamento, pesquisa, revisões e manuscrito. A estrutura básica 
 ```text
 Livro/
 ├── Capitulos/
+├── Ilustracoes/
 ├── Planejamento/
 │   └── Capitulos/
 ├── Pesquisa/

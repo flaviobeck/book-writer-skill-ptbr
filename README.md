@@ -141,7 +141,8 @@ pasta `Livro/` fica fora do versionamento.
 - **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
 - **Produção:** compila capítulos e exporta para Word e EPUB.
 - **Pesquisa:** baixa transcrições de vídeos do YouTube em português a partir da URL.
-- **Publicação:** ajuda a preparar sinopse, texto de capa, carta de apresentação e prompts para capas.
+- **Criação visual e publicação:** ajuda a planejar e criar ilustrações e
+  capas, além de preparar sinopse, texto de contracapa e carta de apresentação.
 
 ## Exemplos de pedidos
 

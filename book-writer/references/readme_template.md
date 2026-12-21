@@ -67,6 +67,7 @@ Remove this table entirely if scope is TBD -->
 ```
 {{PROJECT_ROOT_NAME}}/
 ├── Capitulos/ # Capítulos do livro
+├── Ilustracoes/ # Ilustrações dos capítulos
 ├── Planejamento/
 │ ├── Plano_Geral.md # Estrutura da história
 │ └── Capitulos/ # Planos dos capítulos

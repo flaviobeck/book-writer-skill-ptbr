@@ -28,6 +28,7 @@ Os arquivos do livro ficam fora desta pasta:
 ```text
 SeuLivro/
 ├── Capitulos/      Prologo.md, Capitulo01.md, Interludio01.md, Epilogo.md
+├── Ilustracoes/    Imagens associadas aos capítulos
 ├── Planejamento/   Plano_Geral.md e planos de capítulos
 ├── Pesquisa/       Controle de pesquisa e relatórios
 ├── Revisoes/       Cópias antes das revisões
