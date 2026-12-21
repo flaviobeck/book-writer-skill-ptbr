@@ -6,7 +6,7 @@ description: |
  - planejar capítulos, criar personagens e desenvolver universos
  - escrever ou revisar capítulos, verificar continuidade e aprimorar a voz narrativa
  - criar livros infantis, ilustrados, rimados ou canções para crianças de 2 a 9 anos
- - escrever ficção, não ficção, biografias, memórias, divulgação científica ou outros manuscritos longos
+ - escrever ficção, não ficção, biografias, memórias, teologia, estudos bíblicos, testemunhos, divulgação científica ou outros manuscritos longos
  - humanizar a prosa, remover padrões artificiais ou travessões e fazer uma leitura crítica sem contexto
  - compilar um manuscrito ou exportar o livro para Word ou EPUB
  - escrever textos de apresentação, sinopses, cartas de apresentação editorial ou frases de venda

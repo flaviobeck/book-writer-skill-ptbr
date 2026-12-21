@@ -12,6 +12,8 @@ pelo autor.
   ritmo.
 - Apoio a ficção, não ficção, biografia, história, divulgação científica,
   fantasia, suspense, romance e livros infantis.
+- Apoio a literatura cristã, incluindo teologia, estudo bíblico, biografia,
+  testemunho, história real e ficção com temática cristã.
 - Revisão de rimas, ritmo e adequação vocabular para livros infantis.
 - Construção de perfis de personagens, relações e referências do mundo.
 - Geração de sinopse, texto de contracapa, carta de apresentação e logline a

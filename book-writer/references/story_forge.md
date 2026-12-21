@@ -104,7 +104,7 @@ Accept whatever they give. Single-word answers are fine.
 
 Present the following menu and ask the user to pick one (or describe their own):
 
-> "Qual gênero combina mais com seu livro? Escolha um número, diga o gênero ou descreva outra opção:"
+> "Qual gênero, formato ou abordagem combina mais com seu livro? Escolha um número, diga o nome ou descreva outra opção:"
 
 ```
 FICÇÃO
@@ -145,7 +145,15 @@ NÃO FICÇÃO
  15. Divulgação científica ou história da tecnologia
  16. Negócios, autoajuda ou guia prático
 
- 17. Outro — descreva
+ABORDAGEM TEMÁTICA
+ 17. Literatura cristã (pode combinar com ficção ou não ficção)
+     - Teologia ou estudo bíblico
+     - Biografia, memórias ou testemunho
+     - História real
+     - Devocional, apologética ou guia prático
+     - Ficção com temática cristã
+
+ 18. Outro — descreva
 ```
 
 Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy"), or a free description.
@@ -156,9 +164,18 @@ Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy")
 **If the user picks a genre with subgenres (3–7) and hasn't specified one:**
 → Ask ONE follow-up: *"Você prefere algum subgênero — [liste as opções]? Ou podemos manter uma escolha geral."*
 
+**If the user picks 17 without specifying the format:**
+→ Ask ONE follow-up: *"Qual formato você imagina: teologia ou estudo bíblico, biografia ou memórias, testemunho, história real, devocional ou apologética, ficção cristã, ou outro?"*
+
+For theology or Bible study, do not assume a denomination, doctrinal tradition,
+or Bible translation. Ask which tradition or translation to follow when it
+materially affects the requested work. For biographies, testimony, or real
+history involving real people, events, or periods, apply **Historical Genre
+Features** where relevant.
+
 **If the user picks 11:** use `references/childrens_book_craft.md`.
 
-**If the user picks 13, 14, or 15:** use `references/popscience_history_rules.md` where it fits the book.
+**If the user picks 13, 14, or 15, or selects biography/history under 17:** use `references/popscience_history_rules.md` where it fits the book.
 
 **After the genre is settled:** make the one-time companion skill offer described in Workflow 1, step 0a of `SKILL.md`.
 

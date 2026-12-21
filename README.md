@@ -137,6 +137,7 @@ pasta `Livro/` fica fora do versionamento.
 - **Memória persistente:** registra personagens, trama, mundo, estilo e progresso.
 - **Planejamento:** ajuda com estrutura, planos de capítulos, fichas de cena e arcos.
 - **Escrita e revisão:** trabalha com ficção, não ficção, história, divulgação científica e livros infantis.
+- **Literatura cristã:** apoia projetos de teologia, estudo bíblico, biografia, testemunho, história real e ficção cristã.
 - **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
 - **Produção:** compila capítulos e exporta para Word e EPUB.
 - **Pesquisa:** baixa transcrições de vídeos do YouTube em português a partir da URL.

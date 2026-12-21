@@ -6,6 +6,7 @@ All notable changes to the `book-writer` skill will be documented in this file.
 
 ### Changed
 - New book projects now use `Livro/` under the repository root (or workspace root when there is no repository), with one book per project and no location prompt.
+- The Story Forge genre menu now includes Christian literature and common formats such as theology, Bible study, biography, testimony, and real history.
 
 ## v3.0.0 — 2026-11-21
 
