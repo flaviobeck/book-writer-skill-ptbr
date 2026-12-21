@@ -128,7 +128,9 @@ Tenho algumas anotações; leia ./anotacoes.md.
 
 A assistente conduz a criação do projeto e pode pular perguntas quando você
 preferir. Ela cria a memória do livro com os nomes em português definidos para
-este fork.
+este fork. Cada repositório/workspace corresponde a um livro, criado
+automaticamente em `Livro/` na raiz; não é necessário escolher o caminho. A
+pasta `Livro/` fica fora do versionamento.
 
 ## O que a skill oferece
 
@@ -155,7 +157,7 @@ este fork.
 ## Estrutura do projeto
 
 ```text
-MeuLivro/
+Livro/
 ├── Capitulos/          Texto do livro
 ├── Planejamento/       Plano geral e planos de capítulos
 ├── Pesquisa/           Pendências e relatórios

@@ -70,7 +70,7 @@ gramática.
 ## Estrutura gerada
 
 ```text
-MeuLivro/
+Livro/
 ├── Capitulos/
 ├── Planejamento/
 ├── Pesquisa/

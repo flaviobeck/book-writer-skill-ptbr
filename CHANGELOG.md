@@ -2,6 +2,11 @@
 
 All notable changes to the `book-writer` skill will be documented in this file.
 
+## Unreleased
+
+### Changed
+- New book projects now use `Livro/` under the repository root (or workspace root when there is no repository), with one book per project and no location prompt.
+
 ## v3.0.0 — 2026-11-21
 
 A major release focused on writing that sounds human, stories that stay consistent, and tools any author can use.

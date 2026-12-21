@@ -26,11 +26,17 @@ Durante a conversa, você pode definir gênero, premissa, personagens, idioma,
 estilo e extensão. Português brasileiro é o padrão; diga se prefere outro
 idioma ou variedade.
 
+Cada repositório/workspace corresponde a um livro. O projeto é criado
+automaticamente em `Livro/`, na raiz do repositório aberto (ou do workspace,
+se não houver repositório), sem perguntar onde salvar. Se `Livro/` já contiver
+um projeto, a assistente preserva seus arquivos em vez de criar outro ou
+sobrescrevê-los.
+
 Depois da inicialização, o projeto inclui a memória persistente e pastas para
 capítulos, planejamento, pesquisa, revisões e manuscrito. A estrutura básica é:
 
 ```text
-MeuLivro/
+Livro/
 ├── Capitulos/
 ├── Planejamento/
 │   └── Capitulos/

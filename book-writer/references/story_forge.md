@@ -6,7 +6,7 @@ This file governs the onboarding conversation when a user starts a new book. **R
 
 ## When to Run The Story Forge
 
-Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist:
+Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist in the default `Livro/` project folder (or an explicitly selected existing project).
 
 - `"começar um livro"` / `"quero escrever um livro"`
 - `"inicializar a memória do livro"` / `"criar um projeto de livro"`
@@ -16,7 +16,7 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 - `"help me write a book"`
 - `"new book project"`
 
-**Se os arquivos essenciais de `Memoria_do_Livro` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
+**Se os arquivos essenciais de `Livro/Memoria_do_Livro/Essencial/` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
 
 ---
 
@@ -31,6 +31,12 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 7. **Idioma:** Converse em português brasileiro e use-o como padrão para o
    livro. Se o autor escolher outro idioma ou variedade, respeite sua escolha.
    Adapte os exemplos e perguntas abaixo ao idioma da conversa.
+8. **Pasta padrão do projeto:** Cada repositório/workspace contém um livro.
+   Não pergunte onde criá-lo: use `<raiz-do-repositório>/Livro/` ou, se não
+   houver repositório, `<raiz-do-workspace>/Livro/`. Se `Livro/` já contiver
+   uma memória de livro, trate-a como projeto existente; não crie outro
+   diretório nem sobrescreva o projeto. Se o autor pedir explicitamente outro
+   local, respeite essa instrução.
 
 ---
 
@@ -283,7 +289,10 @@ GitHub: [público, privado ou não informado]
 Está pronto para começar ou deseja ajustar algo?
 ```
 
-Com a aprovação, execute o fluxo de inicialização: copie a memória, preencha os arquivos essenciais e gere `LEIA-ME.md`.
+Com a aprovação, crie ou inicialize o projeto em `Livro/`, conforme Core
+Principles, sem perguntar o caminho. Copie a memória apenas se isso não
+sobrescrever arquivos existentes, preencha os arquivos essenciais e gere
+`LEIA-ME.md`.
 
 ---
 
