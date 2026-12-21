@@ -128,13 +128,16 @@ Tenho algumas anotações; leia ./anotacoes.md.
 
 A assistente conduz a criação do projeto e pode pular perguntas quando você
 preferir. Ela cria a memória do livro com os nomes em português definidos para
-este fork.
+este fork. Cada repositório/workspace corresponde a um livro, criado
+automaticamente em `Livro/` na raiz; não é necessário escolher o caminho. A
+pasta `Livro/` fica fora do versionamento.
 
 ## O que a skill oferece
 
 - **Memória persistente:** registra personagens, trama, mundo, estilo e progresso.
 - **Planejamento:** ajuda com estrutura, planos de capítulos, fichas de cena e arcos.
 - **Escrita e revisão:** trabalha com ficção, não ficção, história, divulgação científica e livros infantis.
+- **Literatura cristã:** apoia projetos de teologia, estudo bíblico, biografia, testemunho, história real e ficção cristã.
 - **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
 - **Produção:** compila capítulos e exporta para Word e EPUB.
 - **Pesquisa:** baixa transcrições de vídeos do YouTube em português a partir da URL.
@@ -155,7 +158,7 @@ este fork.
 ## Estrutura do projeto
 
 ```text
-MeuLivro/
+Livro/
 ├── Capitulos/          Texto do livro
 ├── Planejamento/       Plano geral e planos de capítulos
 ├── Pesquisa/           Pendências e relatórios

@@ -6,7 +6,7 @@ This file governs the onboarding conversation when a user starts a new book. **R
 
 ## When to Run The Story Forge
 
-Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist:
+Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist in the default `Livro/` project folder (or an explicitly selected existing project).
 
 - `"começar um livro"` / `"quero escrever um livro"`
 - `"inicializar a memória do livro"` / `"criar um projeto de livro"`
@@ -16,7 +16,7 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 - `"help me write a book"`
 - `"new book project"`
 
-**Se os arquivos essenciais de `Memoria_do_Livro` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
+**Se os arquivos essenciais de `Livro/Memoria_do_Livro/Essencial/` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
 
 ---
 
@@ -31,6 +31,12 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 7. **Idioma:** Converse em português brasileiro e use-o como padrão para o
    livro. Se o autor escolher outro idioma ou variedade, respeite sua escolha.
    Adapte os exemplos e perguntas abaixo ao idioma da conversa.
+8. **Pasta padrão do projeto:** Cada repositório/workspace contém um livro.
+   Não pergunte onde criá-lo: use `<raiz-do-repositório>/Livro/` ou, se não
+   houver repositório, `<raiz-do-workspace>/Livro/`. Se `Livro/` já contiver
+   uma memória de livro, trate-a como projeto existente; não crie outro
+   diretório nem sobrescreva o projeto. Se o autor pedir explicitamente outro
+   local, respeite essa instrução.
 
 ---
 
@@ -98,7 +104,7 @@ Accept whatever they give. Single-word answers are fine.
 
 Present the following menu and ask the user to pick one (or describe their own):
 
-> "Qual gênero combina mais com seu livro? Escolha um número, diga o gênero ou descreva outra opção:"
+> "Qual gênero, formato ou abordagem combina mais com seu livro? Escolha um número, diga o nome ou descreva outra opção:"
 
 ```
 FICÇÃO
@@ -139,7 +145,15 @@ NÃO FICÇÃO
  15. Divulgação científica ou história da tecnologia
  16. Negócios, autoajuda ou guia prático
 
- 17. Outro — descreva
+ABORDAGEM TEMÁTICA
+ 17. Literatura cristã (pode combinar com ficção ou não ficção)
+     - Teologia ou estudo bíblico
+     - Biografia, memórias ou testemunho
+     - História real
+     - Devocional, apologética ou guia prático
+     - Ficção com temática cristã
+
+ 18. Outro — descreva
 ```
 
 Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy"), or a free description.
@@ -150,9 +164,18 @@ Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy")
 **If the user picks a genre with subgenres (3–7) and hasn't specified one:**
 → Ask ONE follow-up: *"Você prefere algum subgênero — [liste as opções]? Ou podemos manter uma escolha geral."*
 
+**If the user picks 17 without specifying the format:**
+→ Ask ONE follow-up: *"Qual formato você imagina: teologia ou estudo bíblico, biografia ou memórias, testemunho, história real, devocional ou apologética, ficção cristã, ou outro?"*
+
+For theology or Bible study, do not assume a denomination, doctrinal tradition,
+or Bible translation. Ask which tradition or translation to follow when it
+materially affects the requested work. For biographies, testimony, or real
+history involving real people, events, or periods, apply **Historical Genre
+Features** where relevant.
+
 **If the user picks 11:** use `references/childrens_book_craft.md`.
 
-**If the user picks 13, 14, or 15:** use `references/popscience_history_rules.md` where it fits the book.
+**If the user picks 13, 14, or 15, or selects biography/history under 17:** use `references/popscience_history_rules.md` where it fits the book.
 
 **After the genre is settled:** make the one-time companion skill offer described in Workflow 1, step 0a of `SKILL.md`.
 
@@ -283,7 +306,10 @@ GitHub: [público, privado ou não informado]
 Está pronto para começar ou deseja ajustar algo?
 ```
 
-Com a aprovação, execute o fluxo de inicialização: copie a memória, preencha os arquivos essenciais e gere `LEIA-ME.md`.
+Com a aprovação, crie ou inicialize o projeto em `Livro/`, conforme Core
+Principles, sem perguntar o caminho. Copie a memória apenas se isso não
+sobrescrever arquivos existentes, preencha os arquivos essenciais e gere
+`LEIA-ME.md`.
 
 ---
 

@@ -6,7 +6,7 @@ description: |
  - planejar capítulos, criar personagens e desenvolver universos
  - escrever ou revisar capítulos, verificar continuidade e aprimorar a voz narrativa
  - criar livros infantis, ilustrados, rimados ou canções para crianças de 2 a 9 anos
- - escrever ficção, não ficção, biografias, memórias, divulgação científica ou outros manuscritos longos
+ - escrever ficção, não ficção, biografias, memórias, teologia, estudos bíblicos, testemunhos, divulgação científica ou outros manuscritos longos
  - humanizar a prosa, remover padrões artificiais ou travessões e fazer uma leitura crítica sem contexto
  - compilar um manuscrito ou exportar o livro para Word ou EPUB
  - escrever textos de apresentação, sinopses, cartas de apresentação editorial ou frases de venda
@@ -130,7 +130,7 @@ metadados, acesso à rede ou permissões, relate o erro sem inventar conteúdo.
 ### 1. Initialization: Starting a New Book Project
 When the user asks to start a new book project or "initialize the memory bank", follow these steps:
 
-0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Faça uma pergunta por vez; todas podem ser puladas. Se os arquivos essenciais de `Memoria_do_Livro` já existirem, pule esta etapa e consulte a memória.
+0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Faça uma pergunta por vez; todas podem ser puladas. Antes, verifique `Livro/Memoria_do_Livro/Essencial/`; se os arquivos essenciais já existirem, pule o Forge e consulte essa memória. Se o autor indicar explicitamente outro projeto existente, verifique a memória nesse local.
 0a. **Offer companion skills once, after the genre is known.** Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
    - For narrative non-fiction, popular science, biography, or history, offer `research-dojo` if it is missing:
      > *"A skill `research-dojo` pode ajudar a verificar datas e detalhes de artigos científicos para este livro. Você quer que eu a instale?"*
@@ -139,13 +139,14 @@ When the user asks to start a new book project or "initialize the memory bank", 
      > *"Você quer que eu instale a skill `calligraph-sensei`? Ela pode ajudar a revisar capítulos, descrições sensoriais e ritmo."*
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill calligraph-sensei`
    - Never install without a clear yes. If the author declines, continue and do not ask again.
-1. Copie `assets/book-memory-bank/` para `Memoria_do_Livro/` na raiz do projeto. Crie `Capitulos/`, `Planejamento/Capitulos/`, `Pesquisa/`, `Revisoes/` e `Manuscrito/`. Copie `Essencial/Modelos/modelo_controle_de_pesquisa.md` para `Pesquisa/controle_de_pesquisa.md`.
-2. Read `references/author_rules.md` to adopt the persona of a master author, then apply the style precedence above.
-3. Help the user establish the foundational elements (concept, style, characters) by discussing the book's plan.
-4. Use `references/character_worldbuilding_tables.md` para perfis estruturados e tabelas do mundo. Ofereça criar `arcos_dos_personagens.md`, `temas_e_motivos.md` ou `guia_do_mundo.md` usando os modelos em `assets/book-memory-bank/Essencial/Modelos/`.
-5. **Ofereça o planejamento de ritmo.** Pergunte se o usuário deseja planejar a curva estrutural usando `Essencial/Modelos/modelo_planejamento_de_ritmo.md`. Salve o resultado como `Essencial/planejamento_de_ritmo.md`.
-6. Registre esses elementos nos arquivos Markdown em `Memoria_do_Livro/Essencial/` e `Memoria_do_Livro/Estilo/`.
-7. **Gere a apresentação do livro.** Leia `references/readme_template.md`, preencha os campos `{{TOKEN}}` com as respostas do Story Forge e os arquivos da memória e salve como `LEIA-ME.md` na raiz do projeto. Se o arquivo já existir, pergunte antes de substituí-lo; se o autor não quiser, salve como `LEIA-ME_DO_LIVRO.md`. Não peça uma revisão adicional, a menos que o autor solicite.
+1. **Determine automaticamente a raiz do projeto.** Cada repositório/workspace é para um livro: use `<raiz-do-repositório>/Livro/` ou, se não houver repositório, `<raiz-do-workspace>/Livro/`. Crie `Livro/` se necessário e não pergunte onde salvar. Se `Livro/` já contiver a memória de um livro, trate-o como projeto existente; não crie outro livro nem sobrescreva os arquivos. Se a pasta existir sem memória, preserve o conteúdo e inicialize apenas quando isso puder ser feito sem substituir arquivos existentes. Só use outro caminho se o autor o solicitar explicitamente. Todos os caminhos das etapas seguintes são relativos a essa raiz.
+2. Copie `assets/book-memory-bank/` para `Memoria_do_Livro/` na raiz do projeto. Crie `Capitulos/`, `Planejamento/Capitulos/`, `Pesquisa/`, `Revisoes/` e `Manuscrito/`. Copie `Essencial/Modelos/modelo_controle_de_pesquisa.md` para `Pesquisa/controle_de_pesquisa.md`.
+3. Read `references/author_rules.md` to adopt the persona of a master author, then apply the style precedence above.
+4. Help the user establish the foundational elements (concept, style, characters) by discussing the book's plan.
+5. Use `references/character_worldbuilding_tables.md` para perfis estruturados e tabelas do mundo. Ofereça criar `arcos_dos_personagens.md`, `temas_e_motivos.md` ou `guia_do_mundo.md` usando os modelos em `assets/book-memory-bank/Essencial/Modelos/`.
+6. **Ofereça o planejamento de ritmo.** Pergunte se o usuário deseja planejar a curva estrutural usando `Essencial/Modelos/modelo_planejamento_de_ritmo.md`. Salve o resultado como `Essencial/planejamento_de_ritmo.md`.
+7. Registre esses elementos nos arquivos Markdown em `Memoria_do_Livro/Essencial/` e `Memoria_do_Livro/Estilo/`.
+8. **Gere a apresentação do livro.** Leia `references/readme_template.md`, preencha os campos `{{TOKEN}}` com as respostas do Story Forge e os arquivos da memória e salve como `LEIA-ME.md` na raiz do projeto. Se esse arquivo já existir, pergunte antes de substituí-lo; se o autor não quiser, salve como `LEIA-ME_DO_LIVRO.md`. Se esse nome também existir, preserve os arquivos e relate o conflito. Não crie outro diretório de livro para contornar o conflito. Não peça uma revisão adicional, a menos que o autor solicite.
 
 ### 2. Writing & Outlining
 When the user asks to outline or write chapters:
