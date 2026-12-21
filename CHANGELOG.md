@@ -7,6 +7,9 @@ All notable changes to the `book-writer` skill will be documented in this file.
 ### Changed
 - New book projects now use `Livro/` under the repository root (or workspace root when there is no repository), with one book per project and no location prompt.
 - The Story Forge genre menu now includes Christian literature and common formats such as theology, Bible study, biography, testimony, and real history.
+- Removed the optional Calligraph Sensei offer and delegation; chapter reviews follow the book-writer's own Portuguese guidance.
+- Limited the Research Dojo installation offer to Codex sessions; Copilot users are not shown the Codex-specific `npx` command.
+- New-book onboarding now previews the workflow from initial concept through optional manuscript compilation before asking the first planning question.
 
 ## v3.0.0 — 2026-11-21
 

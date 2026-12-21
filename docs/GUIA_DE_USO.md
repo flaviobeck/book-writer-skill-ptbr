@@ -10,9 +10,17 @@ ferramentas incluídas.
 Quero começar um livro.
 ```
 
-A assistente faz perguntas de planejamento uma por vez. Você pode pular
-qualquer pergunta ou compartilhar anotações e rascunhos existentes para evitar
-repeti-las.
+Em um projeto novo pelo fluxo normal, antes das perguntas, a assistente
+apresenta uma visão geral das etapas até a montagem do manuscrito. Depois,
+pergunta uma coisa por vez; você pode pular perguntas ou compartilhar
+anotações e rascunhos para evitar repeti-las. Se o projeto já estiver
+inicializado ou você pedir para começar sem perguntas, esse panorama é
+dispensado.
+
+O caminho geral é conhecer a proposta, planejar a estrutura e os capítulos,
+escrever em sequência, revisar e conferir a continuidade. Ao final, você pode
+pedir para reunir o texto em `Manuscrito/LIVRO_COMPILADO.md` e, se desejar,
+exportá-lo para Word ou EPUB. As etapas se adaptam ao tipo de livro.
 
 Para iniciar sem perguntas, diga:
 

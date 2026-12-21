@@ -130,14 +130,12 @@ metadados, acesso à rede ou permissões, relate o erro sem inventar conteúdo.
 ### 1. Initialization: Starting a New Book Project
 When the user asks to start a new book project or "initialize the memory bank", follow these steps:
 
-0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Faça uma pergunta por vez; todas podem ser puladas. Antes, verifique `Livro/Memoria_do_Livro/Essencial/`; se os arquivos essenciais já existirem, pule o Forge e consulte essa memória. Se o autor indicar explicitamente outro projeto existente, verifique a memória nesse local.
-0a. **Offer companion skills once, after the genre is known.** Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
-   - For narrative non-fiction, popular science, biography, or history, offer `research-dojo` if it is missing:
+0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Para um projeto novo que seguirá o fluxo normal de perguntas, apresente primeiro a visão geral do processo definida no Story Forge; depois, faça uma pergunta por vez. As perguntas podem ser puladas. Antes, verifique `Livro/Memoria_do_Livro/Essencial/`; se os arquivos essenciais já existirem, pule o Forge e consulte essa memória. Se o autor indicar explicitamente outro projeto existente, verifique a memória nesse local.
+0a. **Offer the research companion only in Codex sessions, after the genre is known.** Identify the active agent from the current runtime or system context; do not infer it from repository files. Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
+   - For narrative non-fiction, popular science, biography, or history, offer `research-dojo` only if it is missing and the active environment is Codex:
      > *"A skill `research-dojo` pode ajudar a verificar datas e detalhes de artigos científicos para este livro. Você quer que eu a instale?"*
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill research-dojo`
-   - For any genre, offer `calligraph-sensei` if it is missing:
-     > *"Você quer que eu instale a skill `calligraph-sensei`? Ela pode ajudar a revisar capítulos, descrições sensoriais e ritmo."*
-     On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill calligraph-sensei`
+   - If the active environment is GitHub Copilot in VS Code, or cannot be identified as Codex, do not offer installation or provide the Codex-specific `npx` command. Continue without the companion skill.
    - Never install without a clear yes. If the author declines, continue and do not ask again.
 1. **Determine automaticamente a raiz do projeto.** Cada repositório/workspace é para um livro: use `<raiz-do-repositório>/Livro/` ou, se não houver repositório, `<raiz-do-workspace>/Livro/`. Crie `Livro/` se necessário e não pergunte onde salvar. Se `Livro/` já contiver a memória de um livro, trate-o como projeto existente; não crie outro livro nem sobrescreva os arquivos. Se a pasta existir sem memória, preserve o conteúdo e inicialize apenas quando isso puder ser feito sem substituir arquivos existentes. Só use outro caminho se o autor o solicitar explicitamente. Todos os caminhos das etapas seguintes são relativos a essa raiz.
 2. Copie `assets/book-memory-bank/` para `Memoria_do_Livro/` na raiz do projeto. Crie `Capitulos/`, `Planejamento/Capitulos/`, `Pesquisa/`, `Revisoes/` e `Manuscrito/`. Copie `Essencial/Modelos/modelo_controle_de_pesquisa.md` para `Pesquisa/controle_de_pesquisa.md`.
@@ -183,7 +181,6 @@ When the user asks to review, revise, or polish a chapter:
 3. **If reviewing Chapter 1**, also load `references/opening_chapter_checklist.md` and run its additional gates.
 4. Conduct a **Scene Tension Map** analysis to ensure proper structural pacing.
 5. Review in this order: Language → Emotion → Dialogue → Pacing → Continuity.
-    - **Advanced Stylistic Polish & Proofreading:** If `calligraph-sensei` is installed, delegate the advanced style pass to it using **Creative/Fiction** mode (or General/Academic-Formal depending on book genre) for creative prose adjustments, or use its **Proofreading / Correction** mode for a conservative error-correction pass that leaves the story style and character dialogue voices completely untouched.
 6. Apply revision principles: preserve voice above all, revise gently, clarify emotion without explaining, respect ambiguity.
 7. **Never** introduce new scenes, events, or characters during review. **Never** resolve conflicts the author left open intentionally.
 8. Snapshot the current chapter to `Revisoes/`, save the revised version, and announce what changed and where the snapshot is.
