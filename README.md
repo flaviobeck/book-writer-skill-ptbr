@@ -15,13 +15,97 @@ continuidade dos personagens e da trama.
 
 ---
 
-## Instalação
+## Como começar
 
-Instale esta versão da skill:
+Não é necessário saber programar nem usar Git. A opção recomendada é usar o
+Book Writer com o GitHub Copilot no VS Code. Também é possível usar o Claude
+Code ou instalar a skill para o Codex.
+
+### 1. VS Code com GitHub Copilot — recomendado
+
+1. **Baixe os arquivos:** faça o [download da branch `release` em ZIP](https://github.com/flaviobeck/book-writer-skill-ptbr/archive/refs/heads/release.zip).
+   Salve o arquivo no computador e descompacte-o em uma pasta local.
+   Mantenha todos os arquivos e pastas extraídos.
+
+   > Enquanto a versão em português não for publicada na branch `release`,
+   > o download pode conter a versão anterior em inglês.
+
+2. **Instale o VS Code:** baixe e instale o [Visual Studio Code](https://code.visualstudio.com/).
+3. **Abra a pasta:** no VS Code, escolha **Arquivo > Abrir Pasta** e selecione
+   a pasta descompactada que contém `book-writer` e `README.md`. Se o programa
+   perguntar se você confia nos autores, confirme apenas se confiar nos
+   arquivos baixados. Não é preciso clonar o repositório, instalar Git ou
+   vincular a pasta ao GitHub.
+4. **Instale o Copilot:** abra **Extensões** na barra lateral, procure por
+   **GitHub Copilot** e instale a extensão da GitHub, caso ainda não esteja
+   disponível. Siga também as instruções do VS Code para habilitar o chat.
+5. **Entre na sua conta:** abra o chat clicando no ícone **Toggle Chat**
+   (balão de conversa) na barra superior do VS Code ou usando o atalho
+   `Ctrl+Alt+I` no Windows/Linux (`⌃⌘I` no macOS). No chat, clique em
+   **Sign in** e entre com sua conta GitHub. Se não tiver uma, crie-a durante o
+   processo. É necessário ter acesso ao Copilot; existe um plano gratuito com
+   limites de uso para contas elegíveis. Consulte a
+   [configuração do Copilot](https://code.visualstudio.com/docs/setup/copilot)
+   se precisar de ajuda.
+6. **Confira os arquivos de instrução:** mantenha a estrutura de pastas
+   extraída. O arquivo `.github/copilot-instructions.md` orienta o Copilot
+   sobre quando consultar a skill e indica onde está o `SKILL.md`. Não é
+   necessário mover ou copiar a pasta `book-writer`.
+7. **Ative o modo agente:** abra o chat clicando em **Toggle Chat** na barra
+   superior ou usando `Ctrl+Alt+I` (`⌃⌘I` no macOS). No painel do chat, clique
+   no seletor de modo, que pode aparecer como **Ask** ou **Perguntar**, e
+   escolha **Agent** ou **Agente**. Esse modo permite que o assistente consulte
+   e crie arquivos; revise as permissões e alterações solicitadas antes de
+   aceitá-las.
+8. **Teste a skill pedindo um diagnóstico do repositório:** no chat, envie:
+
+   ```text
+   Execute um diagnóstico do repositório
+   ```
+
+   Após a execução, o retorno deverá ser semelhante a este:
+
+   ```text
+   Verificação concluída:
+
+   Diagnóstico do repositório: 0 problem(s) found
+   Testes: 22 executados, 20 aprovados e 2 ignorados
+   Resultado: todos os testes disponíveis passaram
+   ```
+
+   Essa pergunta deve acionar o fluxo inicial da skill. Confira a atividade do
+   chat para verificar se o Copilot consultou o `SKILL.md`. Se estiver apenas
+   testando, não precisa responder às perguntas seguintes nem pedir que crie o
+   projeto. Se a skill não for consultada, confirme que
+   `.github/copilot-instructions.md` e a pasta `book-writer` estão presentes na
+   pasta aberta e tente novamente em uma nova conversa.
+
+Pronto! Peça **“Quero começar um livro”** e converse naturalmente com o
+assistente. Guarde seus arquivos locais e faça cópias de segurança do livro.
+
+### 2. Claude Code
+
+O [Claude Code](https://code.claude.com/docs/en/vs-code) também pode ser usado
+no VS Code. Depois de baixar e abrir a pasta conforme os passos 1 a 3 acima:
+
+1. Instale a extensão **Claude Code** da Anthropic no VS Code e entre com uma
+   conta que tenha acesso ao Claude Code. Consulte os requisitos e custos na
+   [documentação oficial](https://code.claude.com/docs/en/quickstart).
+2. Crie `.claude/skills` na pasta aberta e copie a pasta inteira `book-writer`
+   para dentro dela. O arquivo ficará em `.claude/skills/book-writer/SKILL.md`.
+3. Abra uma nova conversa no Claude Code e repita o teste de leitura acima,
+   verificando a atividade do agente. Depois, peça para começar seu livro.
+
+### 3. Codex com Skills CLI
+
+Como alternativa, instale esta versão da skill usando o Skills CLI. Essa opção
+usa o terminal e requer [Node.js](https://nodejs.org/):
 
 ```bash
 npx skills add https://github.com/flaviobeck/book-writer-skill-ptbr --skill book-writer
 ```
+
+Selecione o Codex quando o instalador oferecer a escolha do agente.
 
 Para atualizar, use o comando de atualização do Skills CLI:
 
@@ -53,6 +137,7 @@ este fork.
 - **Escrita e revisão:** trabalha com ficção, não ficção, história, divulgação científica e livros infantis.
 - **Continuidade:** compara capítulos com o registro de fatos e sinaliza pontos para revisão.
 - **Produção:** compila capítulos e exporta para Word e EPUB.
+- **Pesquisa:** baixa transcrições de vídeos do YouTube em português a partir da URL.
 - **Publicação:** ajuda a preparar sinopse, texto de capa, carta de apresentação e prompts para capas.
 
 ## Exemplos de pedidos
@@ -65,6 +150,7 @@ este fork.
 | `Revise o capítulo 2` | Faz uma revisão estruturada e preserva o texto original |
 | `Verifique a continuidade` | Examina relações entre capítulos e memória |
 | `Exporte o livro` | Compila e exporta os formatos solicitados |
+| `Baixe a transcrição deste vídeo: <URL>` | Salva a transcrição em `Research/transcriptions/` |
 
 ## Estrutura do projeto
 
@@ -86,6 +172,12 @@ oferece migração nem compatibilidade com projetos criados pela versão origina
 As verificações dos scripts precisam de Python 3.8 ou superior. A exportação
 precisa do [Pandoc](https://pandoc.org/installing.html). Vale, Harper e
 EPUBCheck são opcionais.
+
+Para baixar transcrições do YouTube, é necessária a biblioteca opcional
+`youtube-transcript-api` (`python -m pip install youtube-transcript-api`).
+O vídeo precisa ter legendas disponíveis em português. As transcrições são
+salvas em `Research/transcriptions/` com o nome do canal e o título; arquivos
+existentes não são sobrescritos. A disponibilidade depende do YouTube e da rede.
 
 A auditoria automática de prosa e o perfil de voz identificam padrões, não
 provam autoria por IA nem substituem uma revisão em português. Vale, Harper e

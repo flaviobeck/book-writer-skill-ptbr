@@ -11,6 +11,7 @@ description: |
  - compilar um manuscrito ou exportar o livro para Word ou EPUB
  - escrever textos de apresentação, sinopses, cartas de apresentação editorial ou frases de venda
  - criar uma obra derivada, prequela ou história paralela
+ - baixar a transcrição de um vídeo do YouTube a partir da URL
 
 Este projeto destina-se exclusivamente à escrita em português. Inclui orientações especializadas de escrita, memória automatizada do livro, fluxos de trabalho para capítulos e suporte a vários gêneros.
 ---
@@ -101,6 +102,30 @@ ASCII-only name heuristics, so supplement it with a contextual review of
 Portuguese text and do not claim it catches every inconsistency.
 
 ## Workflows
+
+### Transcrição de vídeos do YouTube
+
+Quando o autor solicitar a transcrição de um vídeo, use a URL fornecida e
+execute `scripts/baixar_transcricao.py` **da pasta desta skill**, com a raiz do
+projeto do livro como diretório de trabalho. Por exemplo, se `book-writer/`
+estiver na raiz do projeto:
+
+```bash
+python book-writer/scripts/baixar_transcricao.py "URL_DO_VIDEO"
+```
+
+Se a skill estiver instalada em outro local, use o caminho real do script nessa
+instalação. Se a dependência estiver ausente, instale-a com o mesmo Python:
+`python -m pip install youtube-transcript-api`. Não é necessária chave de API.
+Se a versão instalada não oferecer `fetch`, atualize-a com
+`python -m pip install --upgrade youtube-transcript-api`.
+O script busca legendas disponíveis em português, inclusive automáticas, obtém
+o canal e o título do YouTube e salva em
+`Research/transcriptions/<canal> - <título>.txt`, relativamente à raiz do
+projeto. Caracteres inválidos são substituídos e nomes longos são abreviados;
+arquivos existentes não são
+sobrescritos. Informe ao autor o caminho criado. Se faltarem legendas,
+metadados, acesso à rede ou permissões, relate o erro sem inventar conteúdo.
 
 ### 1. Initialization: Starting a New Book Project
 When the user asks to start a new book project or "initialize the memory bank", follow these steps:
