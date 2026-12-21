@@ -1,6 +1,6 @@
 # Copilot Instructions
 
-When a task involves writing, outlining, revising, continuity checks, book memory, manuscript compilation, characters, worlds, long-form story development, or downloading YouTube video transcripts, read and follow:
+When a task involves writing, outlining, revising, continuity checks, book memory, manuscript compilation, characters, worlds, long-form story development, read and follow:
 
 - `book-writer/SKILL.md`
 
