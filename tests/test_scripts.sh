@@ -18,12 +18,12 @@ check() { if [ "$2" = "$3" ]; then pass "$1"; else fail "$1 (expected '$3', got 
 
 new_book() {
     BOOK="$WORK/$1"
-    mkdir -p "$BOOK/Chapters"
-    cp -R "$BANK" "$BOOK/book-memory-bank"
+    mkdir -p "$BOOK/Capitulos"
+    cp -R "$BANK" "$BOOK/Memoria_do_Livro"
     cd "$BOOK" || exit 1
 }
-write() { printf '%b' "$2" > "Chapters/$1.md"; }
-bodies() { grep -o 'BODY-[A-Za-z0-9_-]*' Manuscript/COMBINED.md | sed 's/BODY-//' | tr '\n' ' ' | sed 's/ $//'; }
+write() { printf '%b' "$2" > "Capitulos/$1.md"; }
+bodies() { grep -o 'BODY-[A-Za-z0-9_-]*' Manuscrito/LIVRO_COMPILADO.md | sed 's/BODY-//' | tr '\n' ' ' | sed 's/ $//'; }
 
 run_combine_suite() {
     local label="$1" strict="$2"; shift 2
@@ -31,132 +31,156 @@ run_combine_suite() {
     echo "combine ($label)"
 
     new_book "$label-order"
-    for name in Epilogue Chapter10 Interlude02 Chapter02 Chapter01 Prologue; do write "$name" "BODY-$name\n"; done
+    for name in Epilogo Capitulo10 Interludio02 Capitulo02 Capitulo01 Prologo; do write "$name" "BODY-$name\n"; done
     "${combine[@]}" >/dev/null 2>&1
-    check "reading order" "$(bodies)" "Prologue Chapter01 Chapter02 Interlude02 Chapter10 Epilogue"
+    check "reading order" "$(bodies)" "Prologo Capitulo01 Capitulo02 Interludio02 Capitulo10 Epilogo"
+
+    new_book "$label-portuguese-only"
+    write "Prólogo" "BODY-prologo\n"
+    write "Capítulo01" "BODY-one\n"
+    write "Interlúdio01" "BODY-interludio\n"
+    write "Epílogo" "BODY-epilogo\n"
+    for name in Chapter02 Prologue Interlude01 Epilogue; do write "$name" "BODY-unwanted\n"; done
+    local output; output="$("${combine[@]}" 2>&1)"
+    check "accented Portuguese chapters compiled in order" "$(bodies)" "prologo one interludio epilogo"
+    for name in Chapter02 Prologue Interlude01 Epilogue; do
+        case "$output" in *"Ignorando $name.md"*) pass "$name reported as unrecognized" ;; *) fail "$name reported as unrecognized" ;; esac
+    done
 
     new_book "$label-names"
-    write "chapter-1" "BODY-one\n"; write "Chapter_2" "BODY-two\n"; write "Chapter 10 - The Road" "BODY-ten\n"; write "Chapter3" "BODY-three\n"
+    write "capitulo-1" "BODY-one\n"; write "Capitulo_2" "BODY-two\n"; write "Capitulo 10 - A Estrada" "BODY-ten\n"; write "Capitulo3" "BODY-three\n"
     "${combine[@]}" >/dev/null 2>&1
     check "mixed names sort by number" "$(bodies)" "one two three ten"
 
     new_book "$label-old"
-    write Chapter01 "BODY-keep\n"; write Chapter01_old "BODY-old\n"; write "Chapter01 (copy)" "BODY-copy\n"; write "Chapter 2 - Old Friends" "BODY-title\n"
-    local output; output="$("${combine[@]}" 2>&1)"
+    write Capitulo01 "BODY-keep\n"; write Capitulo01_antigo "BODY-old\n"; write "Capitulo01 (copia)" "BODY-copy\n"; write "Capitulo 2 - Velhos Amigos" "BODY-title\n"
+    output="$("${combine[@]}" 2>&1)"
     check "old copies skipped, real titles kept" "$(bodies)" "keep title"
-    case "$output" in *Chapter01_old*) pass "skipped file is reported" ;; *) fail "skipped file is reported" ;; esac
+    case "$output" in *Capitulo01_antigo*) pass "skipped file is reported" ;; *) fail "skipped file is reported" ;; esac
 
     new_book "$label-dup"
-    write Chapter01 "BODY-a\n"; write Chapter1 "BODY-b\n"
+    write Capitulo01 "BODY-a\n"; write Capitulo1 "BODY-b\n"
     "${combine[@]}" >/dev/null 2>&1
     check "duplicate chapter number stops" "$?" "1"
 
     new_book "$label-gap"
-    write Chapter01 "x\n"; write Chapter04 "x\n"
+    write Capitulo01 "x\n"; write Capitulo04 "x\n"
     output="$("${combine[@]}" 2>&1)"
-    case "$output" in *"missing: 2-3"*) pass "gap is reported" ;; *) fail "gap is reported" ;; esac
+    case "$output" in *"ausentes: 2-3"*) pass "gap is reported" ;; *) fail "gap is reported" ;; esac
 
     new_book "$label-keep"
-    mkdir -p Manuscript Chapters; echo PREVIOUS > Manuscript/COMBINED.md
+    mkdir -p Manuscrito Capitulos; echo PREVIOUS > Manuscrito/LIVRO_COMPILADO.md
     "${combine[@]}" >/dev/null 2>&1
     check "no chapters is an error" "$?" "1"
-    check "previous output kept on failure" "$(cat Manuscript/COMBINED.md)" "PREVIOUS"
+    check "previous output kept on failure" "$(cat Manuscrito/LIVRO_COMPILADO.md)" "PREVIOUS"
 
     new_book "$label-flags"
-    write Chapter01 "Text [NEED RESEARCH: a date]\n"
+    write Capitulo01 "Texto [PESQUISA NECESSARIA: uma data]\n"
     "${combine[@]}" "$strict" >/dev/null 2>&1
     check "strict stops on research flags" "$?" "3"
     "${combine[@]}" >/dev/null 2>&1
     check "normal run allows flags" "$?" "0"
 
     new_book "$label-scene"
-    write Chapter01 "# One\n\nFirst.\n---\nSecond.\n\n\`\`\`\n---\n\`\`\`\n"
+    write Capitulo01 "# Capítulo 1\n\nPrimeira cena.\n---\nSegunda cena.\n\n\`\`\`\n---\n\`\`\`\n"
     "${combine[@]}" >/dev/null 2>&1
-    check "scene break gets blank lines" "$(grep -n -x -e '---' Manuscript/COMBINED.md | head -1 | cut -d: -f1)" "5"
-    check "line before scene break is blank" "$(sed -n 4p Manuscript/COMBINED.md)" ""
-    check "line after scene break is blank" "$(sed -n 6p Manuscript/COMBINED.md)" ""
-    check "code block untouched" "$(grep -A1 -F '```' Manuscript/COMBINED.md | sed -n 2p)" "---"
+    check "scene break gets blank lines" "$(grep -n -x -e '---' Manuscrito/LIVRO_COMPILADO.md | head -1 | cut -d: -f1)" "5"
+    check "line before scene break is blank" "$(sed -n 4p Manuscrito/LIVRO_COMPILADO.md)" ""
+    check "line after scene break is blank" "$(sed -n 6p Manuscrito/LIVRO_COMPILADO.md)" ""
+    check "code block untouched" "$(grep -A1 -F '```' Manuscrito/LIVRO_COMPILADO.md | sed -n 2p)" "---"
 
     new_book "$label-fence"
-    write Chapter01 "~~~~\n~~~\n---\n~~~~\n\nFirst.\n---\nSecond.\n"
+    write Capitulo01 "~~~~\n~~~\n---\n~~~~\n\nPrimeira cena.\n---\nSegunda cena.\n"
     "${combine[@]}" >/dev/null 2>&1
-    check "shorter marker stays inside code block" "$(sed -n 2,4p Manuscript/COMBINED.md | tr '\n' ' ')" "~~~ --- ~~~~ "
-    check "scene break works after nested code block" "$(sed -n 6,10p Manuscript/COMBINED.md | tr '\n' '|')" "First.||---||Second.|"
+    check "shorter marker stays inside code block" "$(sed -n 2,4p Manuscrito/LIVRO_COMPILADO.md | tr '\n' ' ')" "~~~ --- ~~~~ "
+    check "scene break works after nested code block" "$(sed -n 6,10p Manuscrito/LIVRO_COMPILADO.md | tr '\n' '|')" "Primeira cena.||---||Segunda cena.|"
 
     new_book "$label-empty"
-    mkdir -p Manuscript; echo PREVIOUS > Manuscript/COMBINED.md
-    write Chapter01 ""; write Chapter02 "  \n\n"
+    mkdir -p Manuscrito; echo PREVIOUS > Manuscrito/LIVRO_COMPILADO.md
+    write Capitulo01 ""; write Capitulo02 "  \n\n"
     "${combine[@]}" >/dev/null 2>&1
     check "all-empty book is an error" "$?" "1"
-    check "all-empty book keeps previous output" "$(cat Manuscript/COMBINED.md)" "PREVIOUS"
+    check "all-empty book keeps previous output" "$(cat Manuscrito/LIVRO_COMPILADO.md)" "PREVIOUS"
 
     new_book "$label-one-empty"
-    write Chapter01 "BODY-one\n"; write Chapter02 ""; write Chapter03 "BODY-three\n"
+    write Capitulo01 "BODY-one\n"; write Capitulo02 ""; write Capitulo03 "BODY-three\n"
     output="$("${combine[@]}" 2>&1)"
     check "empty chapter does not stop the book" "$?" "0"
     check "empty chapter skipped" "$(bodies)" "one three"
-    check "empty chapter adds no blank page" "$(grep -c 'page-break-before' Manuscript/COMBINED.md)" "1"
-    case "$output" in *"Chapter02.md (the file is empty)"*) pass "empty chapter is reported" ;; *) fail "empty chapter is reported" ;; esac
-    check "no temp files or folders left" "$(find Manuscript -name '.*' | wc -l | tr -d ' ')" "0"
+    check "empty chapter adds no blank page" "$(grep -c 'page-break-before' Manuscrito/LIVRO_COMPILADO.md)" "1"
+    case "$output" in *"Capitulo02.md (o arquivo está vazio)"*) pass "empty chapter is reported" ;; *) fail "empty chapter is reported" ;; esac
+    check "no temp files or folders left" "$(find Manuscrito -name '.*' | wc -l | tr -d ' ')" "0"
 
     new_book "$label-unicode"
-    write Chapter01 "Caf\xc3\xa9 \xe2\x80\x94 na\xc3\xafve\n"
+    write Capitulo01 "Caf\xc3\xa9 \xe2\x80\x94 cora\xc3\xa7\xc3\xa3o\n"
     "${combine[@]}" >/dev/null 2>&1
-    check "unicode preserved" "$(cat Manuscript/COMBINED.md)" "$(printf 'Caf\xc3\xa9 \xe2\x80\x94 na\xc3\xafve')"
-    check "no byte order mark" "$(head -c 3 Manuscript/COMBINED.md | od -An -tx1 | tr -d ' ')" "436166"
+    check "unicode preserved" "$(cat Manuscrito/LIVRO_COMPILADO.md)" "$(printf 'Caf\xc3\xa9 \xe2\x80\x94 cora\xc3\xa7\xc3\xa3o')"
+    check "no byte order mark" "$(head -c 3 Manuscrito/LIVRO_COMPILADO.md | od -An -tx1 | tr -d ' ')" "436166"
 }
 
-run_combine_suite bash --strict bash book-memory-bank/Production/Scripts/combine_chapters.sh
+run_combine_suite bash --strict bash Memoria_do_Livro/Producao/Scripts/combine_chapters.sh
 
 if command -v pwsh >/dev/null 2>&1; then
-    run_combine_suite powershell -Strict pwsh -NoProfile -File book-memory-bank/Production/Scripts/combine_chapters.ps1
+    run_combine_suite powershell -Strict pwsh -NoProfile -File Memoria_do_Livro/Producao/Scripts/combine_chapters.ps1
+elif command -v powershell >/dev/null 2>&1; then
+    run_combine_suite powershell -Strict powershell -NoProfile -ExecutionPolicy Bypass -File Memoria_do_Livro/Producao/Scripts/combine_chapters.ps1
 else
-    echo "combine (powershell): SKIPPED, pwsh not found"
+    echo "combine (powershell): SKIPPED, PowerShell not found"
 fi
 
 echo "docx"
-GENERATE=book-memory-bank/Production/Scripts/generate_docx.sh
+GENERATE=Memoria_do_Livro/Producao/Scripts/generate_docx.sh
 NO_PANDOC="$WORK/no-pandoc"
-mkdir -p "$NO_PANDOC"
-for tool in bash dirname; do ln -s "$(command -v "$tool")" "$NO_PANDOC/$tool"; done
+case "$(uname -s)" in
+    MINGW*|MSYS*)
+        git_bin="$(dirname "$(command -v bash)")"
+        if ! PATH="$git_bin" command -v pandoc >/dev/null 2>&1; then NO_PANDOC="$git_bin"; fi
+        ;;
+esac
+if [ "$NO_PANDOC" = "$WORK/no-pandoc" ]; then
+    mkdir -p "$NO_PANDOC"
+    for tool in bash dirname; do ln -s "$(command -v "$tool")" "$NO_PANDOC/$tool"; done
+fi
 
 new_book docx-missing
-write Chapter01 "x\n"; mkdir -p Manuscript; echo PREVIOUS > Manuscript/BOOK.docx
+write Capitulo01 "x\n"; mkdir -p Manuscrito; echo PREVIOUS > Manuscrito/LIVRO.docx
 PATH="$NO_PANDOC" bash "$GENERATE" --no-open >/dev/null 2>&1
 check "missing Pandoc is an error" "$?" "1"
-check "missing Pandoc keeps previous docx" "$(cat Manuscript/BOOK.docx)" "PREVIOUS"
+check "missing Pandoc keeps previous docx" "$(cat Manuscrito/LIVRO.docx)" "PREVIOUS"
 
 if command -v pandoc >/dev/null 2>&1; then
     new_book docx-empty
-    mkdir -p Manuscript; echo PREVIOUS > Manuscript/BOOK.docx
+    mkdir -p Manuscrito; echo PREVIOUS > Manuscrito/LIVRO.docx
     bash "$GENERATE" --no-open >/dev/null 2>&1
-    check "no chapters keeps previous docx" "$(cat Manuscript/BOOK.docx)" "PREVIOUS"
+    check "no chapters keeps previous docx" "$(cat Manuscrito/LIVRO.docx)" "PREVIOUS"
 
     new_book docx-flags
-    write Chapter01 "Text [NEED RESEARCH: a date]\n"; mkdir -p Manuscript; echo PREVIOUS > Manuscript/BOOK.docx
+    write Capitulo01 "Texto [PESQUISA NECESSARIA: uma data]\n"; mkdir -p Manuscrito; echo PREVIOUS > Manuscrito/LIVRO.docx
     bash "$GENERATE" --no-open >/dev/null 2>&1
     check "final build stops on flags" "$?" "3"
-    check "flags keep previous docx" "$(cat Manuscript/BOOK.docx)" "PREVIOUS"
+    check "flags keep previous docx" "$(cat Manuscrito/LIVRO.docx)" "PREVIOUS"
     bash "$GENERATE" --draft --no-open >/dev/null 2>&1
     check "draft build allows flags" "$?" "0"
-    if [ -f Manuscript/BOOK_DRAFT.docx ]; then pass "draft file written"; else fail "draft file written"; fi
+    if [ -f Manuscrito/LIVRO_RASCUNHO.docx ]; then pass "draft file written"; else fail "draft file written"; fi
 
     new_book docx-real
-    write Prologue "# Prologue\n\nOpening.\n"
-    write Chapter01 "# One\n\nFirst scene line.\n---\nSecond scene.\n"
-    write Chapter02 "# Two\n\nBody.\n"
+    write Prologo "# Prólogo\n\nAbertura.\n"
+    write Capitulo01 "# Capítulo 1\n\nPrimeira cena.\n---\nSegunda cena.\n"
+    write Capitulo02 "# Capítulo 2\n\nTexto.\n"
     bash "$GENERATE" --no-open >/dev/null 2>&1
     check "docx build succeeds" "$?" "0"
-    result="$(python3 - <<'PY'
+    PYTHON=python3
+    if ! "$PYTHON" -c 'import sys; assert sys.version_info >= (3, 8)' >/dev/null 2>&1; then PYTHON=python; fi
+    result="$("$PYTHON" - <<'PY'
 import re, zipfile
-xml = zipfile.ZipFile('Manuscript/BOOK.docx').read('word/document.xml').decode()
+xml = zipfile.ZipFile('Manuscrito/LIVRO.docx').read('word/document.xml').decode()
 breaks = len(re.findall(r'w:br w:type="page"', xml))
 headings = len(re.findall(r'w:pStyle w:val="Heading2"', xml))
 print(breaks, headings)
 PY
 )"
     check "two page breaks, no false headings" "$result" "2 0"
-    leftovers="$(find Manuscript -name '.*' -type f | wc -l | tr -d ' ')"
+    leftovers="$(find Manuscrito -name '.*' -type f | wc -l | tr -d ' ')"
     check "no temp files left" "$leftovers" "0"
 else
     echo "docx conversion: SKIPPED, pandoc not found"

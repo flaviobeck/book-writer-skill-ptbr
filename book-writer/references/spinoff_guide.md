@@ -14,37 +14,36 @@ Read this file in full when the user wants to create a spinoff, companion book, 
 | **Prequel** | A story set before the parent — same protagonist lineage; use this guide if the cast or premise differs substantially |
 | **Same-World New Story** | Entirely new characters in the same world with no direct cast overlap |
 
-If the user is unsure, ask: *"Is this continuing the same protagonist's main arc (sequel), or starting a new story in the same world (spinoff)?"*
+If the user is unsure, ask: *"Você quer continuar a história principal do mesmo protagonista ou começar outra história no mesmo universo?"*
 
 ---
 
 ## Trigger Phrases
 
 Activate the Spinoff Forge when the user says any of:
+- "obra derivada", "livro no mesmo universo" ou "história sobre [personagem]"
+- "prequela" ou "história paralela"
 - "spinoff" / "spin-off"
-- "companion book"
-- "same world, different story" / "same universe"
-- "story about [secondary character]"
-- "prequel" (if the cast or premise differs substantially from the parent)
-- "side story"
 
 ---
 
 ## The Spinoff Forge
 
-A lighter version of The Story Forge, focused on *what carries over* and *what is new*. Ask questions one at a time; everything is skippable.
+A lighter version of The Story Forge, focused on *what carries over* and *what is new*. Ask questions one at a time; creative questions are optional, but the original material is required for initialization.
 
 ### Step 1 — Identify the Parent Project
 
-> "Which existing project is this spinning off from? Share the project name or folder path, and I'll read its memory bank to understand what we're inheriting."
+Se `Obra_de_Referencia/` já contiver a obra original indicada pelo autor, use essa cópia. Caso contrário, peça o arquivo ou a pasta da obra original:
 
-Read the parent's `book-memory-bank/Core/` files silently before asking anything else.
+> "Qual é o arquivo ou a pasta da obra original que devo usar como referência?"
+
+Consulte o material fornecido; se houver uma memória do livro, leia os arquivos essenciais pertinentes. Se o material ainda não estiver disponível, peça-o antes de inicializar a derivada. Não invente uma obra de referência.
 
 ---
 
 ### Step 2 — Inheritance Declaration
 
-> "From the parent project, what are you bringing into this spinoff? Tell me what carries over — characters, world, factions, technology, lore — and what is completely new."
+> "Quais elementos do projeto original você quer aproveitar nesta história, como personagens, mundo ou tecnologia? O que será novo?"
 
 Use their answer to populate the **Inheritance Table** (see below). If they skip, infer reasonable defaults from the parent's memory bank and confirm with one follow-up.
 
@@ -52,19 +51,19 @@ Use their answer to populate the **Inheritance Table** (see below). If they skip
 
 ### Step 3 — New Protagonist
 
-> "Who is the central character of this spinoff? This can be a secondary character from the parent, or someone brand new."
+> "Quem será o personagem central? Pode ser alguém do livro original ou um personagem novo."
 
 ---
 
 ### Step 4 — New Premise & Time Period
 
-> "What's the core story? One or two sentences — or say 'skip' if you're still working it out. Also, does this take place during, before, or after the parent's timeline?"
+> "Qual é a ideia central da história? Em que momento ela acontece em relação ao livro original? Você pode pular o que ainda não souber."
 
 ---
 
 ### Step 5 — Style Divergence (Optional)
 
-> "Should this spinoff have its own distinct voice and tone, or closely mirror the parent's style? (Say 'same' to copy the parent's style guide, 'different' to set a new one, or describe the difference.)"
+> "Esta história deve ter voz e tom próprios ou seguir o estilo do livro original? Você pode descrever a diferença ou pular."
 
 ---
 
@@ -73,18 +72,18 @@ Use their answer to populate the **Inheritance Table** (see below). If they skip
 Present a concise brief:
 
 ```
-Here's what we have for your spinoff:
+Até agora temos:
 
-Parent Project: [name]
-Spinoff Title: [title or TBD]
-Protagonist: [name or TBD]
-Time Period: [before / during / after parent — or TBD]
-Premise: [one line or TBD]
-Inherited: [list of carried-over elements]
-New: [list of new elements]
-Style: [same as parent / distinct — description]
+Projeto original: [nome]
+Título da obra derivada: [título ou a definir]
+Protagonista: [nome ou a definir]
+Época: [antes, durante ou depois da obra original; ou a definir]
+Premissa: [resumo ou a definir]
+Elementos herdados: [lista]
+Elementos novos: [lista]
+Estilo: [igual ao original ou distinto — descrição]
 
-Ready to initialize? Say yes — or adjust anything.
+Está pronto para começar ou deseja ajustar algo?
 ```
 
 On approval → run spinoff initialization (see below).
@@ -93,33 +92,43 @@ On approval → run spinoff initialization (see below).
 
 ## Directory Structure
 
-Spinoffs live as siblings to the parent project's content directories, under their own named folder:
+O repositório/workspace desenvolve apenas a obra derivada. A obra original
+fica em uma pasta separada para consulta:
 
 ```
-<project-root>/
-├── Chapters/                    ← parent chapters
-├── Outlines/                    ← parent outlines
-├── book-memory-bank/            ← parent memory bank
-└── <spinoff-name>/
-    ├── Chapters/                ← spinoff chapters
-    ├── Outlines/
-    │   ├── Chapter_Outlines/
-    │   └── Master_Outline.md
-    ├── book-memory-bank/
-    │   ├── Core/
-    │   │   ├── projectbrief.md          ← FRESH
-    │   │   ├── story_structure.md       ← FRESH
-    │   │   ├── activeContext.md         ← FRESH
-    │   │   ├── progress.md              ← FRESH
-    │   │   └── world_and_characters.md  ← LINKS to parent + new sections
-    │   └── Style/
-    │       └── style_guide.md           ← FORKED or FRESH
-    ├── Research/
-    ├── Revisions/
-    └── Manuscript/
+<raiz-do-repositorio-ou-workspace>/
+├── Obra_de_Referencia/           ← cópia da obra original, somente para consulta
+│   └── ...                       ← arquivos originais fornecidos pelo autor
+└── Livro/                        ← única obra em desenvolvimento
+    ├── Capitulos/
+    ├── Ilustracoes/
+    ├── Planejamento/
+    │   ├── Capitulos/
+    │   └── Plano_Geral.md
+    ├── Memoria_do_Livro/
+    │   ├── Essencial/
+    │   ├── Estilo/
+    │   └── Producao/
+    ├── Pesquisa/
+    ├── Revisoes/
+    └── Manuscrito/
 ```
 
-For same-world new stories (no shared characters at all), the parent memory bank still acts as the lore source — read it but don't copy it.
+Se a origem for uma pasta de livro, copie seu conteúdo diretamente para
+`Obra_de_Referencia/`, preservando sua estrutura. Se for um arquivo, copie-o
+para essa pasta. Não mova nem altere a origem. Não copie uma pasta para dentro
+dela mesma. Caso a referência já contenha arquivos, não sobrescreva nem
+mescle conteúdo automaticamente; confirme se é a obra correta e peça orientação
+em caso de conflito.
+
+Se `Livro/` já contiver outra obra, inclusive a original, preserve-a. Explique
+o conflito e peça orientação ou um novo workspace; não mova arquivos nem crie
+outra pasta para a derivada como alternativa automática. Se `Livro/` já for a
+derivada solicitada, continue o projeto existente.
+
+Quando houver apenas um manuscrito sem memória estruturada, consulte-o como
+fonte; registre as informações pertinentes e suas referências na memória da
+derivada, sem criar links para arquivos inexistentes nem inventar fatos.
 
 ---
 
@@ -127,31 +136,33 @@ For same-world new stories (no shared characters at all), the parent memory bank
 
 | Memory Bank File | Treatment | Rule |
 |---|---|---|
-| `world_and_characters.md` | **Reference-Based** | Insert relative links pointing directly to the parent's `world_and_characters.md` for shared characters and settings. Do NOT copy parent profiles. Append spinoff-only characters below. |
-| `style_guide.md` | **Forked or Fresh** | Author's choice (Step 5 of Spinoff Forge). Copy parent style or start fresh. |
-| `projectbrief.md` | **Fresh** | New title, premise, protagonist. Reference parent title under "Connected Projects". |
-| `story_structure.md` | **Fresh** | New themes, arcs, emotional core. |
-| `continuity_ledger.md` | **Fresh** | List inherited characters and facts the spinoff depends on. |
-| `activeContext.md` | **Fresh** | Tracks spinoff-specific current status. |
-| `progress.md` | **Fresh** | Tracks spinoff chapter completion. |
-| `Outlines/` | **Fresh** | Spinoff-specific outlines only. |
-| `Chapters/` | **Fresh** | Spinoff chapters only. |
+| `mundo_e_personagens.md` | **Reference-Based** | Link to existing source files and sections in `Obra_de_Referencia/`. Add spinoff-only characters below; if there is no structured profile, record supported facts and cite the source. |
+| `guia_de_estilo.md` | **Forked or Fresh** | Author's choice (Step 5 of Spinoff Forge). Copy parent style or start fresh. |
+| `resumo_do_projeto.md` | **Fresh** | New title, premise, protagonist. Reference parent title under "Connected Projects". |
+| `estrutura_da_historia.md` | **Fresh** | New themes, arcs, emotional core. |
+| `registro_de_continuidade.md` | **Fresh** | List inherited characters and facts the spinoff depends on. |
+| `contexto_atual.md` | **Fresh** | Tracks spinoff-specific current status. |
+| `progresso.md` | **Fresh** | Tracks spinoff chapter completion. |
+| `Planejamento/` | **Fresh** | Spinoff-specific outlines only. |
+| `Capitulos/` | **Fresh** | Spinoff chapters only. |
 
 ### Marking Inherited Content
 
-In the spinoff's `world_and_characters.md`, reference any character inherited from the parent using a relative Markdown file link pointing to their specific profile section:
+Quando a cópia da obra original tiver uma memória estruturada com o perfil do
+personagem, use um link relativo a partir de
+`Livro/Memoria_do_Livro/Essencial/mundo_e_personagens.md`:
 
 ```markdown
-## [Character Name]
-> *Inherited from: [Parent Character Name](../../../book-memory-bank/Core/world_and_characters.md#character-heading)*
+## [Nome do personagem]
+> *Herdado de: [Personagem da obra original](../../../Obra_de_Referencia/Memoria_do_Livro/Essencial/mundo_e_personagens.md#personagem)*
 
-### Developments in [Spinoff Title]
-[Write ONLY spinoff-specific changes or actions here. Do not copy the base profile.]
+### Desenvolvimentos em [Título da obra derivada]
+[Registre apenas mudanças ou ações próprias desta obra. Não copie o perfil original.]
 ```
 
-Link to the character's heading rather than line numbers, because the parent file keeps growing. Keep each inherited character under their own heading in the parent so the link stays valid.
-
-This avoids data duplication ("split-brain" syndrome) while allowing the writing agent to read the parent source of truth directly.
+Substitua `#personagem` pela âncora real e verifique se o arquivo e a seção
+existem. A cópia da referência é somente para consulta; não altere sua
+estrutura para criar o link.
 
 ---
 
@@ -161,9 +172,9 @@ These rules prevent parent and spinoff from contradicting each other:
 
 1. **Parent canon is read-only in the spinoff by default.** The spinoff can expand on or reference parent events, but cannot retroactively change them.
 2. **Fate of inherited characters** — if the spinoff reveals a significant fate or change for a character who still has an open arc in the parent, flag it:
- > *"Canon Alert: [Character]'s fate in this spinoff may affect the parent's open arc. Confirm with author before writing."*
+ > *"Atenção à continuidade: o destino de [personagem] nesta obra pode afetar seu arco ainda aberto no livro original. Confirme com o autor antes de escrever."*
 3. **Timeline consistency** — use the parent's timeline as the fixed reference. Note spinoff events relative to parent chapters.
-4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[SPINOFF ADDITION]` and optionally backport them to the parent's memory bank.
+4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[ADICAO A OBRA DERIVADA]` in the spinoff's memory. Do not change the reference automatically.
 
 ---
 
@@ -171,15 +182,15 @@ These rules prevent parent and spinoff from contradicting each other:
 
 When updating the spinoff's memory bank after a chapter:
 
-1. Check if any written event **contradicts** a fact in the parent's `world_and_characters.md` or timeline. If yes, flag it before saving.
-2. Check if any written event **adds new canon** that the parent should know about. If yes, note it at the bottom of the spinoff's `activeContext.md`:
+1. Check if any written event **contradicts** a fact in the parent's `mundo_e_personagens.md` or timeline. If yes, flag it before saving.
+2. Check if any written event **adds new canon** that the parent should know about. If yes, note it at the bottom of the spinoff's `contexto_atual.md`:
 
 ```markdown
-## Proposed Parent Canon Additions
-- [Spinoff Ch. X]: [Name] established that [world fact]. Consider adding to parent's world_and_characters.md.
+## Adições propostas à obra original
+- [Capítulo X da obra derivada]: [Nome] estabeleceu [fato]. Considerar inclusão no mundo_e_personagens.md da obra original.
 ```
 
-3. Only backport to the parent's memory bank with explicit author approval.
+3. Do not modify the reference or the external original automatically. Discuss any proposed change with the author.
 
 ---
 
@@ -187,13 +198,13 @@ When updating the spinoff's memory bank after a chapter:
 
 On approval of the Spinoff Forge summary:
 
-1. Create the spinoff directory structure inside the project root (see Directory Structure above).
-2. Copy the memory bank asset template into `<spinoff-name>/book-memory-bank/`.
-3. For `world_and_characters.md` — construct relative Markdown links pointing directly to the inherited characters and world-building sections inside the parent's `world_and_characters.md` file. Append new spinoff-specific characters below these references.
-4. For `style_guide.md` — copy from parent (if "same") or start fresh (if "different").
-5. Fill `projectbrief.md` with the spinoff's premise, protagonist, and a "Connected Projects" entry pointing to the parent.
-6. Generate a spinoff `README.md` or section in the project README noting the spinoff relationship.
-7. Announce initialization complete and offer to begin outlining.
+1. Verifique a origem, os conflitos e `Livro/` conforme a estrutura acima. Se a referência estiver ausente ou houver conflito, peça orientação antes de prosseguir.
+2. Copie a obra original para `Obra_de_Referencia/` sem alterar a origem. Se a cópia correta já estiver lá, reutilize-a.
+3. Inicialize `Livro/` com a estrutura e os modelos usuais da skill, sem sobrescrever arquivos existentes.
+4. Preencha `mundo_e_personagens.md` com links para seções existentes da referência e informações novas da derivada; se não houver memória estruturada, cite os arquivos de origem disponíveis.
+5. Para `guia_de_estilo.md`, aproveite o estilo da referência quando o autor escolher e o arquivo existir; caso contrário, comece pelo modelo e registre eventuais lacunas.
+6. Preencha o resumo e a memória da derivada, registrando sua relação com a obra original. Gere `Livro/LEIA-ME.md` conforme as regras usuais de preservação.
+7. Anuncie a inicialização e ofereça começar o planejamento.
 
 ---
 
@@ -201,6 +212,6 @@ On approval of the Spinoff Forge summary:
 
 At the start of every spinoff session:
 
-1. Read `<spinoff-name>/book-memory-bank/Core/activeContext.md`, then load other spinoff files by task using the Smart-Reading Protocol.
-2. Read the linked sections of the parent's `book-memory-bank/Core/world_and_characters.md` when shared characters or world facts are involved.
-3. Do NOT re-read the entire parent's memory bank every session — only the world/character file unless a specific continuity question arises.
+1. Leia `Livro/Memoria_do_Livro/Essencial/contexto_atual.md` e carregue os demais arquivos da derivada conforme a tarefa.
+2. Consulte os trechos vinculados de `Obra_de_Referencia/` quando personagens ou fatos compartilhados forem relevantes.
+3. Não releia toda a obra original em cada sessão; consulte somente o material necessário.

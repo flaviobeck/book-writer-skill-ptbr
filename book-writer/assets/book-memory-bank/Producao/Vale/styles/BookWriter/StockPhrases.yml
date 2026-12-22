@@ -1,0 +1,9 @@
+extends: existence
+message: "Avalie '%s' no contexto e observe possíveis repetições."
+level: suggestion
+ignorecase: true
+tokens:
+  - pairou no ar
+  - o silêncio se estendeu
+  - algo mudou
+  - soltou o ar

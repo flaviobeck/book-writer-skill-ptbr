@@ -6,69 +6,69 @@ Use these structured table templates when building characters, worlds, conflicts
 
 ## Character Profile Table
 
-Create one table per major character. Store in `book-memory-bank/Core/world_and_characters.md`.
+Crie uma tabela por personagem principal. Guarde em `Memoria_do_Livro/Essencial/mundo_e_personagens.md`.
 
-| Field | Details |
+| Campo | Descrição |
 |-------|---------|
-| **NAME** | Full name |
-| **ROLES** | Protagonist / Antagonist / Supporting / Mentor / Foil / etc. |
-| **PRONOUNS** | He/him, she/her, they/them, etc. |
-| **OTHER NAMES** | Nicknames, aliases, titles, shortened forms |
-| **AGE / ERA** | Age at story start (for historical: birth–death dates) |
-| **PERSONALITY** | 3–5 core traits that define how they think and act |
-| **MOTIVATIONS / GOALS** | What they want — both conscious and subconscious |
-| **INTERNAL CONFLICT** | The inner struggle driving their arc |
-| **STRENGTHS** | Skills, virtues, resources they can draw on |
-| **WEAKNESSES** | Flaws, vulnerabilities, blind spots |
-| **CHARACTER ARC / EVOLUTION** | How they change from beginning to end |
-| **KEY RELATIONSHIPS** | Connections to other characters and dynamics |
-| **ROMANTIC OBSTACLES** | If applicable — what stands in the way |
-| **SHARED HISTORY** | Background connections with other characters |
-| **ROLE IN STORY** | Their narrative function (what they enable in the plot) |
-| **SKILLS OR RESOURCES** | Specific abilities, knowledge, or assets |
-| **BACKGROUND ANCHOR** | One formative experience that shaped who they are |
-| **NOTABLE DETAILS** | Quirks, appearance, speech patterns, mannerisms |
-| **SPEECH VOICE** | How they talk — cadence, vocabulary, dialect, verbal tics |
+| **NOME** | Nome completo |
+| **PAPÉIS** | Protagonista, antagonista, coadjuvante, mentor etc. |
+| **PRONOMES** | Pronomes e formas de tratamento usados pelo personagem |
+| **OUTROS NOMES** | Apelidos, pseudônimos, títulos e formas abreviadas |
+| **IDADE / ÉPOCA** | Idade no início; para figuras históricas, datas de nascimento e morte |
+| **PERSONALIDADE** | Três a cinco traços que orientam pensamentos e ações |
+| **MOTIVAÇÕES / OBJETIVOS** | Desejos conscientes ou inconscientes |
+| **CONFLITO INTERNO** | Dificuldade interior que impulsiona o arco |
+| **PONTOS FORTES** | Habilidades, virtudes e recursos disponíveis |
+| **FRAGILIDADES** | Defeitos, vulnerabilidades e pontos cegos |
+| **ARCO / EVOLUÇÃO** | Mudanças do início ao fim |
+| **RELAÇÕES IMPORTANTES** | Conexões e dinâmicas com outros personagens |
+| **OBSTÁCULOS ROMÂNTICOS** | Impedimentos, quando aplicáveis |
+| **HISTÓRIA COMPARTILHADA** | Vivências anteriores com outros personagens |
+| **FUNÇÃO NA HISTÓRIA** | Papel narrativo e contribuição para o enredo |
+| **HABILIDADES OU RECURSOS** | Conhecimentos, capacidades ou bens específicos |
+| **EXPERIÊNCIA FORMADORA** | Acontecimento que ajudou a moldar o personagem |
+| **DETALHES MARCANTES** | Aparência, hábitos, fala e maneirismos |
+| **VOZ** | Cadência, vocabulário, variedade linguística e expressões |
 
 ### For Historical Characters — Add:
 
-| Field | Details |
+| Campo | Descrição |
 |-------|---------|
-| **BIRTH NAME** | Name before any titles |
-| **TITLE TIMELINE** | Each title/honorific + the date/event that conferred it |
-| **CURRENT ADDRESS** | Correct form of address at the narrative's current point in time |
-| **ADDRESS VARIANTS** | Full title / shortened by allies / stripped by enemies / narrator default |
-| **HISTORICAL FACTS** | Key undisputed biographical facts |
-| **FICTIONAL ELEMENTS** | Any `[FICTION]` elements added by the author |
+| **NOME DE NASCIMENTO** | Nome anterior a títulos |
+| **CRONOLOGIA DE TÍTULOS** | Títulos e datas ou acontecimentos que os conferiram |
+| **TRATAMENTO ATUAL** | Forma adequada ao momento da narrativa |
+| **VARIANTES DE TRATAMENTO** | Formas usadas por aliados, adversários e narrador |
+| **FATOS HISTÓRICOS** | Dados biográficos fundamentados |
+| **ELEMENTOS FICTÍCIOS** | Elementos marcados `[FICCAO]` pelo autor |
 
 ---
 
 ## Worldbuilding Table
 
-One master table for the story's world. Store in `book-memory-bank/Core/world_and_characters.md`.
+Uma tabela mestre para o mundo da história. Guarde em `Memoria_do_Livro/Essencial/mundo_e_personagens.md`.
 
-| Category | Details |
+| Categoria | Descrição |
 |----------|---------|
-| **SETTING TYPE** | Where and when — geographic, temporal, cultural context |
-| **CORE ATMOSPHERE** | The emotional tone of the world (oppressive, vibrant, decaying, etc.) |
-| **PHYSICAL DETAILS** | 4–6 recurring sensory details (sounds, smells, textures, colors) |
-| **TIME & RHYTHM OF LIFE** | How daily life flows — pace, routines, seasons, urgency |
-| **TONE OF NARRATIVE** | The mood readers should feel (melancholic, tense, dreamlike, etc.) |
-| **PROTAGONIST'S INNER WORLD** | How the setting mirrors or contrasts the protagonist's state |
-| **EMOTIONAL GEOGRAPHY** | How secondary characters embody different emotional registers |
-| **RULES OF THE WORLD** | Physical laws, magic systems, social rules, political structures |
-| **NATURAL ELEMENTS** | How nature (weather, landscape, animals) reflects or counters emotion |
-| **THE SOUL OF THE WORLD** | The unseen value or force holding this world together |
+| **CENÁRIO** | Contexto geográfico, temporal e cultural |
+| **ATMOSFERA** | Tom emocional do mundo |
+| **DETALHES FÍSICOS** | Sons, cheiros, texturas e cores recorrentes |
+| **TEMPO E RITMO DE VIDA** | Rotinas, estações, urgências e ritmo cotidiano |
+| **TOM DA NARRATIVA** | Sensação que o livro busca transmitir |
+| **MUNDO INTERIOR** | Relação do ambiente com o estado do protagonista |
+| **GEOGRAFIA EMOCIONAL** | Diferentes registros emocionais dos personagens |
+| **REGRAS DO MUNDO** | Leis físicas, magia, regras sociais e estruturas políticas |
+| **ELEMENTOS NATURAIS** | Relação do clima, da paisagem e dos animais com a cena |
+| **ESSÊNCIA DO MUNDO** | Valor ou força que une esse universo |
 
 ### For Historical Settings — Add:
 
-| Category | Details |
+| Categoria | Descrição |
 |----------|---------|
-| **ERA & DATES** | Specific time period with start/end markers |
-| **POLITICAL LANDSCAPE** | Kingdoms, empires, alliances, rivalries active in this period |
-| **CULTURAL PRACTICES** | Customs, rituals, clothing, food, greetings relevant to scenes |
-| **TECHNOLOGY & WARFARE** | Weapons, tactics, transportation, communication of the era |
-| **KEY LOCATIONS** | Real places with their period-accurate names and descriptions |
+| **ÉPOCA E DATAS** | Período e referências cronológicas |
+| **CENÁRIO POLÍTICO** | Governos, alianças e rivalidades da época |
+| **PRÁTICAS CULTURAIS** | Costumes, rituais, roupas, alimentação e cumprimentos |
+| **TECNOLOGIA E GUERRA** | Armas, táticas, transporte e comunicação |
+| **LOCAIS IMPORTANTES** | Lugares reais com nomes e descrições adequados à época |
 
 ---
 
@@ -76,74 +76,74 @@ One master table for the story's world. Store in `book-memory-bank/Core/world_an
 
 Map the layers of conflict in the story. Store in memory bank or outline files.
 
-### External Conflict
-| Element | Details |
+### Conflito externo
+| Elemento | Descrição |
 |---------|---------|
-| **THE CONFLICT** | What is physically/tangibly happening in the world |
-| **THE OPPOSITION** | Who or what opposes the protagonist (person, force, institution, nature) |
-| **THE STAKES** | What the protagonist loses if they fail |
+| **CONFLITO** | O que acontece no mundo |
+| **OPOSIÇÃO** | Pessoa, força, instituição ou natureza que se opõe ao protagonista |
+| **RISCOS** | O que o protagonista pode perder |
 
-### Internal Conflict
-| Element | Details |
+### Conflito interno
+| Elemento | Descrição |
 |---------|---------|
-| **THE STRUGGLE** | The protagonist's inner emotional/psychological tension |
-| **THE FEAR** | What they're most afraid of confronting |
-| **THE GROWTH** | What they must learn or accept to resolve the inner conflict |
+| **LUTA INTERIOR** | Tensão emocional ou psicológica |
+| **MEDO** | O que o personagem teme enfrentar |
+| **CRESCIMENTO** | O que pode aprender ou aceitar |
 
-### Thematic Conflict
-| Element | Details |
+### Conflito temático
+| Elemento | Descrição |
 |---------|---------|
-| **THE QUESTION** | The central philosophical/moral question the story explores |
-| **THE TENSION** | Two valid but opposing worldviews or values in collision |
-| **THE RESOLUTION** | How the story answers (or deliberately leaves open) the question |
+| **QUESTÃO** | Pergunta filosófica ou moral central |
+| **TENSÃO** | Valores ou visões de mundo em confronto |
+| **RESOLUÇÃO** | Como a história responde à questão ou a deixa em aberto |
 
 ---
 
 ## Synopsis Template
 
-Use this structure to outline the full story arc. Store as `Outlines/Synopsis.md` or in the master outline.
+Use this structure to outline the full story arc. Store as `Planejamento/Sinopse.md` or in the master outline.
 
-### Beginning (Setup)
-> 2–3 paragraphs covering:
-> - Opening situation and status quo
-> - Character introduction and their current world
-> - Inciting incident — what disrupts the status quo
-> - Initial stakes — what's at risk
+### Início
+> Em 2 a 3 parágrafos, apresente:
+> - Situação inicial
+> - Personagens e o mundo em que vivem
+> - Acontecimento que rompe a situação inicial
+> - O que está em jogo
 
-### Middle (Complications)
-> 3–4 paragraphs covering:
-> - Rising complications and escalation
-> - Character development and relationships deepening
-> - Turning points — 1–2 major shifts that change direction
-> - Midpoint revelation or shift
-> - Emotional escalation
+### Meio
+> Em 3 a 4 parágrafos, apresente:
+> - Complicações crescentes
+> - Desenvolvimento dos personagens e de suas relações
+> - Uma ou duas grandes viradas
+> - Revelação ou mudança no ponto médio
+> - Intensificação emocional
 
-### End (Resolution)
-> 2–3 paragraphs covering:
-> - Climax — the highest point of tension
-> - Resolution — how the conflict is resolved
-> - Thematic reflection — what the story ultimately says
-> - Emotional landing — the final feeling left with the reader
+### Final
+> Em 2 a 3 parágrafos, apresente:
+> - Clímax — o ponto de maior tensão
+> - Resolução do conflito
+> - Reflexão temática
+> - Sensação final deixada no leitor
 
 ---
 
 ## Timeline Table
 
-Map the chronology of events. Store as `Outlines/Timeline.md` or in the master outline.
+Map the chronology of events. Store as `Planejamento/Linha_do_Tempo.md` or in the master outline.
 
-| Event | Timing | Chapter | Notes |
+| Acontecimento | Momento | Capítulo | Observações |
 |-------|--------|---------|-------|
-| [Inciting incident] | [Day 1 / Year / Date] | Ch. 1 | [Context] |
-| [Key plot beat] | [Relative or absolute time] | Ch. 3 | [Context] |
-| [Turning point] | [...] | Ch. 7 | [Context] |
-| [Climax] | [...] | Ch. 12 | [Context] |
-| [Resolution] | [...] | Ch. 14 | [Context] |
+| [Incidente inicial] | [Dia / ano / data] | 1 | [Contexto] |
+| [Acontecimento importante] | [Momento relativo ou absoluto] | 3 | [Contexto] |
+| [Virada] | [...] | 7 | [Contexto] |
+| [Clímax] | [...] | 12 | [Contexto] |
+| [Resolução] | [...] | 14 | [Contexto] |
 
 ### For Historical Works — Use Real Dates:
 
-| Event | Date | Chapter | Historical Source |
+| Acontecimento | Data | Capítulo | Fonte histórica |
 |-------|------|---------|-------------------|
-| [Battle/Treaty/Event] | [Exact date] | Ch. N | [Source or "commonly cited"] |
+| [Batalha, tratado ou evento] | [Data] | N | [Fonte ou informação comumente citada] |
 
 ---
 

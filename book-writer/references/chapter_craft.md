@@ -1,166 +1,84 @@
-# Chapter Craft — Techniques for Writing Compelling Chapters
+# Planejamento e escrita de capítulos
 
-Read this reference when outlining or drafting chapters. It provides structural formulas, pacing techniques, and engagement strategies.
+Use este guia para estruturar ou redigir capítulos. Os formatos e valores
+abaixo são pontos de partida; ajuste-os ao gênero, ao público e à voz do autor.
 
----
+## Extensão do livro
 
-## Book Size Options
+| Formato | Palavras aproximadas | Capítulos | Possível uso |
+|---|---:|---:|---|
+| Livro mínimo viável | 15.000–20.000 | 5–7 | Apresentação breve de uma ideia |
+| Livro curto | 25.000–40.000 | 8–12 | Guia ou obra introdutória |
+| Livro completo | 50.000–80.000 | 15–20 | Obra abrangente de ficção ou não ficção |
+| Romance literário | 60.000–100.000 | 15–30 ou mais | Narrativa centrada em personagens |
 
-Choose the scope before outlining. This affects chapter count, word targets, and pacing.
+Um livro mínimo pode ter introdução, cinco capítulos e conclusão. Livros curtos
+ou completos podem ser divididos em partes, com conclusão e eventuais
+apêndices. Romances podem seguir a estrutura e o ritmo próprios da história.
 
-| Format | Total Words | Chapters | Purpose | Reader Time |
-|---|---|---|---|---|
-| **MVB** (Minimum Viable Book) | 15,000–20,000 | 5–7 | Lead magnet, quick authority builder, "free + shipping" | 1–2 hours |
-| **Short Book** | 25,000–40,000 | 8–12 | Positioning book, thought leadership, course companion | 3–5 hours |
-| **Full Book** | 50,000–80,000 | 15–20 | Traditional publishing, comprehensive guide, flagship | Multi-day |
-| **Literary Novel** | 60,000–100,000 | 15–30+ | Character-driven fiction, immersive narrative | Multi-day |
+## Estrutura dos capítulos
 
-**MVB structure:** Introduction + 5 core chapters + conclusion
-**Short Book:** Introduction + 3 parts (3–4 chapters each) + conclusion
-**Full Book:** Introduction + 4–5 parts (3–4 chapters each) + conclusion + appendices
-**Literary Novel:** Flexible — follow the story's natural rhythm
+**Não ficção:** considere abertura, contexto, desenvolvimento da ideia, exemplo,
+ação prática e transição. O desenvolvimento pode ocupar a maior parte do
+capítulo; ajuste a sequência e a proporção conforme o assunto.
 
----
+**Ficção:** considere imagem ou momento de abertura, orientação de tempo e
+lugar, tensão crescente, acontecimentos importantes, arco emocional e
+encerramento. Nem todo capítulo precisa conter todos esses elementos.
 
-## Chapter Structure Template
+## Possibilidades de abertura
 
-Every chapter follows a flow. Adapt percentages to genre and tone.
+1. **História:** uma cena concreta que apresente o tema.
+   > Eram três da manhã e eu ainda olhava para a tela, sem saber se conseguiria terminar.
+2. **Pergunta:** uma questão que convide o leitor a pensar.
+   > E se o método que você aprendeu não funcionar para todos?
+3. **Dado:** uma informação verificável, acompanhada de fonte identificada.
+   Não invente números. Registre dúvidas com
+   `[PESQUISA NECESSARIA: descrição]`, marcador reconhecido na exportação.
+4. **Afirmação:** uma ideia relevante, desde que sustentada no capítulo.
+5. **No meio da ação:** apresente uma conversa, decisão ou acontecimento em curso.
+6. **Observação:** use um detalhe específico que revele personagem ou ambiente.
 
-### For Non-Fiction / Authority Books
+## Possibilidades de encerramento
 
-1. **Hook** (1–2 paragraphs) — Story, question, statistic, or bold claim
-2. **Context** (2–3 paragraphs) — Why this matters now
-3. **Core Teaching** (~60% of chapter) — The actual content, frameworks, insights
-4. **Story / Example** (~15% of chapter) — Proof, relatability, emotional resonance
-5. **Action Item** (1–2 paragraphs) — What to do next (specific, not generic)
-6. **Bridge** (1 paragraph) — Transition to next chapter; create an open loop
+- **Ponte de ação:** proponha uma atividade relevante e conecte-a ao próximo
+  assunto, quando o livro for prático.
+- **Síntese e transição:** retome a ideia principal e apresente o próximo passo.
+- **Questão em aberto:** mantenha uma dúvida ou conflito para o próximo capítulo.
+- **Fechamento emocional:** termine com uma imagem, ação ou fala significativa.
 
-### For Fiction / Literary
+## Envolvimento e ritmo
 
-1. **Opening image/moment** — Drop the reader into the scene mid-action or mid-thought
-2. **Grounding** — Establish where, when, who within the first page
-3. **Rising tension** — Layer conflicts, revelations, or emotional shifts
-4. **Key beats** — 3–5 moments that advance plot, character, or theme
-5. **Emotional arc** — Character starts feeling X → ends feeling Y
-6. **Chapter hook** — End on a question, a shift, or an unresolved tension
+- Antecipe perguntas que serão respondidas depois, sem prometer o que o livro
+  não entrega.
+- Em não ficção, intercale explicações com histórias, exemplos ou estudos de
+  caso quando ajudarem o entendimento; exemplos a cada 500–800 palavras são
+  apenas uma referência, não uma obrigação.
+- Atividades iniciais acessíveis podem ajudar o leitor de livros práticos.
+- Varie extensão e ritmo quando isso servir à obra; uma pausa antes de uma
+  revelação pode criar expectativa.
 
----
+## Redação e revisão
 
-## Chapter Opening Formulas
+- Transforme o planejamento em cenas quando isso favorecer a narrativa, sem
+  proibir resumos úteis.
+- Use gestos, silêncios e ações para criar subtexto; nomear sentimentos também
+  pode ser adequado.
+- Preserve voz, tom e terminologia. Releia um capítulo aprovado para calibrar.
+- Varie o tamanho dos parágrafos conforme o ritmo e a legibilidade; não imponha
+  um limite fixo de linhas.
+- Como referência inicial, capítulos de não ficção podem ter 2.500–5.000
+  palavras, capítulos de ficção 2.000–5.000 e capítulos de livros mínimos
+  2.000–3.000. Ajuste ou ignore esses intervalos conforme o projeto.
 
-Use these as starting patterns. Adapt to your genre and voice.
+## Livros divididos em partes
 
-### 1. The Story Open
-> "It was 3 AM and I was staring at my computer screen, wondering if everything I'd built was about to collapse..."
+Uma parte pode começar com epígrafe opcional, breve transição, apresentação do
+que virá e explicação de sua relevância. Use esses recursos apenas quando
+fizerem sentido para a obra.
 
-Best for: memoirs, authority books, narrative non-fiction.
+## Trechos memoráveis
 
-### 2. The Question Open
-> "What if everything you've been told about [topic] is actually keeping you stuck?"
-
-Best for: non-fiction, self-help, challenging conventional wisdom.
-
-### 3. The Statistic Open
-> "[Verified figure] of [audience] [documented outcome], according to [named source]. Here's why that matters..."
-
-Best for: data-driven arguments, health, business, social issues. Use only a real statistic with a source. If none is available, mark it `[NEED RESEARCH]` and never invent a number.
-
-### 4. The Bold Claim Open
-> "This chapter contains the single most important concept in this entire book."
-
-Best for: framework-heavy books, pivotal chapters.
-
-### 5. The In-Medias-Res Open (Fiction)
-> No establishing shot. Drop the reader into the middle of a moment — a conversation already happening, a battle already raging, a decision already being weighed.
-
-Best for: literary fiction, thrillers, historical fiction, any high-tension scene.
-
-### 6. The Observation Open (Literary)
-> Start with a quiet, specific observation that reveals character or world — a detail only this protagonist would notice.
-
-Best for: character-driven fiction, literary novels, reflective prose.
-
----
-
-## Chapter Closing Formulas
-
-### 1. The Action Bridge (Non-Fiction)
-> "Before you move on, take 5 minutes to [specific action]. This will set you up for what we're about to cover in Chapter [X], where we'll dive into [preview]..."
-
-### 2. The Summary Bridge (Non-Fiction)
-> "So now you understand [key concept]. But knowing isn't enough. In the next chapter, we'll turn this knowledge into a practical system..."
-
-### 3. The Unresolved Hook (Fiction)
-> End mid-scene, mid-thought, or mid-revelation. The reader turns the page because a question is unanswered.
-
-### 4. The Emotional Landing (Fiction)
-> Close on an image, a line of dialogue, or a single sentence that crystallizes the chapter's emotional truth.
-
----
-
-## Reader Engagement Techniques
-
-### Open Loops
-Hint at what's coming without revealing it. The reader's brain wants closure.
-- "We'll see in Chapter 7 why this mistake costs most people everything."
-- End a scene with an unanswered question the next chapter will address.
-
-### Story Frequency
-Break up teaching or exposition with stories every 500–800 words. Personal stories, client stories, historical examples, case studies.
-
-### Quick Wins
-Include "quick win" chapters early in the book to build momentum and trust. Readers who feel progress keep reading.
-
-### Vary Chapter Length
-Some chapters should be short and punchy (1,500–2,000 words). Others can be deep dives (4,000–5,000 words). Variation creates rhythm.
-
-### Cliffhangers
-Before major revelations, end a chapter. Let the reader carry the tension across the gap.
-
----
-
-## Drafting Best Practices
-
-### Show, Don't Summarize
-- Transform outline beats into full prose — moment by moment
-- Write the scene as it happens, not a report of what happened
-- Let pauses, silences, and small gestures do narrative work
-
-### Emotional Restraint
-- Clarify emotion without explaining it
-- Respect ambiguity and silence as narrative tools
-- Let the reader feel the weight — don't label it
-
-### Voice Consistency
-- Maintain the same energy, tone, and register from first chapter to last
-- When in doubt, re-read the first approved chapter and calibrate
-- Consistent terminology for key concepts (don't switch labels mid-book)
-
-### Paragraphing
-- **Non-fiction:** 3–5 lines maximum per paragraph. Wall of text kills engagement.
-- **Fiction:** Vary paragraph length for rhythm. Short paragraphs accelerate. Long ones slow down and immerse.
-
-### Word Count Targets
-- Non-fiction chapters: 2,500–5,000 words
-- Fiction chapters: 2,000–5,000 words (literary can go longer)
-- MVB chapters: 2,000–3,000 words
-
----
-
-## Part Openings (Multi-Part Books)
-
-When a book is divided into parts, each part opens with:
-
-1. An epigraph or quote (optional but powerful)
-2. A 1–2 paragraph bridge: what was learned in the previous part, what's coming next
-3. A chapter preview: what each chapter in this part will cover
-4. A motivational framing: why this section matters *now*
-
----
-
-## Quotability
-
-Every book should have one-liners worth highlighting. Aim for 1–2 per chapter:
-- Distill a complex idea into a single memorable sentence
-- Frame it as a standalone truth, not dependent on surrounding text
-- These become social shares, back-cover quotes, and word-of-mouth fuel
+Uma formulação clara pode sintetizar uma ideia importante e ser destacada pelo
+leitor. Não force frases de efeito nem sacrifique a naturalidade para produzir
+citações.

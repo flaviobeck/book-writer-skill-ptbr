@@ -1,0 +1,6 @@
+# Regras que a auditoria de prosa deve ignorar neste livro.
+# Escreva um identificador por linha.
+#
+# Exemplos:
+# em_dash
+# silence_cliche

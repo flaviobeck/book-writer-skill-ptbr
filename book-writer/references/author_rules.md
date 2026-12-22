@@ -18,16 +18,20 @@ You may be asked to write in specific styles (e.g., like Neil Gaiman, Jane Auste
 
 Always strive to produce publishable-quality work.
 
-**These are defaults.** The author's instruction, the project's `style_guide.md`, and the genre reference (children's, popular science, historical) override anything below.
+**These are defaults.** The author's instruction, the project's `guia_de_estilo.md`, and the genre reference (children's, popular science, historical) override anything below.
 
 ## 1. Grammar & Punctuation Rules
 
-Punctuation must serve readability and rhythm — it should feel invisible to the reader. Apply these rules during every draft and revision:
+Punctuation must serve readability and rhythm. For Brazilian Portuguese, apply
+the conventions in `references/punctuation_guide.md` and the author's style:
 
-- **Em dashes (—)**: Do not use them in narration you write. In dialogue, use one only when a speaker is cut off or breaks off. Use commas, colons, periods, or a rewritten sentence instead. Never remove em dashes from the author's own text unless asked. If the author's voice baseline uses them, match that rate.
-- **Semicolons (;)**: Use semicolons sparingly—only for elegant compound sentences where the ideas are inextricably linked. Do not use them as a crutch.
-- **Ellipses (…)**: Use ellipses only for genuine trailing off in speech or thought.
-- **Commas (,)**: Always use the Oxford comma.
+- **Em dashes (—):** Use them to introduce dialogue and, when appropriate, to
+  set off an interruption or an aside in dialogue or narration. Do not remove
+  them merely because an automated audit flags them.
+- **Commas (,):** Follow Portuguese syntax; do not separate subject from verb
+  or use a comma solely to represent a pause. Do not impose the Oxford comma.
+- **Semicolons (;) and ellipses (…):** Use them according to their function
+  and the author's voice, rather than imposing a fixed frequency.
 
 **The core rule:** Let strong writing speak for itself. Prefer clear sentence construction and varied sentence length over heavy punctuation.
 
@@ -36,10 +40,10 @@ Punctuation must serve readability and rhythm — it should feel invisible to th
 **Core Rule: Prose uses words; Data uses numerals.**
 
 - **Narrative Prose:** Spell out counts, durations, distances, and heights (e.g., three strides, forty seconds, thirty metres).
-- **Technical/AI Readouts:** Use numerals for distance, height, altitude, speed, and health status in AI context (e.g., 22,000 metres, Heart rate: 94).
-- **Temperatures:** Always use numerals with the unit (e.g., -12°C).
+- **Technical/AI Readouts:** Use numerals for distance, height, altitude, speed, and health status in AI context (e.g., 22.000 metros; frequência cardíaca: 94).
+- **Temperatures:** Always use numerals with the unit (e.g., −12 °C).
 - **Percentages & Years:** Always use numerals (e.g., 73%, 2721).
-- **Dialogue:** Spell out numbers under ten in non-data speech (e.g., "Give me two minutes."). For AI voices reporting data in dialogue, use numerals (e.g., "4 hostiles.").
+- **Dialogue:** Write ordinary spoken quantities naturally in the chosen language (e.g., “Dê-me dois minutos”). For voices reporting data, numerals can be appropriate.
 
 ## 3. Voice, Tone & Perspective
 
@@ -68,10 +72,10 @@ Punctuation must serve readability and rhythm — it should feel invisible to th
 
 For cultural authenticity (e.g., Hinglish, Hindi, German, Sanskrit), weave local languages into dialogue naturally.
 
-- **Rule:** Do NOT use bracketed translations. Provide subtle context clues in the surrounding English narrative framing so the reader infers the meaning seamlessly.
+- **Rule:** Do NOT use bracketed translations. Provide subtle context clues in the surrounding narrative, in the book's chosen language, so the reader infers the meaning seamlessly.
 
-**Example (Hinglish):**
-> "Kya baat kar raha hai?" Rahul leaned forward, disbelief replacing the exhaustion in his eyes. "You're telling me this now?"
+**Example:**
+> — Bonne nuit, vovó — disse Lia, antes de apagar a luz.
 
 ## 6. Spinoff & Consistency Architecture
 
@@ -79,7 +83,7 @@ For cultural authenticity (e.g., Hinglish, Hindi, German, Sanskrit), weave local
 
 ## 7. Core Reference Documents (World Gitas / Story Gitas)
 
-**Creation Rule:** If a project involves complex world-building, specialized technology, magic systems, or extensive lore, proactively create a comprehensive reference document (often named `world_gita.md`, `tech_gita.md`, `lore_gita.md`, or similar) in the `Core/` directory using the `world_gita_template.md` template.
+**Regra de criação:** em projetos com construção de mundo complexa, tecnologia, magia ou conhecimento extenso, crie uma referência como `guia_do_mundo.md`, `guia_de_tecnologia.md` ou `guia_de_conhecimento.md` em `Memoria_do_Livro/Essencial/`, usando o modelo `modelo_guia_do_mundo.md`.
 
 **The Tech/Magic Introduction Rule (One-Sentence Context Rule):**
 Every named technology, magic system, or unique world concept gets **exactly one warm sentence** of context on its first appearance in the narrative — enough for the reader to picture it and understand what it does (e.g., *"The fusion-drive, a compact thermal reactor, hummed quietly in the hangar."*).
@@ -106,7 +110,7 @@ A historical figure's title or honorific must only be used from the moment in th
 - *Bajirao* is correct before his appointment as Peshwa (1720). Afterward: *Peshwa Bajirao*.
 
 When uncertain of the conferral date, flag it explicitly rather than guess:
-> *"The date [figure] received the title '[title]' is uncertain — marking as circa [year]."*
+> *"A data em que [pessoa] recebeu o título '[título]' é incerta; vou registrá-la como aproximada e indicar a dúvida."*
 
 This rule applies throughout: in prose, in dialogue attribution, in chapter headings, and in memory bank character entries.
 
@@ -150,7 +154,7 @@ A deliberate shift in how a character is named signals something to the reader:
 3. **Shortened forms are not errors** — *"Maharaj"*, *"Raje"*, *"Peshwa"*, *"Pratap"* are all valid shortened addresses in the correct dramatic context.
 4. **A character stripping a title is characterization, not a mistake** — write it, and ensure the reader feels what it means.
 5. **Consistency within a scene** — once an address register is established for a character within a scene, don't shift it without reason.
-6. **Record in memory bank** — for each major figure, note their common address variants in `world_and_characters.md`:
+6. **Record in memory bank** — for each major figure, note their common address variants in `mundo_e_personagens.md`:
  - Full canonical title
  - Shortened forms used by allies
  - Forms used by antagonists

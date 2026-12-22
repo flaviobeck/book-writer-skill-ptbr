@@ -1,0 +1,12 @@
+extends: existence
+message: "Avalie a adequação e a repetição de '%s' em contexto."
+level: suggestion
+ignorecase: true
+tokens:
+  - intrincado
+  - intrincada
+  - intrínseco
+  - intrínseca
+  - fundamental
+  - crucial
+  - testemunho

@@ -1,130 +1,73 @@
-# Punctuation Guide — Novel Writing Standards
+# Guia de pontuação para escrita em português brasileiro
 
-Use this guide when drafting, revising, or reviewing any chapter. Punctuation must serve the story's rhythm and clarity — never dominate it. The goal is a balanced, clean, and professional writing style suitable for a published novel.
+Use este guia ao escrever, revisar ou corrigir um capítulo. A pontuação deve
+favorecer a clareza e o ritmo sem apagar a voz do autor. A instrução do autor e
+o guia de estilo do livro têm prioridade sobre estas orientações.
 
----
+## Travessão (—)
 
-## Core Principle
+Em diálogos, o travessão pode iniciar a fala. Cada mudança de interlocutor
+começa em um novo parágrafo:
 
-**Punctuation supports readability and rhythm. It should not call attention to itself.**
+> — Você voltou cedo.
+>
+> — A chuva começou antes do previsto.
 
-Prefer clear sentence construction and varied sentence length over heavy punctuation. Strong writing speaks through well-chosen words, not through punctuation signals.
+Para intercalar a indicação de quem fala, use o travessão conforme a estrutura
+da frase:
 
----
+> — Vou embora — disse Ana.
+>
+> — Você voltou? — perguntou Ana.
+>
+> — Se a chuva parar — disse Ana —, sairemos ao amanhecer.
 
-## Mark-by-Mark Rules
+O travessão também pode destacar um comentário ou uma interrupção na narração.
+Use-o quando contribuir para o sentido, sem proibi-lo por princípio:
 
-### Em Dash (—)
+> A casa — construída pelo avô — ainda resistia à chuva.
 
-**In AI-written text, use it only for:**
-- A speaker being cut off or breaking off in dialogue
+Aspas também podem marcar falas se essa for a convenção do livro. Respeite a
+escolha e a pontuação do autor. O `book.py audit` usa uma identificação
+limitada de diálogos; não trate seus avisos como erros nem remova travessões
+automaticamente.
 
-**Do not use em dashes:**
-- In narration
-- To replace commas, colons, or periods
-- As a default "dramatic pause" tool
+## Vírgula (,)
 
-**The author's own dashes stay** unless they ask you to remove them. If their voice baseline uses dashes, match that rate.
+- Separe itens de uma enumeração e use vírgulas para isolar vocativos,
+  apostos ou orações explicativas quando a construção exigir.
+- Não separe sujeito e verbo ou verbo e complemento apenas para marcar uma
+  pausa. Revise as relações sintáticas antes de inserir ou retirar vírgulas.
+- Avalie a vírgula antes de conjunções conforme a estrutura e o sentido da
+  frase; não imponha a regra inglesa da vírgula de Oxford.
 
-**Correct use:**
-> "I never said I was going to—"
-> "Stop." Lev's voice was flat.
+> Ana, espere por mim.
+>
+> Na mesa havia cartas, fotografias e um mapa.
 
-**Overuse:**
-> She was tired — exhausted, really — and the city — this vast, indifferent city — felt like it was pressing down on her.
+## Ponto final (.)
 
----
+Use-o para encerrar frases e organizar o ritmo. Períodos curtos podem dar
+ênfase, mas não precisam substituir frases longas que sejam claras e adequadas
+à voz do autor.
 
-### Comma (,)
+## Dois-pontos (:) e ponto e vírgula (;)
 
-Use commas for:
-- Natural pauses within a sentence
-- Separating items in a list
-- Setting off descriptive or relative clauses
-- Joining two independent clauses with a coordinating conjunction (and, but, so, yet, for, nor, or)
+Use dois-pontos para introduzir, por exemplo, uma explicação, uma enumeração ou
+uma fala. O ponto e vírgula pode separar orações relacionadas ou itens de uma
+enumeração complexa. A escolha depende da estrutura e do efeito pretendido,
+não de uma proibição geral.
 
-Do not use commas as substitutes for stronger punctuation when a full stop would serve the moment better.
+## Reticências (…), interrogação (?) e exclamação (!)
 
----
+Reticências podem indicar suspensão, hesitação ou continuidade de pensamento.
+Interrogações e exclamações devem acompanhar o sentido e a voz da cena. Evite
+repetição involuntária de sinais, sem eliminar um uso expressivo intencional.
 
-### Period (.)
+## Revisão
 
-Use periods to create strong, clean sentence endings — especially for dramatic, impactful, or emotionally significant moments. A short sentence ending in a period lands harder than the same thought buried in a comma-heavy construction.
-
-**Use deliberate short sentences for impact:**
-> The door was open. She hadn't left it that way.
-
----
-
-### Colon (:)
-
-Use colons to:
-- Introduce an explanation or elaboration
-- Introduce a list (when preceded by a complete clause)
-- Signal an important revelation or turning point
-
-Do not use colons mid-sentence where a comma would be more natural.
-
----
-
-### Semicolon (;)
-
-Use semicolons **only** to link two closely related independent clauses where the relationship between them is tight and the full stop would feel like an interruption.
-
-> He didn't speak for a long time; the silence was answer enough.
-
-Avoid chains of semicolons. If you find yourself using more than one per paragraph, restructure the sentences.
-
----
-
-### Ellipsis (…)
-
-Use ellipses **only** for:
-- Hesitation, uncertainty, or trailing off in emotional dialogue or internal monologue
-- A voice that loses courage mid-sentence
-- An unfinished thought in a moment of grief, fear, or vulnerability
-
-**Correct use:**
-> "I just thought that maybe… I don't know."
-
-**Avoid:**
-> The stars were beautiful… the night was quiet… everything felt still…
-
-Ellipses in narrative prose (outside dialogue or internal thought) typically weaken pacing. Prefer restructuring the sentence.
-
----
-
-### Exclamation Point (!)
-
-Use very rarely. One well-placed exclamation point carries weight; five in a chapter become noise. Prefer strong verbs and active construction over exclamation points to convey urgency or surprise.
-
----
-
-## Quick Reference Table
-
-| Mark | Primary Use | Frequency |
-|------|-------------|-----------|
-| Em dash (—) | Dialogue cut off mid-line | None in AI-written narration |
-| Comma (,) | Pause, clause separation, lists | As needed |
-| Period (.) | Clean endings, especially impactful moments | Liberally, including short sentences |
-| Colon (:) | Introduce explanations, lists, revelations | Purposefully |
-| Semicolon (;) | Link two tightly related independent clauses | Occasional |
-| Ellipsis (…) | Trailing dialogue, hesitation, emotional uncertainty | Emotional moments only |
-| Exclamation (!) | Genuine surprise or urgency only | Very rarely |
-
----
-
-## Checklist: Punctuation Review
-
-When revising or reviewing a chapter, check:
-
-- [ ] AI-written narration has no em dashes
-- [ ] Dialogue dashes mark a speaker being cut off
-- [ ] The author's own dashes were left alone
-- [ ] Ellipses appear only in dialogue or internal monologue during emotionally charged moments
-- [ ] Short, punchy sentences use periods — not ellipses — for dramatic effect
-- [ ] Commas are not overloaded (restructure long comma chains into shorter sentences)
-- [ ] Semicolons are used only where both clauses are genuinely independent and closely related
-- [ ] Colons introduce something of weight: an explanation, a list, a revelation
-- [ ] No stacked exclamation points
-- [ ] Punctuation overall feels invisible — it guides the reader without announcing itself
+- [ ] As falas, interrupções e incisos são legíveis e seguem a convenção do livro.
+- [ ] Os travessões foram avaliados no contexto, inclusive os de narração.
+- [ ] A vírgula respeita a sintaxe do português brasileiro.
+- [ ] O ritmo e a pontuação preservam a voz e as escolhas do autor.
+- [ ] Nenhum aviso da auditoria foi tratado como correção automática.

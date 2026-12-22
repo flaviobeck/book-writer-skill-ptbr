@@ -1,226 +1,99 @@
-# Children's Book Craft — Writing for Young Readers (Ages 2–9)
+# Escrita de livros infantis
 
-Read this reference when writing children's books, picture books, rhyming stories, songs, or any content for ages 2–9. It covers age-appropriate guidelines, rhyming techniques, illustration notes, and educational integration.
+Use este guia para histórias, livros ilustrados, poemas e canções destinados a
+crianças de 2 a 9 anos. Considere o desenvolvimento e o repertório de cada
+leitor, a leitura compartilhada, o projeto gráfico e as escolhas do autor.
+As faixas e quantidades abaixo são referências de planejamento, não regras
+rígidas nem medidas de alfabetização.
 
----
+## Faixas etárias
 
-## Age-Based Writing Guidelines
+| Idade | Linguagem e recursos | Extensão de referência |
+|---|---|---|
+| 2–3 anos | Frases simples, repetições, imagens marcantes, ritmo e situações familiares. | 100–200 palavras |
+| 4–5 anos | Vocabulário acessível, brincadeiras, refrões e enredos com tentativas e descobertas. | 400–700 palavras |
+| 6–7 anos | Frases progressivamente mais variadas, relações de causa e efeito e apoio de ilustrações. | 800–1.500 palavras |
+| 8–9 anos | Novos vocabulários em contexto, conflitos mais elaborados e possibilidade de capítulos e tramas secundárias. | 1.500–5.000 palavras |
 
-### Ages 2–3 (Emergent Pre-readers)
-- **Vocabulary:** 50–100 unique words
-- **Sentence structure:** Very simple, repetitive patterns and refrains
-- **Word count:** 100–200 words total
-- **Format:** Board books, simple picture books
-- **Techniques:** Strong rhythm, rhyme, concrete/familiar concepts, clear bold illustrations needed
-- **Story structure:** Problem → Try → Try → Success (very simple)
+Adapte a extensão ao formato, à leitura compartilhada ou autônoma e ao projeto
+editorial; livros ilustrados podem ter pouco texto para qualquer faixa.
 
-### Ages 4–5 (Early Readers)
-- **Vocabulary:** 200–400 unique words
-- **Sentence structure:** Simple sentences, CVC words and sight words
-- **Word count:** 400–700 words
-- **Format:** 32-page picture books
-- **Techniques:** Predictable story patterns, interactive elements (counting, finding, naming)
-- **Story structure:** Three-attempt structure (try, try, succeed), clear character growth
+## Formatos
 
-### Ages 6–7 (Beginning Readers)
-- **Vocabulary:** 400–800 unique words
-- **Sentence structure:** Longer sentences, blends and digraphs (ch, sh, th, bl, cr, st)
-- **Word count:** 800–1,500 words
-- **Format:** Early readers, illustrated chapter books
-- **Techniques:** Phonics patterns, character development, cause-and-effect understanding
-- **Story structure:** Clear arc with rising action, satisfying resolution
+- **Livro ilustrado rimado:** planeje história, imagens e viradas de página
+  antes de buscar rimas. Uma estrutura de 32 páginas e cerca de 500–700
+  palavras pode servir como referência editorial, não como obrigação.
+- **Livro ilustrado em prosa:** combine arco narrativo, voz e oportunidades
+  visuais; 400–1.000 palavras podem servir como ponto de partida.
+- **Canções e poemas:** explore estrofes, refrões, musicalidade, repetição e
+  possibilidades de movimento.
+- **Séries e livros em capítulos:** mantenha personagens reconhecíveis,
+  conflitos apropriados e espaço para crescimento.
 
-### Ages 8–9 (Transitional Readers)
-- **Vocabulary:** 800–1,500 unique words
-- **Sentence structure:** Complex sentences, context clues for new words
-- **Word count:** 1,500–5,000 words
-- **Format:** Chapter books, series
-- **Techniques:** Multiple characters and subplots, deeper themes, role-model characters
-- **Story structure:** Full narrative arc with character transformation
+## Rimas e ritmo
 
----
+1. Escreva primeiro a história e identifique os momentos importantes.
+2. Se a obra pedir rimas, experimente esquemas como AABB ou ABAB sem sacrificar
+   o sentido nem a naturalidade.
+3. Avalie as rimas pelo som em português brasileiro, incluindo a variedade de
+   pronúncia pretendida. Exemplos: **coração / canção**, **janela / panela**.
+4. Leia em voz alta e observe a tonicidade, as pausas e o ritmo dos versos. Se
+   houver um padrão métrico, verifique sua consistência pelo efeito sonoro,
+   sem impor modelos métricos próprios da língua inglesa.
+5. Evite inversões forçadas e rimas que façam o personagem falar de modo
+   artificial. Reescreva a passagem quando a clareza ou a história sofrer.
+6. Leia novamente e, quando possível, teste a leitura com o público pretendido.
 
-## Children's Book Types
+Rimas internas e aproximações sonoras podem contribuir para a musicalidade;
+use-as conforme a intenção do autor, não como obrigação.
 
-### Rhyming Picture Books
-- **Standard:** 32 pages (12–14 spreads), 500–700 words total
-- **Rhyme schemes:** AABB, ABAB, or ABCB — stay consistent throughout
-- **Meter:** Often iambic or anapestic — must be consistent
-- **Page turns:** Strategic, for suspense and surprise
+## Ilustrações e viradas de página
 
-**Drafting process for rhyming books:**
-1. Write the story in prose first
-2. Identify key emotional beats and page turns
-3. Convert to rhyming verse, maintaining natural language
-4. Check meter by reading aloud (clap or stomp along)
-5. Refine rhymes for perfect matches
-6. Read aloud again, adjust rhythm
-7. Test with target age group if possible
+Quando o projeto incluir ilustrações, registre em cada página ou abertura os
+personagens, o cenário, as ações, as emoções e detalhes visuais relevantes.
+Considere espaço para o texto, paleta de cores e momentos de humor ou surpresa.
 
-### Non-Rhyming Picture Books
-- **Standard:** 32 pages, 400–1,000 words depending on age
-- **Focus:** Strong narrative arc, vivid sensory language, emotional resonance
-- **Techniques:** Opening hook, character voice, building tension, visual opportunities
+**Exemplo:**
 
-### Songs & Poems
-- **Format:** Verse-chorus structure, strong rhythm for singing/chanting
-- **Features:** Memorable refrains, educational content, movement opportunities
-- **Applications:** Counting songs, alphabet songs, bedtime, routine songs
+> **Ilustração da página 3:** na clareira ao entardecer, uma pequena dragoa
+> roxa espreita atrás de uma árvore. Três amigos brincam ao fundo. Vagalumes
+> começam a aparecer; um ratinho observa a cena perto de um cogumelo.
 
-### Series & Character Books
-- **Format:** Episodic structure, first-person voice, readable standalone
-- **Features:** Consistent character facing different challenges, growth over series
-- **Examples of voice:** Strong first-person, age-appropriate concerns, humor from child logic
+Planeje viradas de página que criem expectativa e permitam à ilustração
+seguinte revelar ou aprofundar um acontecimento.
 
----
+## Linguagem e alfabetização
 
-## Rhyming & Meter Techniques
+Quando o livro tiver objetivo de alfabetização em português brasileiro:
 
-### Perfect Rhymes
-Use primarily: tree/be, sun/fun, day/play, night/bright
+- Explore consciência dos sons, rimas, aliterações e sílabas com palavras
+  familiares, como **pato**, **bola** e **casa**.
+- Apresente relações entre letras e sons e, quando adequado ao leitor, dígrafos
+  e encontros consonantais presentes em português, como **ch**, **nh**, **lh**,
+  **br** e **tr**.
+- Reintroduza palavras em contextos significativos; explique palavras novas
+  pela história ou pelas imagens, sem limitar rigidamente o vocabulário.
+- Não aplique automaticamente listas de palavras, padrões fonéticos ou
+  sequências de alfabetização feitas para inglês.
 
-### Near Rhymes
-Use sparingly — only when a perfect rhyme would force awkward language.
+Use brincadeiras sonoras, repetições e perguntas ao leitor quando servirem à
+história. Não trate idade como diagnóstico da habilidade de leitura.
 
-### Internal Rhymes
-Add musicality within lines for extra rhythm.
+## Valores e experiência de leitura
 
-### Rhyme Position
-Place strong, meaningful words at rhyme positions — never weak words like "the" or "a."
+Deixe valores e aprendizados surgirem das escolhas e consequências vividas
+pelos personagens, sem transformar a história em sermão. Considere amizade,
+coragem, empatia, respeito, diversidade, meio ambiente e outros temas de
+acordo com a intenção do autor. Respeite a inteligência das crianças e adapte
+conteúdos assustadores ou delicados ao público.
 
-### Meter Patterns
-- **Iambic:** da-DUM da-DUM da-DUM (natural English speech rhythm)
-- **Anapestic:** da-da-DUM da-da-DUM (bouncy, energetic — Dr. Seuss uses this)
-- **Trochaic:** DUM-da DUM-da DUM-da (falling rhythm, fairy-tale feel)
+## Lista de revisão
 
-### The Golden Rule
-**Never sacrifice natural language for rhyme.** If a rhyme forces an awkward inversion ("Said the cat happy"), rewrite. Story and meaning always win.
-
----
-
-## Illustration Notes
-
-When writing children's books, include per-page illustration guidance for artists.
-
-### What to Describe
-- Character appearances (specific details, expressions)
-- Setting and environment
-- Emotional expressions and body language
-- Key visual moments and composition
-- Color palette suggestions
-- Visual humor opportunities
-- Details that reward re-reading (hidden objects, background gags)
-
-### Example Format
-```
-[Page 3 Illustration]
-Full spread of the forest clearing at twilight. Ember the dragon
-(small, purple scales, big worried eyes, curled tail) peeks from
-behind a large oak tree. Three animal friends play in the clearing
-— a fox juggling acorns, a rabbit doing cartwheels, a bear
-making daisy chains. Warm golden-purple light. Fireflies beginning
-to glow. Small detail: a tiny mouse watching Ember from a nearby
-mushroom, mirroring Ember's shy posture.
-```
-
-### Page-Turn Planning
-- End each spread's text at a moment of suspense or surprise
-- The illustration on the next page should deliver the payoff
-- Use text placement to control pacing (top of page = reader sees illustration first)
-
----
-
-## Educational Integration
-
-### Phonics & Sight Words
-
-**Emergent (Ages 4–5):**
-- CVC words (cat, dog, run, hop)
-- Pre-K sight words (a, and, the, is, I, see, can, go)
-- Rhyming word families (-at, -an, -ig)
-
-**Beginning (Ages 6–7):**
-- Blends and digraphs (ch, sh, th, bl, cr, st)
-- 1st grade sight words (after, again, could, every, from, had, have)
-- Magic E patterns (cape, kite, hope, cube)
-
-### Vocabulary Building
-- Context clues for new words
-- Repetition of target vocabulary
-- Synonyms presented in sequence (enormous, gigantic, tremendous, colossal)
-- Word play and fun sounds
-- Tier 2 vocabulary (useful across contexts)
-
----
-
-## Values & Life Lessons
-
-### Teaching Themes Naturally
-- **Show, don't tell** moral lessons — characters learn through experience
-- Natural consequences of actions, not lectures
-- Celebration of positive behavior, not punishment of negative
-- Diverse perspectives and inclusivity
-
-### Common Themes
-Kindness & empathy, courage & bravery, honesty & integrity, friendship & loyalty, perseverance & growth mindset, gratitude, self-acceptance, sharing, respect & inclusion, environmental awareness.
-
----
-
-## Children's Book Revision Checklist
-
-### Story
-- [ ] Clear beginning, middle, end
-- [ ] Engaging main character kids can relate to
-- [ ] Problem and satisfying resolution
-- [ ] Age-appropriate vocabulary
-- [ ] Emotional resonance
-- [ ] Will children want to re-read it?
-
-### For Rhyming Books
-- [ ] Consistent meter throughout
-- [ ] Perfect or near-perfect rhymes
-- [ ] Natural language (no forced inversions)
-- [ ] Reads smoothly aloud
-- [ ] Story maintained while rhyming
-- [ ] Strong words at rhyme positions
-
-### Educational Value
-- [ ] Age-appropriate theme
-- [ ] Positive message naturally integrated (not preachy)
-- [ ] Opportunities for learning
-- [ ] Diverse, inclusive representation
-- [ ] Sight words / phonics appropriate for level
-
-### Engagement
-- [ ] Interactive elements (call-and-response, repetition, counting)?
-- [ ] Moments of humor or surprise?
-- [ ] Visual storytelling opportunities described?
-- [ ] Emotional connection with character?
-- [ ] Page-turn moments that create suspense?
-
----
-
-## DO / DON'T Quick-Scan
-
-### DO
-- Read your work aloud multiple times
-- Test rhythm by clapping or stomping along
-- Use strong, vivid verbs
-- Create memorable, diverse characters
-- Include illustration notes per page
-- Show emotions through actions
-- End with hope and possibility
-- Respect young readers' intelligence
-- Build in re-read value
-
-### DON'T
-- Force rhymes with awkward inversions
-- Use words kids can't relate to
-- Be preachy or didactic
-- Create flat, one-dimensional characters
-- Make lessons too obvious
-- Use inconsistent meter
-- Write down to children
-- Include scary content inappropriate for age
-- Sacrifice story for rhyme
-- Include too much text per page
+- [ ] A história tem começo, desenvolvimento e desfecho adequados à proposta.
+- [ ] Personagens, conflitos e vocabulário fazem sentido para o público.
+- [ ] A leitura em voz alta é fluida e as repetições têm função.
+- [ ] Se houver rimas, elas soam naturais e não prejudicam a história.
+- [ ] As ilustrações e viradas de página contribuem para a narrativa.
+- [ ] Eventuais objetivos de alfabetização correspondem ao português brasileiro.
+- [ ] O texto acolhe perspectivas diversas e não subestima o leitor.
+- [ ] O tamanho e a quantidade de texto por página cabem no projeto editorial.

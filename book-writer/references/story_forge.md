@@ -6,26 +6,34 @@ This file governs the onboarding conversation when a user starts a new book. **R
 
 ## When to Run The Story Forge
 
-Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist:
+Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does not yet exist in the default `Livro/` project folder (or an explicitly selected existing project).
 
-- `"start a new book"`
-- `"initialize memory bank"`
-- `"let's start building"`
-- `"help me write a book"`
-- `"new book project"`
+- `"começar um livro"` / `"quero escrever um livro"`
+- `"inicializar a memória do livro"` / `"criar um projeto de livro"`
+- `"vamos começar a construir"`
+- `"me ajude a escrever um livro"`
 
-**If the memory bank Core files already exist → skip the Forge entirely.** The user has already onboarded. Just read the memory bank and assist.
+**Se os arquivos essenciais de `Livro/Memoria_do_Livro/Essencial/` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
 
 ---
 
 ## Core Principles
 
 1. **One question at a time.** Never stack multiple questions in one message.
-2. **Everything is optional.** If the user says "skip", "not sure", "doesn't matter", or gives a blank answer — accept it and move on.
+2. **Everything is optional.** If the user says "pular", "não sei", "tanto faz", or gives a blank answer — accept it and move on.
 3. **Run once, never again.** After the Forge completes and files are initialized, never repeat this onboarding process. In future sessions, read the memory bank silently and begin.
-4. **No repeated pinging.** If the user seems in a rush (e.g., says "just start", "skip everything", "initialize now") — skip all remaining questions, use reasonable defaults, and initialize immediately.
+4. **No repeated pinging.** If the user seems in a rush (e.g., says "comece agora" or "pule tudo") — skip all remaining questions, use reasonable defaults, and initialize immediately.
 5. **Draft-first.** If the user provides existing material (a draft, outline, notes, file path), extract everything you can from it and skip questions already answered by that material.
 6. **Respect the user's time.** Keep each question brief. If the user gives a short answer, accept it. Don't ask follow-ups unless something is genuinely ambiguous and important.
+7. **Idioma:** Converse e escreva o livro em português brasileiro. Respeite
+   variedades regionais e trechos em outros idiomas quando fizerem sentido na
+   narrativa. Use português brasileiro nos exemplos e perguntas abaixo.
+8. **Pasta padrão do projeto:** Cada repositório/workspace contém um livro.
+   Não pergunte onde criá-lo: use `<raiz-do-repositório>/Livro/` ou, se não
+   houver repositório, `<raiz-do-workspace>/Livro/`. Se `Livro/` já contiver
+   uma memória de livro, trate-a como projeto existente; não crie outro
+   diretório nem sobrescreva o projeto. Se o autor pedir explicitamente outro
+   local, respeite essa instrução.
 
 ---
 
@@ -36,12 +44,9 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 **Before anything else**, check if the user's request is a spinoff / companion book / same-world new story.
 
 Spinoff trigger phrases:
+- "obra derivada" / "livro no mesmo universo" / "história sobre [personagem]"
+- "prequela" / "história paralela"
 - "spinoff" / "spin-off"
-- "companion book"
-- "same world, different story" / "same universe"
-- "story about [secondary character]"
-- "prequel" (if cast or premise differs substantially)
-- "side story"
 
 If **any** trigger is present → **Stop this flow. Read `references/spinoff_guide.md` in full and follow the Spinoff Forge instead.** Do not run any steps below.
 
@@ -52,14 +57,36 @@ If **any** trigger is present → **Stop this flow. Read `references/spinoff_gui
 Before asking anything, check if the user's initial message already contains enough information to start. If yes, skip to Step 9 (Summary & Approval).
 
 If the user says anything like:
-- "just start"
-- "skip everything" / "skip all questions"
-- "initialize now"
-- "I'll fill in details later"
+- "comece agora" / "pule todas as perguntas" / "preencho depois"
 
 → **Immediately initialize with defaults and skip all Forge questions.**
 
 **Before leaving this step on either fast track:** if the request or provided material involves real historical figures, real events, or a real era, apply **Historical Genre Features** (see below) and record it in the project brief. Skipping questions never skips these rules.
+Record `pt-BR` in the project brief's `Idioma` field, including on the fast track.
+
+---
+
+### Step 0c — Workflow Overview
+
+For a new project that will continue through the standard Forge questions,
+present this overview **before Step 1**. Adapt it to the conversation and the
+book type, but do not add a question to the overview:
+
+> Antes de começarmos, vou explicar brevemente o caminho até termos o manuscrito e, se você quiser, os elementos visuais do livro. Vamos adaptar as etapas ao tipo de livro e ao que você já tiver pronto. Farei uma pergunta de cada vez; você pode pular qualquer uma. Se enviar anotações ou um rascunho, aproveito o que já estiver definido e evito perguntas repetidas.
+>
+> 1. **Conhecer o projeto:** entender a ideia, o gênero, o público, o objetivo e o estilo; desenvolver o mundo e os personagens quando forem importantes.
+> 2. **Planejar:** organizar a estrutura geral e planejar capítulos ou seções. Podemos aprofundar cenas e ritmo quando isso ajudar.
+> 3. **Escrever:** produzir o texto em sequência e manter a memória do livro atualizada.
+> 4. **Revisar:** ajustar linguagem, voz e ritmo, e conferir a continuidade do conjunto. Se houver fatos que precisem de pesquisa, vamos registrá-los e verificar as pendências.
+> 5. **Criar os elementos visuais (opcional):** planejar e, se você quiser, criar ilustrações e a capa, de acordo com o livro e o formato desejado.
+> 6. **Montar o manuscrito:** depois da revisão final, podemos reunir o texto em `Manuscrito/LIVRO_COMPILADO.md` e, se você quiser, exportá-lo para Word ou EPUB.
+>
+> Você acompanha as decisões em cada etapa, e podemos pausar ou ajustar o caminho. Para começar, vou perguntar se você já tem algum material do livro.
+
+Do not present this overview when the Story Forge is skipped because the
+project already has a memory bank, the request triggers the Spinoff Forge, or
+the user explicitly fast-tracks and asks to skip the onboarding questions.
+After the overview, continue with Step 1 and ask only its single question.
 
 ---
 
@@ -67,7 +94,7 @@ If the user says anything like:
 
 Ask **only this**:
 
-> "Do you have any existing material — an outline, a draft, notes, or a prior version? If yes, share a file path or paste the content and I'll pull what I can from it. Otherwise just say 'no' or 'skip'."
+> "Você já tem algum material, como planejamento, rascunho ou anotações? Pode enviar o caminho de um arquivo, colar o conteúdo ou dizer 'pular'."
 
 - If user provides material: extract author name, title, genre, characters, setting, and any other relevant details. Pre-fill answers for subsequent steps.
 - If user says no/skip: proceed to Step 2.
@@ -78,7 +105,7 @@ Ask **only this**:
 
 Ask:
 
-> "What's your name (or pen name), and do you have a title or working title in mind? (Say 'skip' to skip either.)"
+> "Qual é seu nome ou pseudônimo e você já tem um título, mesmo provisório? Você pode pular qualquer resposta."
 
 Accept whatever they give. Single-word answers are fine.
 
@@ -88,48 +115,56 @@ Accept whatever they give. Single-word answers are fine.
 
 Present the following menu and ask the user to pick one (or describe their own):
 
-> "What genre best fits your book? Pick a number, name it, or describe something entirely different:"
+> "Qual gênero, formato ou abordagem combina mais com seu livro? Escolha um número, diga o nome ou descreva outra opção:"
 
 ```
-FICTION
- 1. Literary Fiction — character-driven, prose-focused, realistic
- 2. Historical Fiction — real era, may blend real + invented figures
- 3. Fantasy — magic, mythological, or secondary world
- 3a. Epic / High Fantasy
- 3b. Mythological / Folk Fantasy
- 3c. Dark Fantasy
- 3d. Historical Fantasy — real era + fantastical elements
- 4. Science Fiction
- 4a. Hard Sci-Fi — grounded in science
- 4b. Space Opera — sweeping interstellar scope
- 4c. Dystopian / Post-Apoc
- 4d. Cyberpunk / Biopunk
- 5. Thriller / Suspense
- 5a. Political Thriller
- 5b. Spy / Espionage
- 5c. Crime / Noir
- 5d. Psychological Thriller
- 6. Horror
- 6a. Gothic Horror
- 6b. Folk / Cosmic Horror
- 6c. Psychological Horror
+FICÇÃO
+ 1. Ficção literária
+ 2. Ficção histórica
+ 3. Fantasia
+ 3a. Fantasia épica
+ 3b. Fantasia mitológica ou folclórica
+ 3c. Fantasia sombria
+ 3d. Fantasia histórica
+ 4. Ficção científica
+ 4a. Ficção científica fundamentada na ciência
+ 4b. Aventura espacial
+ 4c. Distopia ou pós-apocalipse
+ 4d. Ficção cibernética ou biotecnológica
+ 5. Suspense
+ 5a. Suspense político
+ 5b. Espionagem
+ 5c. Crime
+ 5d. Suspense psicológico
+ 6. Terror
+ 6a. Terror gótico
+ 6b. Terror folclórico ou cósmico
+ 6c. Terror psicológico
  7. Romance
- 7a. Contemporary Romance
- 7b. Historical Romance
- 7c. Paranormal Romance
- 8. Adventure / Action
- 9. Mystery / Detective
- 10. Young Adult (YA) — any genre, YA lens
- 11. Children's / Middle Grade
- 12. Short Story Collection
+ 7a. Romance contemporâneo
+ 7b. Romance histórico
+ 7c. Romance paranormal
+ 8. Aventura ou ação
+ 9. Mistério ou investigação
+ 10. Literatura juvenil
+ 11. Literatura infantil ou infantojuvenil
+ 12. Coletânea de contos
 
-NON-FICTION
- 13. Narrative History — storytelling of real events
- 14. Biography / Memoir — a real person's life
- 15. Popular Science / Technology History
- 16. Business / Self-Help / How-To
+NÃO FICÇÃO
+ 13. História narrativa
+ 14. Biografia ou memórias
+ 15. Divulgação científica ou história da tecnologia
+ 16. Negócios, autoajuda ou guia prático
 
- 17. Other — describe it
+ABORDAGEM TEMÁTICA
+ 17. Literatura cristã (pode combinar com ficção ou não ficção)
+     - Teologia ou estudo bíblico
+     - Biografia, memórias ou testemunho
+     - História real
+     - Devocional, apologética ou guia prático
+     - Ficção com temática cristã
+
+ 18. Outro — descreva
 ```
 
 Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy"), or a free description.
@@ -138,11 +173,20 @@ Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy")
 → Apply **Historical Genre Features** (see section below).
 
 **If the user picks a genre with subgenres (3–7) and hasn't specified one:**
-→ Ask ONE follow-up: *"Any particular subgenre — [list the subgenres for that number]? Or just say 'general' to keep it broad."*
+→ Ask ONE follow-up: *"Você prefere algum subgênero — [liste as opções]? Ou podemos manter uma escolha geral."*
+
+**If the user picks 17 without specifying the format:**
+→ Ask ONE follow-up: *"Qual formato você imagina: teologia ou estudo bíblico, biografia ou memórias, testemunho, história real, devocional ou apologética, ficção cristã, ou outro?"*
+
+For theology or Bible study, do not assume a denomination, doctrinal tradition,
+or Bible translation. Ask which tradition or translation to follow when it
+materially affects the requested work. For biographies, testimony, or real
+history involving real people, events, or periods, apply **Historical Genre
+Features** where relevant.
 
 **If the user picks 11:** use `references/childrens_book_craft.md`.
 
-**If the user picks 13, 14, or 15:** use `references/popscience_history_rules.md` where it fits the book.
+**If the user picks 13, 14, or 15, or selects biography/history under 17:** use `references/popscience_history_rules.md` where it fits the book.
 
 **After the genre is settled:** make the one-time companion skill offer described in Workflow 1, step 0a of `SKILL.md`.
 
@@ -152,9 +196,9 @@ Accept any answer — a number, a genre name, a mix (e.g., "historical fantasy")
 
 Ask:
 
-> "What's the story about? Give me a sentence or two — or say 'skip' if you're not sure yet."
+> "Sobre o que é a história? Conte em uma ou duas frases ou diga 'pular' se ainda não souber."
 
-If the user gives a premise, great. If they skip, note it as TBD in the project brief.
+If the user gives a premise, great. If they skip, note it as "a definir" in the project brief.
 
 ---
 
@@ -162,9 +206,9 @@ If the user gives a premise, great. If they skip, note it as TBD in the project 
 
 Ask:
 
-> "Tell me about your main character and the world or setting. Who are they, and where/when does this story take place? Skip anything you're not sure about."
+> "Conte sobre o personagem principal e o cenário: quem é essa pessoa e onde e quando a história se passa? Você pode pular o que ainda não souber."
 
-Accept partial answers. If nothing is provided, mark as TBD.
+Accept partial answers. If nothing is provided, mark as "a definir".
 
 ---
 
@@ -172,14 +216,14 @@ Accept partial answers. If nothing is provided, mark as TBD.
 
 Only ask if conversation is flowing naturally. If the user seems in a hurry, skip it:
 
-> "What's the deeper emotional truth this story explores? What should readers *feel* when they close the book? (This is your North Star — the thing that makes this story matter beyond its plot. Say 'skip' if you're not sure yet.)"
+> "Qual sentimento ou questão mais profunda sua história explora? O que você gostaria que o leitor sentisse ao terminar? Se preferir, diga 'pular'."
 
-Accept whatever they give — a feeling, a question, a single word. Store as "North Star" in the project brief. If skipped, mark as TBD.
+Accept whatever they give — a feeling, a question, a single word. Store as "Núcleo emocional" in the project brief. If skipped, mark as "a definir".
 
-**Examples of good North Stars:**
-- "The weight of watching something you love disappear."
-- "What it means to hold power you never asked for."
-- "Can loyalty survive ambition?"
+**Exemplos de núcleo emocional:**
+- "O peso de assistir ao desaparecimento de algo que se ama."
+- "O que significa ter um poder que nunca se desejou."
+- "A lealdade resiste à ambição?"
 
 ---
 
@@ -187,15 +231,15 @@ Accept whatever they give — a feeling, a question, a single word. Store as "No
 
 Only ask if the user hasn't already described their structure:
 
-> "Do you have a narrative structure in mind? Pick one or describe your own — or say 'skip':"
+> "Você já pensou em uma estrutura narrativa? Escolha uma opção, descreva outra ou diga 'pular':"
 
 ```
-1. Three-Act Structure — Setup → Confrontation → Resolution
-2. Hero's Journey — Ordinary World → Call → Ordeal → Return
-3. Literary Arc — Character-driven, subtle progression, internal journey
-4. Multi-Timeline — Parallel timelines, converging narratives
-5. Episodic — Loosely connected chapters around a theme
-6. Other — describe it
+1. Três atos — apresentação → confronto → resolução
+2. Jornada do herói — mundo cotidiano → chamado → provação → retorno
+3. Arco literário — foco no personagem e em sua jornada interior
+4. Múltiplas linhas do tempo — narrativas paralelas que se encontram
+5. Episódica — capítulos ligados por um tema
+6. Outra — descreva
 ```
 
 Accept any answer. Store the choice. If skipped, the AI will infer structure from the story as it develops.
@@ -204,11 +248,14 @@ Accept any answer. Store the choice. If skipped, the AI will infer structure fro
 
 ### Step 6 — Dialogue Language (Optional)
 
-Ask:
+The book is in Brazilian Portuguese; record `pt-BR` in the project brief's
+`Idioma` field without asking the author to choose the book's language. If
+appropriate and not already specified, ask:
 
-> "Any specific local language or dialect you want to weave into the dialogue when appropriate? (Like Hinglish, Marathi, French, etc.) Or just standard English?"
+> "Você gostaria de usar alguma variedade regional ou outro idioma nas falas?"
 
-Accept their preference or "skip".
+Accept the preference or "pular"; do not confuse dialogue variety with the
+main language of the book.
 
 ---
 
@@ -216,7 +263,7 @@ Accept their preference or "skip".
 
 Only ask this if conversation is flowing naturally. If the user seems in a hurry, skip it:
 
-> "Any author whose style you want to echo? And roughly how long — a short novel, full novel, or open-ended? (Both optional.)"
+> "Há alguma referência de estilo que você queira indicar? E qual é a extensão aproximada do livro? As duas respostas são opcionais."
 
 ---
 
@@ -224,9 +271,11 @@ Only ask this if conversation is flowing naturally. If the user seems in a hurry
 
 Ask only if the user has existing writing and the conversation is flowing:
 
-> "If you have about 1,500 words of your own writing, share a file and I'll match your style. Say 'skip' if not."
+> "Se tiver uma amostra de escrita sua, você pode compartilhá-la para eu conhecer sua voz. Se preferir, diga 'pular'."
 
-After initialization, run `book.py voice <file>`. Use only writing by the author, never AI-generated text.
+After initialization, read the sample in context. Optionally run
+`book.py voice <file>` for a limited statistical reference, not a complete
+description of the author's voice. Use only writing by the author, never AI-generated text.
 
 ---
 
@@ -234,7 +283,7 @@ After initialization, run `book.py voice <file>`. Use only writing by the author
 
 Only ask if the user hasn't mentioned GitHub yet:
 
-> "Will you be hosting this on GitHub? If so — public or private? (This affects how your project README is generated. Say 'skip' to skip.)"
+> "Você pretende publicar o projeto no GitHub? Se sim, ele será público ou privado? Você também pode pular esta pergunta."
 
 Store the answer as one of: `public`, `private`, `none`.
 
@@ -245,24 +294,27 @@ Store the answer as one of: `public`, `private`, `none`.
 Present a concise project brief:
 
 ```
-Here's what we've got so far:
+Até agora temos:
 
-Title: [title or TBD]
-Author: [name or TBD]
-Genre: [genre]
+Título: [título ou a definir]
+Autor: [nome ou a definir]
+Gênero: [gênero]
+Premissa: [resumo ou a definir]
+Protagonista: [nome ou descrição]
+Cenário: [ou a definir]
+Idioma do livro: português brasileiro (pt-BR)
+Idioma ou variedade nas falas: [preferência ou a definir]
+Estilo: [ou a definir]
+Amostra de voz: [informada ou não]
+GitHub: [público, privado ou não informado]
 
-Premise: [one line or TBD]
-Protagonist: [name/description or TBD]
-Setting: [or TBD]
-Dialogue Language: [language or English]
-Style: [or TBD]
-Voice Sample: [provided / none]
-GitHub: [public / private / none]
-
-Ready to initialize? Say yes — or tell me anything to adjust.
+Está pronto para começar ou deseja ajustar algo?
 ```
 
-On approval → run Workflow 1 initialization (copy memory bank, fill Core files, generate README.md).
+Com a aprovação, crie ou inicialize o projeto em `Livro/`, conforme Core
+Principles, sem perguntar o caminho. Copie a memória apenas se isso não
+sobrescrever arquivos existentes, preencha os arquivos essenciais e gere
+`LEIA-ME.md`.
 
 ---
 
@@ -272,9 +324,9 @@ On approval → run Workflow 1 initialization (copy memory bank, fill Core files
 
 ### Rules
 - All dates, names, battle outcomes, and biographical facts default to historically recorded values.
-- If the user wants a fictional element (invented character, altered timeline, fictitious event), they prefix it with `[FICTION]` in conversation or in their draft. The AI accepts it, marks it as `[FICTION]` in the memory bank, and never treats it as historical fact.
+- If the user wants a fictional element (invented character, altered timeline, fictitious event), they prefix it with `[FICCAO]` in conversation or in their draft. The AI accepts it, marks it as `[FICCAO]` in the memory bank, and never treats it as historical fact.
 - When encountering gaps or disputed facts, the AI flags them:
- > *"The exact date of X is uncertain in the sources. Shall I use the most commonly cited date, or mark it as approximate?"*
+ > *"As fontes não são conclusivas sobre a data de X. Você prefere usar a data mais citada ou indicá-la como aproximada?"*
 - Historical accuracy applies to: names, dates of birth/death, battles, political events, titles, geographic names, and genealogy.
 - It does **not** constrain: prose style, dialogue, interiority, or narrative framing — those are the author's creative domain.
 
@@ -303,7 +355,7 @@ The AI applies the correct form of address based on where the narrative currentl
 - If writing about Pratap Singh before 1572: *Pratap Singh* or *Kunwar Pratap*
 - If writing about him after 1572: *Maharana Pratap*
 
-**Recording in memory bank:** When a new historical figure is added to `world_and_characters.md`, always include a `Title Timeline` section:
+**Recording in memory bank:** When a new historical figure is added to `mundo_e_personagens.md`, always include a `Title Timeline` section:
 ```
 ### [Figure Name]
 - Birth name: ...
@@ -314,7 +366,7 @@ The AI applies the correct form of address based on where the narrative currentl
 ```
 
 **When the AI is uncertain** about when a title was conferred:
-> *"I'm not certain of the exact date [figure] received the title '[title]'. Do you have a source, or shall I mark it as 'circa [year]' and flag it?"*
+> *"Não tenho certeza da data em que [pessoa] recebeu o título '[título]'. Você tem uma fonte ou prefere que eu indique uma data aproximada e registre a dúvida?"*
 
 ---
 
