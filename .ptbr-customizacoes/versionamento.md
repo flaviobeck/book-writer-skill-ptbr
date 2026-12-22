@@ -26,10 +26,10 @@ pode ser apagada depois que suas alterações forem mescladas.
 
 Tags identificam commits, não pertencem a uma branch específica:
 
-- **Origem:** `upstream-<versão>` marca o commit da versão original
-  sincronizada na `main`. A tag `upstream-3.0.0` já marca o commit `e2080f8`,
-  e há uma pré-release para esse ponto. A tag, por si só, não indica que a
-  versão já foi integrada à `dev`.
+- **Origem:** crie manualmente `upstream-<versão>` para marcar o commit
+  correspondente à versão descrita no changelog da origem. A tag
+  `upstream-3.0.0` já marca o commit `e2080f8`, e há uma pré-release para esse
+  ponto. A tag, por si só, não indica que a versão já foi integrada à `dev`.
 - **Fork:** cada versão publicada recebe uma tag no commit publicado da
   `release`. Não é necessário criar uma tag para cada commit.
 
@@ -83,18 +83,31 @@ Esta é a última etapa, depois de concluir e validar a `dev`:
 
 ## Atualização da origem
 
-1. Sincronize a `main` com o repositório original, sem editar a `main`.
-2. Identifique no histórico do fork o último commit da origem incorporado à
-   `dev` e compare-o com a `main` atual. Por exemplo, se a última base
-   incorporada for `upstream-3.0.0`, use
-   `git diff --name-status upstream-3.0.0 main`. Consulte também o
-   `CHANGELOG.md` da origem.
-3. Se a atualização corresponder a uma nova versão da origem, crie a tag
-   `upstream-<versão>` no commit sincronizado da `main`. Não mova uma tag
-   existente; se necessário, registre o hash exato do commit. Essa marcação
-   não substitui a integração na `dev`.
-4. Integre a `main` à `dev` por PR ou merge, preservando o histórico com um
-   merge commit. Revise os conflitos e os arquivos alterados, inclusive
+1. Sincronize a `main` com o repositório original, sem editar a `main`. Se as
+   novas mudanças ainda não estiverem descritas no `CHANGELOG.md` da origem,
+   mantenha-as apenas na `main` e aguarde antes de integrá-las à `dev`.
+2. Quando houver descrição no changelog, identifique o commit da `main` que
+   corresponde às mudanças documentadas e a versão indicada pela origem.
+   Crie manualmente a tag `upstream-<versão>` nesse commit. Se a tag já
+   existir, não a mova; registre o hash do commit escolhido.
+3. Identifique no histórico do fork o último commit da origem incorporado à
+   `dev`. Compare esse ponto com o commit escolhido e revise os commits e os
+   arquivos incluídos. Por exemplo, com as tags `upstream-3.0.0` e
+   `upstream-3.1.0`, use:
+
+   ```text
+   git log --oneline upstream-3.0.0..upstream-3.1.0
+   git diff --name-status upstream-3.0.0 upstream-3.1.0
+   ```
+
+   O merge inclui os commits ancestrais do ponto escolhido que ainda não estão
+   na `dev`. Se incluir mudanças ainda não descritas no changelog, aguarde a
+   documentação antes de prosseguir.
+4. Integre o commit escolhido à `dev`, preservando o histórico com um merge
+   commit. Se a `main` já tiver commits posteriores que ainda não devem ser
+   integrados, não faça o merge da ponta da `main`: para abrir um PR, crie
+   uma branch temporária a partir do commit escolhido e use-a como comparação,
+   com base `dev`. Revise os conflitos e os arquivos alterados, inclusive
    scripts, testes, nomes e formatos; combine as novidades da origem com as
    adaptações do fork.
 5. Registre a nova base e as alterações no histórico do fork. Teste e publique

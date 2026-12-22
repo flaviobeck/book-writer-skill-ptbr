@@ -15,6 +15,30 @@ continuidade dos personagens e da trama.
 
 ---
 
+## Novidades da versão 3.0.0-ptbr.1.0
+
+Esta versão reúne recursos da versão 3.0 da origem e customizações para o fork
+em português brasileiro.
+
+### Da versão original
+
+- **Sua voz:** usa uma amostra da escrita para ajudar a identificar padrões
+  que podem destoar do estilo do autor.
+- **Continuidade:** verifica fatos, nomes, mortes, segredos e promessas para
+  ajudar a encontrar inconsistências.
+- **Leitura crítica:** oferece uma leitura independente para apontar onde um
+  capítulo prende a atenção ou perde ritmo.
+- **Produção:** compila o manuscrito e exporta para Word e EPUB, com
+  verificações para proteger arquivos existentes.
+
+### Customizações do fork
+
+- Adaptação para português brasileiro das instruções, documentação, memória
+  do livro, modelos e ferramentas.
+- Download de transcrições de vídeos do YouTube para a pesquisa do livro.
+- Literatura cristã e seus formatos no menu de gêneros.
+- Apresentação inicial do fluxo até a compilação opcional do manuscrito.
+
 ## Como começar
 
 Não é necessário saber programar nem usar Git. A opção recomendada é usar o
