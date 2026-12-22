@@ -3,7 +3,7 @@
 Este arquivo registra as alterações próprias do fork. O
 [histórico da origem](../CHANGELOG.md) permanece na raiz do repositório.
 
-## Não publicado
+## 3.0.0-ptbr.1.0 — 2026-12-22
 
 Base: versão original 3.0.0, tag `upstream-3.0.0`.
 
