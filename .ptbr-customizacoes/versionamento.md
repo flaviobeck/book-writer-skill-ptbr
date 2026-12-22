@@ -1,6 +1,6 @@
 # Gestão de configuração e atualização de versões
  
-Este documento descreve como manter a tradução em português (`flaviobeck/book-writer-skill-ptbr`) e como incorporar novas versões da origem (`kshanxs/book-writer-skill`). Ele existe apenas na branch `release`, em `.github/.Howto_Update_Versions.md`.
+Este documento descreve como manter a tradução em português (`flaviobeck/book-writer-skill-ptbr`) e como incorporar novas versões da origem (`kshanxs/book-writer-skill`). Ele fica em `.ptbr-customizacoes/versionamento.md`.
  
 Os passos podem ser feitos pela interface web do GitHub e pelo GitHub Desktop. Quando um passo depende de um deles, isso está indicado.
  

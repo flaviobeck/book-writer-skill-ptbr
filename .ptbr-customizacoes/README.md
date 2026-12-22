@@ -1,15 +1,69 @@
-# Plano de adaptação para português brasileiro
+# Customizações para português brasileiro
 
-## Objetivo
+## ADR 0001
+
+**Experiência em português brasileiro**
+
+- **Status:** Aceita
+- **Data:** 2026-12-17
+
+### Contexto
+
+O repositório original oferece uma skill para auxiliar na escrita de livros,
+mas suas instruções, documentação e ferramentas foram desenvolvidas para o
+inglês. Este fork atende escritores que desejam criar livros em português
+brasileiro.
+
+Traduzir apenas a documentação não é suficiente: as regras de escrita e os
+arquivos produzidos pelas ferramentas também fazem parte da experiência.
+
+### Decisão
+
+- A experiência do escritor será em português brasileiro: orientações,
+  exemplos, mensagens, relatórios, modelos e documentação.
+- Os nomes de pastas e arquivos do livro e os marcadores usados pelo escritor
+  serão em português. Por exemplo, uma pasta de capítulos não deverá ser
+  criada com o nome `Chapters`, e o marcador de pesquisa pendente será
+  `[PESQUISA NECESSARIA: descrição]`.
+- As instruções do agente e as verificações de escrita deverão ser adaptadas
+  ao português brasileiro, preservando a voz e as escolhas do autor.
+- Nomes de scripts e seus comandos e argumentos internos podem permanecer em
+  inglês. O escritor conversa em português com o agente, que interpreta o pedido
+  e usa as ferramentas necessárias, como `book.py check`.
+- Comentários, variáveis e outros detalhes internos não precisam ser
+  traduzidos. Informações e resultados apresentados ao escritor devem ser
+  compreensíveis em português.
+- O fork dará suporte apenas a projetos criados com sua versão em português.
+  Projetos iniciados com a versão original em inglês deverão continuar usando
+  o repositório original. Não haverá suporte de compatibilidade ou migração
+  desses projetos neste fork.
+
+Os nomes de arquivos e pastas aprovados estão registrados na
+[tabela de nomes e formatos](tabela-nomes-ptbr.md); detalhes não especificados
+serão definidos durante a implementação.
+
+### Consequências
+
+- Renomeações e traduções de marcadores exigem alterações coordenadas nas
+  instruções do agente, modelos, scripts, documentação e testes.
+- As regras e ferramentas orientadas ao inglês precisam ser adaptadas ou ter
+  suas limitações explicitadas; não basta traduzir suas mensagens.
+- Atualizações provenientes do repositório original precisarão ser revisadas
+  e adaptadas, inclusive quando modificarem código ou formatos de arquivos.
+- A implementação deverá validar a criação e o uso de um projeto novo em
+  português, incluindo as verificações e a exportação do livro.
+
+## Plano do projeto
+
+### Objetivo
 
 Oferecer a escritores uma skill para criar livros em português brasileiro, com
 orientações, documentação, pastas e arquivos do livro, marcadores, mensagens e
 relatórios apresentados em português.
 
-As decisões de escopo estão registradas na
-[ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md).
+As decisões de escopo estão registradas na [ADR 0001](#adr-0001).
 
-## Escopo
+### Escopo
 
 - Adaptar instruções, exemplos e regras de escrita ao português brasileiro,
   preservando a voz e as escolhas do autor.
@@ -24,7 +78,7 @@ Estão fora do escopo a compatibilidade ou migração de projetos criados com a
 versão original, a tradução de detalhes internos invisíveis ao escritor e a
 alteração da licença, dos créditos ou do histórico original.
 
-## Mapeamento
+### Mapeamento
 
 | Área | Tratamento |
 |---|---|
@@ -35,9 +89,9 @@ alteração da licença, dos créditos ou do histórico original.
 | [Testes](../tests) e [verificação do repositório](../scripts/check_repo.py) | Ajustar e acrescentar testes para os comportamentos modificados; não é necessário traduzir detalhes internos. |
 | [Licença](../LICENSE), [créditos](../book-writer/THIRD_PARTY_NOTICES.md) e [histórico](../CHANGELOG.md) | Preservar os conteúdos originais; registrar mudanças do fork em novas entradas quando necessário. |
 
-## Etapas
+### Etapas
 
-### 1. Definir o padrão da experiência — prioridade alta
+#### 1. Definir o padrão da experiência — prioridade alta
 
 - Nomes em português para pastas, arquivos e campos do livro aprovados em
   17/12/2026; consultar a [tabela de nomes e formatos](tabela-nomes-ptbr.md).
@@ -48,7 +102,7 @@ alteração da licença, dos créditos ou do histórico original.
 
 **Resultado:** padrão de nomes e regras para orientar as próximas etapas.
 
-### 2. Adaptar as instruções de escrita — prioridade alta
+#### 2. Adaptar as instruções de escrita — prioridade alta
 
 **Concluída:** instruções de escrita e revisão, exemplos e formatos de
 comunicação adaptados ao português brasileiro, preservando a voz do autor.
@@ -66,7 +120,7 @@ dos modelos e da documentação de uso permanece nas etapas 4 e 5.
 **Resultado:** o agente orienta a escrita e a revisão sem aplicar regras
 inglesas inadequadas.
 
-### 3. Adaptar ferramentas e formatos — prioridade alta
+#### 3. Adaptar ferramentas e formatos — prioridade alta
 
 **Concluída:** scripts de montagem, Word e EPUB, auditoria, continuidade,
 marcadores de pesquisa e regras do Vale adaptados aos formatos aprovados em
@@ -88,7 +142,7 @@ português brasileiro. Os caminhos, nomes de exportação e o idioma padrão
 **Resultado:** as ferramentas funcionam com os nomes e marcadores em português
 dos projetos criados pelo fork, mantendo comandos internos quando apropriado.
 
-### 4. Adaptar memória e modelos — prioridade média
+#### 4. Adaptar memória e modelos — prioridade média
 
 **Concluída:** banco de memória, arquivos essenciais, estilos, produção e modelos
 renomeados e traduzidos conforme a tabela aprovada. Campos, marcadores e
@@ -101,7 +155,7 @@ referências principais foram coordenados com as ferramentas da etapa 3.
 **Resultado:** os arquivos gerados são compreensíveis ao escritor e funcionam
 com o agente e as ferramentas.
 
-### 5. Traduzir a documentação de uso — prioridade média
+#### 5. Traduzir a documentação de uso — prioridade média
 
 **Concluída:** README, guia de uso, lista de recursos e guias do banco de
 memória foram adaptados ao fork, com a instalação apontando para este
@@ -111,13 +165,13 @@ atualização agora exige revisar código e formatos, além dos textos.
 - Atualizar o README, o guia de uso, a lista de recursos e os guias de pastas,
   modelos e produção.
 - Apontar a instalação para este fork e documentar suas limitações reais.
-- Revisar o [processo de atualização de versões](Howto_Update_Versions.md):
+- Revisar o [processo de atualização de versões](versionamento.md):
   atualizações da origem também exigem revisão de código e formatos.
 
 **Resultado:** o escritor consegue instalar e usar o fork com orientações
 coerentes com a implementação.
 
-### 6. Validar o fluxo completo — obrigatório para conclusão
+#### 6. Validar o fluxo completo — obrigatório para conclusão
 
 Criar um projeto novo de teste e verificar:
 

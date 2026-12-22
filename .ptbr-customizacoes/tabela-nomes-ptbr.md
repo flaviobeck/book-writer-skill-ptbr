@@ -2,14 +2,14 @@
 
 ## Situação
 
-Esta tabela apoia a etapa 1 do [plano do projeto](plano-projeto.md). Os nomes
+Esta tabela apoia a etapa 1 do [plano do projeto](README.md#plano-do-projeto). Os nomes
 propostos foram **aprovados em 17/12/2026** e implementados nas etapas
 3 a 5 do plano. Esta tabela continua sendo a referência para nomes e formatos;
 o README da raiz do repositório mantém o nome `README.md` por compatibilidade
 com o GitHub.
 O marcador de pesquisa e a possibilidade de manter nomes e comandos internos
 em inglês estão definidos na
-[ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md).
+[ADR 0001](README.md#adr-0001).
 
 Os caminhos da coluna “atual” descrevem a versão existente da skill. As
 definições referem-se à documentação do repositório ou a projetos de livros
@@ -97,8 +97,8 @@ com o mecanismo de skills.
 | [.gitattributes](../.gitattributes) | Manter a configuração técnica de finais de linha. |
 | [check_repo.py](../scripts/check_repo.py) | Manter nome interno; adaptar verificações de links, nomes e cabeçalhos quando os formatos mudarem. |
 | [test_book_tools.py](../tests/test_book_tools.py) e [test_scripts.sh](../tests/test_scripts.sh) | Manter nomes internos; adaptar e acrescentar testes para o comportamento em português. |
-| [Howto_Update_Versions.md](Howto_Update_Versions.md) | Manter como apoio ao desenvolvimento e revisar o processo de incorporação de mudanças da origem. |
-| [ADR 0001](adr/0001-experiencia-em-portugues-brasileiro.md), [plano](plano-projeto.md) e [tabela-nomes-ptbr.md](tabela-nomes-ptbr.md) | Manter na pasta de apoio `.github` e atualizá-los quando necessário. |
+| [versionamento.md](versionamento.md) | Manter como apoio ao desenvolvimento e revisar o processo de incorporação de mudanças da origem. |
+| [README de customizações](README.md) e [tabela-nomes-ptbr.md](tabela-nomes-ptbr.md) | Manter em `.ptbr-customizacoes` e atualizá-los quando necessário. |
 
 ## Pastas do projeto do livro
 
