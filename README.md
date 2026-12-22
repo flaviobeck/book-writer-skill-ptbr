@@ -199,7 +199,8 @@ projeto ou `pt-BR` quando ele não está preenchido.
 ## Documentação
 
 [Guia de uso](./docs/GUIA_DE_USO.md) · [Recursos](./docs/RECURSOS.md) ·
-[Histórico de versões](./CHANGELOG.md) ·
+[Histórico do fork](./.ptbr-customizacoes/CHANGELOG.md) ·
+[Histórico da origem](./CHANGELOG.md) ·
 [Créditos](./book-writer/THIRD_PARTY_NOTICES.md)
 
 ---

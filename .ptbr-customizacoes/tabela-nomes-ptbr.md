@@ -93,7 +93,7 @@ com o mecanismo de skills.
 | Arquivo ou grupo | Tratamento |
 |---|---|
 | [LICENSE](../LICENSE) e [THIRD_PARTY_NOTICES.md](../book-writer/THIRD_PARTY_NOTICES.md) | Preservar licença e créditos; não renomear ou reescrever como parte da tradução. |
-| [CHANGELOG.md](../CHANGELOG.md) | Preservar o histórico original; registrar as mudanças do fork em novas entradas quando necessário. |
+| [CHANGELOG.md da raiz](../CHANGELOG.md) e [CHANGELOG.md do fork](CHANGELOG.md) | Preservar o histórico da origem na raiz e registrar as mudanças próprias no histórico do fork. |
 | [.gitattributes](../.gitattributes) | Manter a configuração técnica de finais de linha. |
 | [check_repo.py](../scripts/check_repo.py) | Manter nome interno; adaptar verificações de links, nomes e cabeçalhos quando os formatos mudarem. |
 | [test_book_tools.py](../tests/test_book_tools.py) e [test_scripts.sh](../tests/test_scripts.sh) | Manter nomes internos; adaptar e acrescentar testes para o comportamento em português. |
