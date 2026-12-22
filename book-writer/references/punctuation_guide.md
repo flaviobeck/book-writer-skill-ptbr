@@ -28,9 +28,9 @@ Use-o quando contribuir para o sentido, sem proibi-lo por princípio:
 > A casa — construída pelo avô — ainda resistia à chuva.
 
 Aspas também podem marcar falas se essa for a convenção do livro. Respeite a
-escolha e a pontuação do autor. O `book.py audit` atual foi calibrado para
-inglês e pode classificar falas iniciadas por travessão como narração; não
-trate seus avisos como erros nem remova travessões automaticamente.
+escolha e a pontuação do autor. O `book.py audit` usa uma identificação
+limitada de diálogos; não trate seus avisos como erros nem remova travessões
+automaticamente.
 
 ## Vírgula (,)
 
@@ -70,4 +70,4 @@ repetição involuntária de sinais, sem eliminar um uso expressivo intencional.
 - [ ] Os travessões foram avaliados no contexto, inclusive os de narração.
 - [ ] A vírgula respeita a sintaxe do português brasileiro.
 - [ ] O ritmo e a pontuação preservam a voz e as escolhas do autor.
-- [ ] Nenhum aviso da auditoria em inglês foi tratado como correção automática.
+- [ ] Nenhum aviso da auditoria foi tratado como correção automática.

@@ -1,21 +1,8 @@
 extends: existence
-message: "'%s' está entre palavras muito usadas em textos de IA. Há uma palavra mais direta?"
+message: "Avalie a adequação e a repetição de '%s' em contexto."
 level: suggestion
 ignorecase: true
 tokens:
-  - delve
-  - delves
-  - delved
-  - delving
-  - tapestry
-  - testament
-  - underscores
-  - pivotal
-  - intricate
-  - meticulous
-  - meticulously
-  - showcasing
-  - interplay
   - intrincado
   - intrincada
   - intrínseco

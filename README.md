@@ -113,8 +113,8 @@ Para atualizar, use o comando de atualização do Skills CLI:
 npx skills update book-writer
 ```
 
-Converse com a skill em português brasileiro. O idioma padrão do livro também
-é português brasileiro, mas você pode escolher outra língua ou variedade.
+Converse com a skill e escreva seu livro em português brasileiro. Variedades
+regionais e trechos em outros idiomas podem fazer parte da narrativa.
 
 ## Comece um livro
 
@@ -131,6 +131,10 @@ preferir. Ela cria a memória do livro com os nomes em português definidos para
 este fork. Cada repositório/workspace corresponde a um livro, criado
 automaticamente em `Livro/` na raiz; não é necessário escolher o caminho. A
 pasta `Livro/` fica fora do versionamento.
+
+Para uma obra derivada, `Livro/` contém apenas o livro em desenvolvimento e
+`Obra_de_Referencia/` guarda uma cópia da obra original para consulta. Neste
+repositório, as duas pastas ficam fora do versionamento.
 
 ## O que a skill oferece
 
@@ -154,7 +158,7 @@ pasta `Livro/` fica fora do versionamento.
 | `Revise o capítulo 2` | Faz uma revisão estruturada e preserva o texto original |
 | `Verifique a continuidade` | Examina relações entre capítulos e memória |
 | `Exporte o livro` | Compila e exporta os formatos solicitados |
-| `Baixe a transcrição deste vídeo: <URL>` | Salva a transcrição em `Research/transcriptions/` |
+| `Baixe a transcrição deste vídeo: <URL>` | Salva a transcrição em `Livro/Pesquisa/Transcricoes/` |
 
 ## Estrutura do projeto
 
@@ -180,14 +184,17 @@ EPUBCheck são opcionais.
 Para baixar transcrições do YouTube, é necessária a biblioteca opcional
 `youtube-transcript-api` (`python -m pip install youtube-transcript-api`).
 O vídeo precisa ter legendas disponíveis em português. As transcrições são
-salvas em `Research/transcriptions/` com o nome do canal e o título; arquivos
+salvas em `Livro/Pesquisa/Transcricoes/` com o nome do canal e o título; arquivos
 existentes não são sobrescritos. A disponibilidade depende do YouTube e da rede.
+As mensagens de erro são explicadas em português; detalhes técnicos de
+dependências externas podem aparecer no idioma original.
 
-A auditoria automática de prosa e o perfil de voz identificam padrões, não
-provam autoria por IA nem substituem uma revisão em português. Vale, Harper e
-as verificações de continuidade também podem ter limitações para português;
-avalie os resultados em contexto. A exportação EPUB usa `pt-BR` quando o
-projeto não especifica outro idioma.
+A auditoria automática, o perfil de voz e as regras incluídas do Vale identificam
+alguns padrões em português, não provam autoria por IA nem substituem revisão.
+Perfis de voz da versão anterior precisam ser recriados com uma amostra do
+autor. Harper e as verificações de continuidade também têm limitações;
+avalie os resultados em contexto. A exportação EPUB usa o campo `Idioma` do
+projeto ou `pt-BR` quando ele não está preenchido.
 
 ## Documentação
 

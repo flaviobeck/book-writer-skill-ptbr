@@ -1,9 +1,13 @@
-# PowerShell Script to Create Word Reference Template for Pandoc Conversion
+﻿# PowerShell Script to Create Word Reference Template for Pandoc Conversion
 # This script generates a properly formatted Word document template with styles that
 # Pandoc will use when converting markdown to DOCX format.
 # An existing reference.docx is kept unless you pass -Force.
 
 param([switch]$Force)
+
+if ([Console]::IsOutputRedirected -or [Console]::IsErrorRedirected) {
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+}
 
 # Configuration variables - modify for your specific styling needs
 $scriptDir = $PSScriptRoot
@@ -24,17 +28,17 @@ function Write-Log {
 
 function Create-WordTemplate {
     if ((Test-Path -LiteralPath $templateFile) -and -not $Force) {
-        Write-Log "Keeping existing template: $templateFile" "Green"
+        Write-Log "Modelo existente preservado: $templateFile" "Green"
         return
     }
 
-    Write-Log "Creating Word reference template for formatting..." "Cyan"
+    Write-Log "Criando modelo Word de referência para formatação..." "Cyan"
 
     # Check if Word is installed
     try {
         $word = New-Object -ComObject Word.Application
     } catch {
-        Write-Log "Microsoft Word is not available, so no template was created." "Yellow"
+        Write-Log "O Microsoft Word não está disponível; nenhum modelo foi criado." "Yellow"
         exit 1
     }
 
@@ -116,7 +120,7 @@ function Create-WordTemplate {
         $blockStyle.ParagraphFormat.SpaceAfter = 12
         $blockStyle.ParagraphFormat.SpaceBefore = 12
     } catch {
-        Write-Log "Blockquote style already exists or could not be created. Continuing..." "Yellow"
+        Write-Log "O estilo de citação já existe ou não pôde ser criado. Continuando..." "Yellow"
     }
     
     # Code blocks (Pandoc uses the "Source Code" style)
@@ -133,7 +137,7 @@ function Create-WordTemplate {
         $codeStyle.ParagraphFormat.SpaceAfter = 12
         $codeStyle.ParagraphFormat.SpaceBefore = 12
     } catch {
-        Write-Log "Code style already exists or could not be created. Continuing..." "Yellow"
+        Write-Log "O estilo de código já existe ou não pôde ser criado. Continuando..." "Yellow"
     }
     
     # Page setup
@@ -173,13 +177,13 @@ function Create-WordTemplate {
         [System.GC]::WaitForPendingFinalizers()
     }
 
-    Write-Log "Word reference template created successfully: $templateFile" "Green"
+    Write-Log "Modelo Word de referência criado: $templateFile" "Green"
 }
 
 # Main execution
 try {
     Create-WordTemplate
 } catch {
-    Write-Log "Error creating Word template: $_" "Red"
+    Write-Log "Erro ao criar o modelo Word: $_" "Red"
     exit 1
 }

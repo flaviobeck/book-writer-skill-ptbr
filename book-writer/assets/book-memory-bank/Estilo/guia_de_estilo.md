@@ -1,8 +1,9 @@
 # Guia de estilo
 
 Este arquivo registra as escolhas de linguagem, voz e formatação do livro.
-O padrão é português brasileiro; o autor pode escolher outro idioma ou
-variedade. Suas instruções prevalecem sobre as orientações gerais.
+O livro é escrito em português brasileiro, respeitando as variedades regionais
+e trechos em outros idiomas quando fizerem sentido na narrativa. As escolhas de
+estilo do autor prevalecem sobre as orientações gerais.
 
 ## Voz e tom
 
@@ -26,7 +27,7 @@ variedade. Suas instruções prevalecem sobre as orientações gerais.
 
 ## Escolhas de linguagem
 
-**Idioma e variedade**: [Português brasileiro ou outra escolha do autor]
+**Idioma e variedade**: [Português brasileiro; registro ou variedade regional]
 
 **Vocabulário**: [Simples, especializado, regional etc.]
 

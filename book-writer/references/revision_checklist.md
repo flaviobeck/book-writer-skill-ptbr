@@ -33,7 +33,7 @@ Use this checklist after drafting a chapter (or set of chapters) to ensure quali
 - [ ] Consistent with the established voice/style guide
 - [ ] Repeated or exaggerated expressions were assessed in context, without treating individual words as proof of AI authorship
 - [ ] No excessive exclamation points or bold/italic
-- [ ] For Portuguese, prose was reviewed in context without relying on the English-oriented audit; for English, `book.py audit` hits were read in context
+- [ ] Prose and any `book.py audit` suggestions were reviewed in context, preserving the author's voice
 - [ ] Revision did not over-correct: no fragment overuse, fake mistakes, or flattened character voices
 - [ ] Passes the Hype Test: strong content speaks for itself without labels
 - [ ] Emphasis is earned through careful development, not manufactured

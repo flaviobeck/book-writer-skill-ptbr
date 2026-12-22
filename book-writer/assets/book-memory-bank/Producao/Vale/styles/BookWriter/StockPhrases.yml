@@ -1,17 +1,8 @@
 extends: existence
-message: "'%s' é uma frase pronta. Tente algo específico desta cena."
+message: "Avalie '%s' no contexto e observe possíveis repetições."
 level: suggestion
 ignorecase: true
 tokens:
-  - hung in the air
-  - silence stretched
-  - a beat passed
-  - something shifted
-  - let out a breath
-  - for what felt like
-  - the ghost of a smile
-  - smile didn't reach
-  - would have to be enough
   - pairou no ar
   - o silêncio se estendeu
   - algo mudou

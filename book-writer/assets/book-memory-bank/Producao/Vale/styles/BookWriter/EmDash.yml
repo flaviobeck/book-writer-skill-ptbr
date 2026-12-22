@@ -1,6 +1,0 @@
-extends: existence
-message: "Verifique este travessão. Em narrativa, prefira ponto, vírgula ou dois-pontos; nas falas em português, o travessão pode ser próprio."
-level: warning
-nonword: true
-tokens:
-  - "—"

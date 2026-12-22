@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# Combine chapter files into Manuscrito/LIVRO_COMPILADO.md.
+# Compila os capítulos em Manuscrito/LIVRO_COMPILADO.md.
 #
-# Reading order: Prologue, Chapter 1..N (InterludeN follows ChapterN), Epilogue.
-# Names may use spaces, underscores, or hyphens: Capitulo01.md, capitulo-1.md,
-# "Capitulo 1 - A Estrada.md". Old copies such as Capitulo01_antigo.md are skipped.
+# Ordem: prólogo, capítulos 1..N (InterludioN após CapituloN) e epílogo.
+# Os nomes podem usar espaços, sublinhados ou hífens: Capitulo01.md, capitulo-1.md,
+# "Capitulo 1 - A Estrada.md". Cópias como Capitulo01_antigo.md são ignoradas.
 #
-# Usage: combine_chapters.sh [--strict]
-#   --strict  Stop if any chapter still contains a [PESQUISA NECESSARIA] flag.
+# Uso: combine_chapters.sh [--strict]
+#   --strict  Interrompe a compilação se houver [PESQUISA NECESSARIA].
 #
-# Exit codes: 0 success, 1 assembly error, 2 bad usage, 3 open research flags.
-# The previous LIVRO_COMPILADO.md is only replaced after a complete, successful build.
+# Códigos: 0 sucesso, 1 erro de compilação, 2 opção inválida, 3 pesquisa pendente.
+# O LIVRO_COMPILADO.md anterior só é substituído após uma compilação bem-sucedida.
 
 set -euo pipefail
 
@@ -29,26 +29,26 @@ for arg in "$@"; do
     case "$arg" in
         --strict) STRICT=1 ;;
         -h|--help) sed -n '3,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
-        *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
+        *) echo "Opção desconhecida: $arg (use --help para obter ajuda)" >&2; exit 2 ;;
     esac
 done
 
 info() { echo "$1"; }
-warn() { echo "Warning: $1" >&2; }
-die() { echo "Error: $1" >&2; exit 1; }
+warn() { echo "Aviso: $1" >&2; }
+die() { echo "Erro: $1" >&2; exit 1; }
 
 # Prints "section number order" for a recognized name, "retired" for an old
 # copy, and nothing for a file that is not part of the book.
 classify() {
     local stem rest section number order
     stem="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
-    if [[ "$stem" =~ ^(prologo|prologue)(.*)$ ]]; then
+    if [[ "$stem" =~ ^pr(o|ó|Ó)logo(.*)$ ]]; then
         section=0; number=0; order=0; rest="${BASH_REMATCH[2]}"
-    elif [[ "$stem" =~ ^(capitulo|chapter)[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
+    elif [[ "$stem" =~ ^cap(i|í|Í)tulo[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
         section=1; number=$((10#${BASH_REMATCH[2]})); order=0; rest="${BASH_REMATCH[3]}"
-    elif [[ "$stem" =~ ^(interludio|interlude)[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
+    elif [[ "$stem" =~ ^interl(u|ú|Ú)dio[[:space:]_.-]*([0-9]+)(.*)$ ]]; then
         section=1; number=$((10#${BASH_REMATCH[2]})); order=1; rest="${BASH_REMATCH[3]}"
-    elif [[ "$stem" =~ ^(epilogo|epilogue)(.*)$ ]]; then
+    elif [[ "$stem" =~ ^ep(i|í|Í)logo(.*)$ ]]; then
         section=2; number=0; order=0; rest="${BASH_REMATCH[2]}"
     else
         return 0
@@ -128,20 +128,20 @@ for file in "$CHAPTERS_DIR"/*.md; do
     name="$(basename "$file")"
     key="$(classify "${name%.md}")"
     case "$key" in
-        "") warn "Skipping $name (not a Prologue, Chapter, Interlude, or Epilogue name)" ;;
-        retired) warn "Skipping $name (looks like an old copy)" ;;
+        "") warn "Ignorando $name (o nome não corresponde a prólogo, capítulo, interlúdio ou epílogo)" ;;
+        retired) warn "Ignorando $name (parece uma cópia antiga)" ;;
         *) printf '%s\t%s\n' "$key" "$file" >> "$INDEX" ;;
     esac
 done
 
-[ -s "$INDEX" ] || die "No chapter files found in $CHAPTERS_DIR"
+[ -s "$INDEX" ] || die "Nenhum capítulo encontrado em $CHAPTERS_DIR"
 
 SORTED="$(LC_ALL=C sort -t ' ' -k1,1n -k2,2n -k3,3n "$INDEX")"
 
 DUPLICATES="$(printf '%s\n' "$SORTED" | cut -f1 | uniq -d)"
 if [ -n "$DUPLICATES" ]; then
     while IFS= read -r key; do
-        echo "Error: these files claim the same place in the book:" >&2
+        echo "Erro: estes arquivos ocupam a mesma posição no livro:" >&2
         printf '%s\n' "$SORTED" | awk -F '\t' -v k="$key" '$1 == k { print "  " $2 }' >&2
     done <<< "$DUPLICATES"
     exit 1
@@ -152,7 +152,7 @@ while IFS=$'\t' read -r _ file; do FILES+=("$file"); done <<< "$SORTED"
 
 GAPS="$(printf '%s\n' "$SORTED" | cut -f1 | awk '
     $1 == 1 && $3 == 0 { if (seen && $2 > last + 1) printf "%d-%d ", last + 1, $2 - 1; last = $2; seen = 1 }')"
-[ -z "$GAPS" ] || warn "Chapter numbers are missing: $GAPS"
+[ -z "$GAPS" ] || warn "Números de capítulo ausentes: $GAPS"
 
 SOURCES=()
 [ ! -f "$FRONT_MATTER_FILE" ] || SOURCES+=("$FRONT_MATTER_FILE")
@@ -163,8 +163,8 @@ SOURCES+=("${FILES[@]}")
 SNAPSHOTS=()
 for index in "${!SOURCES[@]}"; do
     file="${SOURCES[$index]}"
-    [ -r "$file" ] || die "Cannot read $file"
-    cp "$file" "$SNAPSHOT_DIR/$index" || die "Cannot read $file"
+    [ -r "$file" ] || die "Não foi possível ler $file"
+    cp "$file" "$SNAPSHOT_DIR/$index" || die "Não foi possível ler $file"
     SNAPSHOTS+=("$SNAPSHOT_DIR/$index")
 done
 
@@ -177,14 +177,14 @@ for index in "${!SNAPSHOTS[@]}"; do
     fi
 done
 if [ "$STRICT" -eq 1 ] && [ "$FLAGGED" -gt 0 ]; then
-    echo "Error: resolve $FLAGGED research flag(s) before the final build." >&2
+    echo "Erro: resolva $FLAGGED marcador(es) de pesquisa antes da compilação final." >&2
     exit 3
 fi
 
-info "Assembling ${#FILES[@]} chapter file(s)..."
+info "Compilando ${#FILES[@]} arquivo(s) de capítulo..."
 for index in "${!SNAPSHOTS[@]}"; do
     if ! grep -q '[^[:space:]]' "${SNAPSHOTS[$index]}"; then
-        warn "Skipping $(basename "${SOURCES[$index]}") (the file is empty)"
+        warn "Ignorando $(basename "${SOURCES[$index]}") (o arquivo está vazio)"
         continue
     fi
     if [ -s "$TEMP_OUTPUT" ]; then
@@ -193,10 +193,10 @@ for index in "${!SNAPSHOTS[@]}"; do
     normalize_scene_breaks "${SNAPSHOTS[$index]}" >> "$TEMP_OUTPUT"
 done
 
-[ -s "$TEMP_OUTPUT" ] || die "Every chapter file is empty. Your previous manuscript was kept."
+[ -s "$TEMP_OUTPUT" ] || die "Todos os capítulos estão vazios. O manuscrito anterior foi preservado."
 
 mv -f "$TEMP_OUTPUT" "$OUTPUT_FILE"
 
 WORDS="$({ grep -Fv "$PAGE_BREAK" "$OUTPUT_FILE" || true; } | wc -w | tr -d ' ')"
-info "Manuscript complete: $OUTPUT_FILE"
-info "Chapter files: ${#FILES[@]}. Estimated words: $WORDS."
+info "Manuscrito concluído: $OUTPUT_FILE"
+info "Arquivos de capítulo: ${#FILES[@]}. Palavras estimadas: $WORDS."

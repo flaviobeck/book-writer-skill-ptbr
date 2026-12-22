@@ -27,7 +27,7 @@ the conventions in `references/punctuation_guide.md` and the author's style:
 
 - **Em dashes (—):** Use them to introduce dialogue and, when appropriate, to
   set off an interruption or an aside in dialogue or narration. Do not remove
-  them merely because an English-oriented audit flags them.
+  them merely because an automated audit flags them.
 - **Commas (,):** Follow Portuguese syntax; do not separate subject from verb
   or use a comma solely to represent a pause. Do not impose the Oxford comma.
 - **Semicolons (;) and ellipses (…):** Use them according to their function

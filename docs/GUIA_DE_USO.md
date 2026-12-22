@@ -31,15 +31,20 @@ Inicialize o projeto agora; vou preencher os detalhes depois.
 
 ## Planejamento inicial
 
-Durante a conversa, você pode definir gênero, premissa, personagens, idioma,
-estilo e extensão. Português brasileiro é o padrão; diga se prefere outro
-idioma ou variedade.
+Durante a conversa, você pode definir gênero, premissa, personagens, estilo
+e extensão. O livro é escrito em português brasileiro; você pode indicar
+variedades regionais ou trechos em outros idiomas para a narrativa.
 
 Cada repositório/workspace corresponde a um livro. O projeto é criado
 automaticamente em `Livro/`, na raiz do repositório aberto (ou do workspace,
 se não houver repositório), sem perguntar onde salvar. Se `Livro/` já contiver
 um projeto, a assistente preserva seus arquivos em vez de criar outro ou
 sobrescrevê-los.
+
+Para uma obra derivada, a obra em desenvolvimento continua em `Livro/`; uma
+cópia da obra original fica em `Obra_de_Referencia/`, na raiz do workspace.
+A referência não é alterada automaticamente. Se a origem ainda não estiver
+disponível, informe seus arquivos antes de inicializar a derivada.
 
 Depois da inicialização, o projeto inclui a memória persistente e pastas para
 capítulos, planejamento, pesquisa, revisões e manuscrito. A estrutura básica é:
@@ -142,10 +147,11 @@ Python 3.8 ou superior é necessário para esses comandos. A exportação també
 precisa do Pandoc. Vale, Harper e EPUBCheck são opcionais; consulte
 `Memoria_do_Livro/Producao/LEIA-ME.md` para detalhes.
 
-**Limitações:** os padrões de auditoria e as métricas de voz não são uma
-correção gramatical completa de português brasileiro e não identificam com
-certeza texto gerado por IA. Vale e Harper podem não oferecer suporte adequado
-ao português. A continuidade automatizada depende dos dados registrados e
+**Limitações:** a auditoria, as métricas de voz e as regras incluídas do Vale
+examinam apenas alguns padrões em português; seus alertas não são erros,
+correção gramatical nem prova de autoria por IA. Perfis de voz anteriores
+precisam ser recriados com uma amostra do autor. O Harper pode não oferecer
+suporte adequado ao português. A continuidade automatizada depende dos dados registrados e
 pode não detectar todas as nuances de nomes, atributos ou cronologia. Leia os
 resultados em contexto e peça uma revisão editorial quando necessário.
 

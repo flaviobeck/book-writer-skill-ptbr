@@ -27,7 +27,7 @@ To avoid high tool-execution latency and prompt noise, do not bulk-load all memo
    | Routine update after a chapter | The chapter, `contexto_atual.md`, `registro_de_continuidade.md`, and only the other files the chapter affects |
    | Continuity check or comprehensive update | All memory bank files |
 
-5. **Keep the Index Current:** Whenever a memory file changes, update its row in `Memory Status & File Index`.
+5. **Keep the Index Current:** Whenever a memory file changes, update its row in `Estado da memória e índice de arquivos`.
 
 ## Content Boundary and Sanitization Rules (SECURITY)
 
@@ -146,7 +146,7 @@ Automatically maintain the memory bank using the following protocol:
 3. For character updates (CRITICAL - mundo_e_personagens.md MUST be updated):
  - New characters: Add complete profile to mundo_e_personagens.md with full background, role, and function
  - Existing characters: Update traits, relationships, goals, and arc progression in their character profiles
- - Character development sections: Add "Chapter X Developments" sections to existing character profiles
+ - Character development sections: Add "Desenvolvimentos no capítulo X" sections to existing character profiles
  - Character connections: Update ALL related characters' relationship sections
  - Speech patterns: Update dialogue examples and voice notes as characters evolve
  - Physical descriptions: Add any new physical details or mannerisms revealed
@@ -176,7 +176,7 @@ Automatically maintain the memory bank using the following protocol:
 
 Run a **routine update** (only the affected files) when:
 
-1. The user submits a completed chapter (when seeing "I've completed Chapter X")
+1. The user submits a completed chapter (for example, "Concluí o capítulo X")
 2. The user submits a chapter outline
 3. The user indicates significant new information
 4. A long writing session has accumulated changes
@@ -265,18 +265,18 @@ Memoria_do_Livro/Essencial/
 3. After Chapter Completion: Analyze the entire chapter and update ALL relevant memory bank files automatically
 4. For Style Consistency: Consult guia_de_estilo.md to ensure writing maintains established voice and conventions
 
-REMEMBER: After every memory reset, begin completely fresh. The Memory Bank is the only link to previous work. Maintain it automatically and with precision — effectiveness depends entirely on its accuracy. When the user says "We just finished Chapter X, please update the memory bank", execute these instructions fully and automatically without requiring any additional user actions.
+REMEMBER: After every memory reset, begin completely fresh. The Memory Bank is the only link to previous work. Maintain it automatically and with precision — effectiveness depends entirely on its accuracy. When the user says "Concluímos o capítulo X, atualize a memória do livro", execute these instructions fully and automatically without requiring any additional user actions.
 
-## Continuity Diagnostic Report
+## Relatório de diagnóstico de continuidade
 
-**Triggered by:** "check continuity", "run continuity check", "continuity diagnostic", or "check for consistency issues"
+**Acionado por:** "verifique a continuidade", "faça um diagnóstico de continuidade" ou "confira a consistência".
 
-When triggered, the AI performs a systematic cross-chapter consistency check and produces a diagnostic report.
+Ao receber esse pedido, a assistente verifica a consistência entre os capítulos e produz um relatório de diagnóstico.
 
-### Process
+### Processo
 
-1. **Run `book.py continuity`, then load all files:**
- - All chapter files in `Capitulos/`
+1. **Execute `book.py continuity` e leia os arquivos:**
+ - Todos os capítulos em `Capitulos/`
  - `Memoria_do_Livro/Essencial/mundo_e_personagens.md`
  - `Memoria_do_Livro/Essencial/registro_de_continuidade.md`
  - `Memoria_do_Livro/Essencial/estrutura_da_historia.md`
@@ -284,22 +284,24 @@ When triggered, the AI performs a systematic cross-chapter consistency check and
  - `Memoria_do_Livro/Essencial/contexto_atual.md`
  - `Memoria_do_Livro/Estilo/guia_de_estilo.md`
 
-2. **Check for inconsistencies across:**
- - **Timeline** — Event order, time compression/expansion, day/night logic, date accuracy
- - **Character behavior** — Personality consistency, emotional jumps, knowledge continuity (does a character know something they shouldn't yet?)
- - **Worldbuilding** — Rule violations, setting inconsistencies, physical geography errors
- - **Emotional continuity** — Sudden tone shifts, repeated emotional beats, regression without cause
- - **Thematic elements** — Accidental dilution or contradiction of core themes
- - **Title/Honorific accuracy** — (Historical genres) Titles applied before they were conferred
+   Se nenhum capítulo for reconhecido, informe que a continuidade não foi verificada e encerre o diagnóstico.
 
-3. **Detection rules:**
- - Observe without interfering
- - Flag inconsistencies, not stylistic preferences
- - Respect intentional ambiguity
- - Never impose interpretation
- - Preserve author's authority over meaning
+2. **Examine possíveis inconsistências em:**
+ - **Cronologia** — ordem dos acontecimentos, passagem do tempo, alternância entre dia e noite e precisão das datas.
+ - **Comportamento dos personagens** — personalidade, mudanças emocionais e conhecimentos que ainda não deveriam ter.
+ - **Construção do mundo** — regras, cenários e geografia.
+ - **Continuidade emocional** — mudanças bruscas de tom, repetições ou regressões sem causa.
+ - **Elementos temáticos** — enfraquecimento ou contradição involuntária dos temas centrais.
+ - **Títulos e tratamentos** — em obras históricas, uso de títulos antes de sua concessão.
 
-4. **Save diagnostic report** to `Pesquisa/relatorio_de_continuidade.md`:
+3. **Regras da verificação:**
+ - Observe sem interferir.
+ - Sinalize inconsistências, não preferências de estilo.
+ - Respeite ambiguidades intencionais.
+ - Não imponha interpretações.
+ - Preserve a autoridade do autor sobre o significado da obra.
+
+4. **Salve o relatório** em `Pesquisa/relatorio_de_continuidade.md`:
 
 ```markdown
 # Relatório de diagnóstico de continuidade
@@ -339,39 +341,43 @@ Escopo: capítulos [intervalo verificado]
 [Repita para cada ponto]
 ```
 
-5. **Output rules:**
- - Use neutral, observational language
- - Reference exact chapter and section
- - Offer questions instead of conclusions
- - DO NOT propose rewrites
- - DO NOT change tone or language
- - DO NOT resolve ambiguity for the author
+5. **Regras do relatório:**
+ - Use linguagem neutra e observacional.
+ - Indique o capítulo e a seção exatos.
+ - Apresente perguntas em vez de conclusões.
+ - Não proponha reescritas.
+ - Não altere o tom ou a linguagem da obra.
+ - Não resolva ambiguidades pelo autor.
 
-**After creating report:**
+**Depois de criar o relatório:**
 > "A verificação de continuidade terminou. O relatório está em Pesquisa/relatorio_de_continuidade.md. Encontrei [N] pontos para você avaliar; você decide se precisam de ajustes."
 
 ---
 
 ## Spinoff Memory Bank
 
-For spinoff projects, the memory bank lives inside the spinoff's own subdirectory (`<nome-da-obra-derivada>/Memoria_do_Livro/`). The parent's memory bank is **never modified directly** during a spinoff session — cross-updates require explicit author approval.
+Em projetos de obra derivada, `Livro/` é o único livro em desenvolvimento;
+`Obra_de_Referencia/` contém uma cópia da obra original para consulta. A
+referência não é alterada automaticamente. Para inicialização e conflitos,
+siga `references/spinoff_guide.md`.
 
 ### Spinoff Directory Layout
 
 ```
-<project-root>/
-├── Memoria_do_Livro/            ← parent (read-only in spinoff sessions)
-└── <nome-da-obra-derivada>/
+<raiz-do-repositorio-ou-workspace>/
+├── Obra_de_Referencia/           ← cópia da obra original
+└── Livro/                        ← obra derivada em desenvolvimento
     ├── Memoria_do_Livro/
     │   ├── Essencial/
-    │   │   ├── resumo_do_projeto.md       ← FRESH
-    │   │   ├── estrutura_da_historia.md   ← FRESH
-    │   │   ├── mundo_e_personagens.md     ← LINKS to parent + new sections
-    │   │   ├── contexto_atual.md          ← FRESH
-    │   │   └── progresso.md               ← FRESH
+    │   │   ├── resumo_do_projeto.md
+    │   │   ├── estrutura_da_historia.md
+    │   │   ├── mundo_e_personagens.md
+    │   │   ├── contexto_atual.md
+    │   │   └── progresso.md
     │   └── Estilo/
-    │       └── guia_de_estilo.md       ← FORKED or FRESH
+    │       └── guia_de_estilo.md
     ├── Capitulos/
+    ├── Ilustracoes/
     ├── Planejamento/
     │   └── Plano_Geral.md
     ├── Pesquisa/
@@ -382,19 +388,19 @@ For spinoff projects, the memory bank lives inside the spinoff's own subdirector
 ### Session Reading Protocol
 
 At the start of every spinoff session:
-1. Read `<nome-da-obra-derivada>/Memoria_do_Livro/Essencial/contexto_atual.md`, then load other spinoff files by task using the Smart-Reading Protocol.
-2. Read the linked sections of the parent's `Memoria_do_Livro/Essencial/mundo_e_personagens.md` when shared characters or world facts are involved.
-3. If a specific continuity question arises, read additional parent files as needed.
+1. Leia `Livro/Memoria_do_Livro/Essencial/contexto_atual.md` e carregue os demais arquivos da derivada conforme a tarefa.
+2. Consulte os trechos relevantes e os links existentes em `Obra_de_Referencia/` quando houver personagens ou fatos compartilhados.
+3. Se a referência não possuir memória estruturada, consulte os materiais originais disponíveis e registre a fonte; não invente arquivos ou fatos.
 
 ### Inheritance Rules
 
 | File | Rule |
 |------|------|
-| `mundo_e_personagens.md` | Reference-based — link to shared parent sections, do not copy them; add spinoff-only content below |
-| `guia_de_estilo.md` | Forked (copy parent) or Fresh (author's choice at initialization) |
-| `registro_de_continuidade.md` | Fresh — list inherited characters and facts the spinoff depends on |
-| `resumo_do_projeto.md` | Fresh — include a "Connected Projects" entry pointing to parent |
-| All other Essencial files | Fresh |
+| `mundo_e_personagens.md` | Vincule seções existentes da referência e adicione conteúdo próprio da derivada; sem memória estruturada, registre fatos sustentados pela fonte e cite-a. |
+| `guia_de_estilo.md` | Aproveite o estilo da referência se o autor escolher e o arquivo existir; caso contrário, use o modelo. |
+| `registro_de_continuidade.md` | Novo — registre os personagens e fatos herdados dos quais a derivada depende. |
+| `resumo_do_projeto.md` | Novo — identifique a derivada e sua relação com a obra original. |
+| Demais arquivos essenciais | Novos, voltados à derivada. |
 
 ### Cross-Update Protocol
 
@@ -408,17 +414,17 @@ After every spinoff chapter:
 - [Capítulo X da obra derivada]: [Fato estabelecido]. Sugerir inclusão no mundo_e_personagens.md da obra original.
 ```
 
-3. **Do not modify parent memory bank files** without explicit author approval.
+3. Não altere a cópia de referência nem a origem externa automaticamente. Discuta propostas de mudança com o autor.
 
 ### Comprehensive Update Checklist (Spinoff)
 
 For every spinoff chapter or outline completion:
-- `<spinoff-name>/Memoria_do_Livro/Essencial/resumo_do_projeto.md`
-- `<spinoff-name>/Memoria_do_Livro/Essencial/estrutura_da_historia.md`
-- `<spinoff-name>/Memoria_do_Livro/Essencial/mundo_e_personagens.md`
-- `<nome-da-obra-derivada>/Memoria_do_Livro/Essencial/guia_do_mundo.md`
-- `<spinoff-name>/Planejamento/Plano_Geral.md`
-- `<spinoff-name>/Memoria_do_Livro/Estilo/guia_de_estilo.md`
-- `<spinoff-name>/Memoria_do_Livro/Essencial/contexto_atual.md` — ALWAYS updated
-- `<spinoff-name>/Memoria_do_Livro/Essencial/progresso.md`
-- Spinoff's `contexto_atual.md` **Adições propostas à obra original** section
+- `Livro/Memoria_do_Livro/Essencial/resumo_do_projeto.md`
+- `Livro/Memoria_do_Livro/Essencial/estrutura_da_historia.md`
+- `Livro/Memoria_do_Livro/Essencial/mundo_e_personagens.md`
+- `Livro/Memoria_do_Livro/Essencial/guia_do_mundo.md`
+- `Livro/Planejamento/Plano_Geral.md`
+- `Livro/Memoria_do_Livro/Estilo/guia_de_estilo.md`
+- `Livro/Memoria_do_Livro/Essencial/contexto_atual.md` — sempre atualizado
+- `Livro/Memoria_do_Livro/Essencial/progresso.md`
+- Seção **Adições propostas à obra original** no `contexto_atual.md` da derivada

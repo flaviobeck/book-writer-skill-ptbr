@@ -23,9 +23,21 @@ No Windows, use `python` ou `py` em vez de `python3`.
 | `lint` | Executa Vale e Harper quando disponíveis |
 | `export docx`, `epub` ou `all` | Compila o livro; use `--draft` para permitir pesquisa pendente |
 
-As verificações não alteram os capítulos. Para ignorar um padrão ou nome específico, adicione-o a `Estilo/ignorar_na_auditoria.txt`.
+As verificações não alteram os capítulos. Para ignorar uma regra específica, adicione seu identificador a `Estilo/ignorar_na_auditoria.txt`.
 
-**Limitação em português:** a auditoria de prosa, o perfil de voz e as regras do Vale não substituem uma revisão completa em português brasileiro. O Harper e o Vale podem não oferecer suporte adequado ao português. O registro de continuidade também depende de contexto e pode exigir revisão humana.
+**Limitações:** a auditoria, o perfil de voz e as regras incluídas do Vale
+procuram apenas alguns padrões em português. Seus resultados são sugestões,
+não correções gramaticais nem provas de autoria por IA; avalie-os em contexto.
+O Harper pode não oferecer suporte adequado ao português. A continuidade
+compara algumas cores de olhos e cabelos no singular e no plural quando o
+personagem e o atributo aparecem na mesma frase. Também sugere possíveis
+grafias incorretas de nomes, inclusive com acentos. Essas verificações são
+limitadas e exigem revisão humana. Se nenhum capítulo for reconhecido, a
+verificação de continuidade é interrompida e informa que não foi realizada.
+
+O perfil de voz usa somente amostras escritas pelo autor e não representa
+sua voz por completo. Perfis criados pela versão anterior precisam ser
+refeitos com `voice minha_escrita.md` antes de executar `audit` ou `check`.
 
 Python 3.8 ou superior é suficiente para as verificações. A exportação requer [Pandoc](https://pandoc.org/installing.html). Vale, Harper e EPUBCheck são opcionais.
 
@@ -41,6 +53,7 @@ Para uma capa de EPUB, salve `capa.jpg`, `capa.jpeg` ou `capa.png` em `Manuscrit
 | `Epilogo.md` | Último |
 
 Cópias como `Capitulo01_antigo.md` ou `Capitulo01_rascunho.md` são ignoradas. Duplicatas de número interrompem a montagem.
+Nomes em inglês, como `Chapter01.md`, não são reconhecidos e são informados como arquivos ignorados.
 
 Arquivos opcionais `Elementos_Iniciais.md` e `Elementos_Finais.md` podem ser colocados na raiz do projeto.
 

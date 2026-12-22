@@ -34,10 +34,9 @@ pontuação do autor.
 2. **Examine o planejamento** com as perguntas sobre a história abaixo.
 3. **Escreva com orientação positiva.** Considere o guia de estilo, a voz do
    personagem, seu objetivo e o conflito da cena.
-4. **Revise em contexto.** Para português, não dependa de `book.py audit` nem
-   das métricas de `book.py voice`: as regras atuais foram calibradas para
-   inglês e não reconhecem adequadamente diálogos iniciados por travessão.
-   Para inglês, essas ferramentas podem auxiliar; leia cada resultado.
+4. **Revise em contexto.** `book.py audit` e as métricas de `book.py voice`
+   podem apontar alguns padrões em português, mas são limitados e não
+   substituem a leitura. Examine cada sugestão sem tratá-la como erro.
 5. **Revise com cuidado.** Faça uma cópia antes de alterar um capítulo,
    preserve a intenção do autor e apresente as mudanças.
 6. **Leia novamente.** Confira se a revisão não criou outro padrão excessivo.

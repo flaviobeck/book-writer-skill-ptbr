@@ -15,7 +15,7 @@ Este documento é a base do projeto. Ele define o conceito, o escopo e os objeti
 
 **Categoria**: [Adulto/YA/infantojuvenil/etc.]
 
-**Idioma**: [Código do idioma do livro e do ebook; use pt-BR por padrão]
+**Idioma**: [pt-BR — código do idioma do livro e do ebook]
 
 **Conceito geral**: [Descrição do conceito central em uma ou duas frases]
 
@@ -30,18 +30,20 @@ Este documento é a base do projeto. Ele define o conceito, o escopo e os objeti
 - Secundário: [Outros leitores potenciais]
 
 **Obras comparáveis**:
+Os títulos podem permanecer no idioma original.
+
 1. [Título 1], de [Autor], — [Nota breve sobre a comparação]
-2. [Book Title 2] by [Author] - [Brief note on comparison]
-3. [Book Title 3] by [Author] - [Brief note on comparison]
+2. [Título 2], de [Autor] — [Nota breve sobre a comparação]
+3. [Título 3], de [Autor] — [Nota breve sobre a comparação]
 
 ## Elementos centrais
 
 **Conflito central**: [Conflito principal que move a história]
 
 **Temas principais**:
-1. [Theme 1]
-2. [Theme 2]
-3. [Theme 3]
+1. [Tema 1]
+2. [Tema 2]
+3. [Tema 3]
 
 **Objetivo do protagonista**: [O que o protagonista deseja]
 

@@ -1,4 +1,4 @@
-# Combine chapter files into Manuscrito\LIVRO_COMPILADO.md.
+﻿# Combine chapter files into Manuscrito\LIVRO_COMPILADO.md.
 #
 # Reading order: Prologue, Chapter 1..N (InterludeN follows ChapterN), Epilogue.
 # Names may use spaces, underscores, or hyphens: Capitulo01.md, capitulo-1.md,
@@ -12,6 +12,9 @@
 
 param([switch]$Strict)
 
+if ([Console]::IsOutputRedirected -or [Console]::IsErrorRedirected) {
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+}
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = (Get-Item $PSScriptRoot).Parent.Parent.Parent.FullName
@@ -25,11 +28,11 @@ $flag = '[PESQUISA NECESSARIA'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Write-BookWarning([string]$Message) {
-    [Console]::Error.WriteLine("Warning: $Message")
+    [Console]::Error.WriteLine("Aviso: $Message")
 }
 
 function Stop-Build([string]$Message, [int]$Code = 1) {
-    [Console]::Error.WriteLine("Error: $Message")
+    [Console]::Error.WriteLine("Erro: $Message")
     exit $Code
 }
 
@@ -37,13 +40,13 @@ function Stop-Build([string]$Message, [int]$Code = 1) {
 # copy, and $null for a file that is not part of the book.
 function Get-ChapterKey([string]$Stem) {
     $name = $Stem.ToLowerInvariant()
-    if ($name -match '^(?:pr(?:o|ó)logo|prologue)(.*)$') {
+    if ($name -match '^pr(?:o|ó)logo(.*)$') {
         $section = 0; $number = 0; $order = 0; $rest = $Matches[1]
-    } elseif ($name -match '^(?:cap(?:i|í)tulo|chapter)[\s_.-]*(\d+)(.*)$') {
+    } elseif ($name -match '^cap(?:i|í)tulo[\s_.-]*(\d+)(.*)$') {
         $section = 1; $number = [int]$Matches[1]; $order = 0; $rest = $Matches[2]
-    } elseif ($name -match '^(?:interl(?:u|ú)dio|interlude)[\s_.-]*(\d+)(.*)$') {
+    } elseif ($name -match '^interl(?:u|ú)dio[\s_.-]*(\d+)(.*)$') {
         $section = 1; $number = [int]$Matches[1]; $order = 1; $rest = $Matches[2]
-    } elseif ($name -match '^(?:ep(?:i|í)logo|epilogue)(.*)$') {
+    } elseif ($name -match '^ep(?:i|í)logo(.*)$') {
         $section = 2; $number = 0; $order = 0; $rest = $Matches[1]
     } else {
         return $null
@@ -116,22 +119,22 @@ $entries = @()
 foreach ($file in Get-ChildItem -LiteralPath $chaptersDir -File | Where-Object { $_.Extension -eq '.md' }) {
     $key = Get-ChapterKey $file.BaseName
     if ($null -eq $key) {
-        Write-BookWarning "Skipping $($file.Name) (not a Prologue, Chapter, Interlude, or Epilogue name)"
+        Write-BookWarning "Ignorando $($file.Name) (o nome não corresponde a prólogo, capítulo, interlúdio ou epílogo)"
     } elseif ($key -is [string]) {
-        Write-BookWarning "Skipping $($file.Name) (looks like an old copy)"
+        Write-BookWarning "Ignorando $($file.Name) (parece uma cópia antiga)"
     } else {
         $entries += [pscustomobject]@{ Section = $key.Section; Number = $key.Number; Order = $key.Order; File = $file }
     }
 }
 
-if ($entries.Count -eq 0) { Stop-Build "No chapter files found in $chaptersDir" }
+if ($entries.Count -eq 0) { Stop-Build "Nenhum capítulo encontrado em $chaptersDir" }
 
 $entries = @($entries | Sort-Object Section, Number, Order)
 
 $duplicates = @($entries | Group-Object Section, Number, Order | Where-Object { $_.Count -gt 1 })
 if ($duplicates.Count -gt 0) {
     foreach ($group in $duplicates) {
-        [Console]::Error.WriteLine('Error: these files claim the same place in the book:')
+        [Console]::Error.WriteLine('Erro: estes arquivos ocupam a mesma posição no livro:')
         foreach ($entry in $group.Group) { [Console]::Error.WriteLine("  $($entry.File.FullName)") }
     }
     exit 1
@@ -142,7 +145,7 @@ $gaps = @()
 for ($i = 1; $i -lt $numbers.Count; $i++) {
     if ($numbers[$i] -gt $numbers[$i - 1] + 1) { $gaps += "$($numbers[$i - 1] + 1)-$($numbers[$i] - 1)" }
 }
-if ($gaps.Count -gt 0) { Write-BookWarning "Chapter numbers are missing: $($gaps -join ' ')" }
+if ($gaps.Count -gt 0) { Write-BookWarning "Números de capítulo ausentes: $($gaps -join ' ')" }
 
 $sources = @()
 if (Test-Path -LiteralPath $frontMatterFile) { $sources += $frontMatterFile }
@@ -157,7 +160,7 @@ try {
         try {
             $texts[$source] = [IO.File]::ReadAllText($source, $utf8)
         } catch {
-            Stop-Build "Cannot read $source"
+            Stop-Build "Não foi possível ler $source"
         }
         $count = ([regex]::Matches($texts[$source], [regex]::Escape($flag))).Count
         if ($count -gt 0) {
@@ -166,21 +169,21 @@ try {
         }
     }
     if ($Strict -and $flagged -gt 0) {
-        Stop-Build "resolve $flagged research flag(s) before the final build." 3
+        Stop-Build "Resolva $flagged marcador(es) de pesquisa antes da compilação final." 3
     }
 
-    Write-Host "Assembling $($entries.Count) chapter file(s)..."
+    Write-Host "Compilando $($entries.Count) arquivo(s) de capítulo..."
     $builder = New-Object System.Text.StringBuilder
     foreach ($source in $sources) {
         if ([string]::IsNullOrWhiteSpace($texts[$source])) {
-            Write-BookWarning "Skipping $(Split-Path -Leaf $source) (the file is empty)"
+            Write-BookWarning "Ignorando $(Split-Path -Leaf $source) (o arquivo está vazio)"
             continue
         }
         if ($builder.Length -gt 0) { [void]$builder.Append("`n`n$pageBreak`n`n") }
         [void]$builder.Append((Format-SceneBreaks $texts[$source]))
     }
     if ($builder.Length -eq 0) {
-        Stop-Build 'Every chapter file is empty. Your previous manuscript was kept.'
+        Stop-Build 'Todos os capítulos estão vazios. O manuscrito anterior foi preservado.'
     }
 
     [IO.File]::WriteAllText($tempOutput, $builder.ToString(), $utf8)
@@ -188,10 +191,10 @@ try {
 
     $plain = $builder.ToString().Replace($pageBreak, ' ')
     $words = ([regex]::Matches($plain, '\S+')).Count
-    Write-Host "Manuscript complete: $outputFile"
-    Write-Host "Chapter files: $($entries.Count). Estimated words: $words."
+    Write-Host "Manuscrito concluído: $outputFile"
+    Write-Host "Arquivos de capítulo: $($entries.Count). Palavras estimadas: $words."
 } catch {
-    [Console]::Error.WriteLine("Error: manuscript assembly failed: $_")
+    [Console]::Error.WriteLine("Erro: falha ao compilar o manuscrito: $_")
     exit 1
 } finally {
     if (Test-Path -LiteralPath $tempOutput) { Remove-Item -LiteralPath $tempOutput -Force }

@@ -24,23 +24,20 @@ Activate the Spinoff Forge when the user says any of:
 - "obra derivada", "livro no mesmo universo" ou "história sobre [personagem]"
 - "prequela" ou "história paralela"
 - "spinoff" / "spin-off"
-- "companion book"
-- "same world, different story" / "same universe"
-- "story about [secondary character]"
-- "prequel" (if the cast or premise differs substantially from the parent)
-- "side story"
 
 ---
 
 ## The Spinoff Forge
 
-A lighter version of The Story Forge, focused on *what carries over* and *what is new*. Ask questions one at a time; everything is skippable.
+A lighter version of The Story Forge, focused on *what carries over* and *what is new*. Ask questions one at a time; creative questions are optional, but the original material is required for initialization.
 
 ### Step 1 — Identify the Parent Project
 
-> "De qual projeto existente esta história deriva? Informe o nome ou o caminho da pasta para que eu consulte a memória do livro original."
+Se `Obra_de_Referencia/` já contiver a obra original indicada pelo autor, use essa cópia. Caso contrário, peça o arquivo ou a pasta da obra original:
 
-Read the parent's `Memoria_do_Livro/Essencial/` files silently before asking anything else.
+> "Qual é o arquivo ou a pasta da obra original que devo usar como referência?"
+
+Consulte o material fornecido; se houver uma memória do livro, leia os arquivos essenciais pertinentes. Se o material ainda não estiver disponível, peça-o antes de inicializar a derivada. Não invente uma obra de referência.
 
 ---
 
@@ -95,33 +92,43 @@ On approval → run spinoff initialization (see below).
 
 ## Directory Structure
 
-Spinoffs live as siblings to the parent project's content directories, under their own named folder:
+O repositório/workspace desenvolve apenas a obra derivada. A obra original
+fica em uma pasta separada para consulta:
 
 ```
-<project-root>/
-├── Capitulos/                    ← parent chapters
-├── Planejamento/                    ← parent outlines
-├── Memoria_do_Livro/            ← memória do projeto original
-└── <spinoff-name>/
-    ├── Capitulos/                ← spinoff chapters
+<raiz-do-repositorio-ou-workspace>/
+├── Obra_de_Referencia/           ← cópia da obra original, somente para consulta
+│   └── ...                       ← arquivos originais fornecidos pelo autor
+└── Livro/                        ← única obra em desenvolvimento
+    ├── Capitulos/
+    ├── Ilustracoes/
     ├── Planejamento/
     │   ├── Capitulos/
     │   └── Plano_Geral.md
     ├── Memoria_do_Livro/
     │   ├── Essencial/
-    │   │   ├── resumo_do_projeto.md       ← FRESH
-    │   │   ├── estrutura_da_historia.md   ← FRESH
-    │   │   ├── contexto_atual.md          ← FRESH
-    │   │   ├── progresso.md               ← FRESH
-    │   │   └── mundo_e_personagens.md     ← LINKS to parent + new sections
-    │   └── Estilo/
-    │       └── guia_de_estilo.md       ← FORKED or FRESH
+    │   ├── Estilo/
+    │   └── Producao/
     ├── Pesquisa/
     ├── Revisoes/
     └── Manuscrito/
 ```
 
-For same-world new stories (no shared characters at all), the parent memory bank still acts as the lore source — read it but don't copy it.
+Se a origem for uma pasta de livro, copie seu conteúdo diretamente para
+`Obra_de_Referencia/`, preservando sua estrutura. Se for um arquivo, copie-o
+para essa pasta. Não mova nem altere a origem. Não copie uma pasta para dentro
+dela mesma. Caso a referência já contenha arquivos, não sobrescreva nem
+mescle conteúdo automaticamente; confirme se é a obra correta e peça orientação
+em caso de conflito.
+
+Se `Livro/` já contiver outra obra, inclusive a original, preserve-a. Explique
+o conflito e peça orientação ou um novo workspace; não mova arquivos nem crie
+outra pasta para a derivada como alternativa automática. Se `Livro/` já for a
+derivada solicitada, continue o projeto existente.
+
+Quando houver apenas um manuscrito sem memória estruturada, consulte-o como
+fonte; registre as informações pertinentes e suas referências na memória da
+derivada, sem criar links para arquivos inexistentes nem inventar fatos.
 
 ---
 
@@ -129,7 +136,7 @@ For same-world new stories (no shared characters at all), the parent memory bank
 
 | Memory Bank File | Treatment | Rule |
 |---|---|---|
-| `mundo_e_personagens.md` | **Reference-Based** | Insert relative links pointing directly to the parent's `mundo_e_personagens.md` for shared characters and settings. Do NOT copy parent profiles. Append spinoff-only characters below. |
+| `mundo_e_personagens.md` | **Reference-Based** | Link to existing source files and sections in `Obra_de_Referencia/`. Add spinoff-only characters below; if there is no structured profile, record supported facts and cite the source. |
 | `guia_de_estilo.md` | **Forked or Fresh** | Author's choice (Step 5 of Spinoff Forge). Copy parent style or start fresh. |
 | `resumo_do_projeto.md` | **Fresh** | New title, premise, protagonist. Reference parent title under "Connected Projects". |
 | `estrutura_da_historia.md` | **Fresh** | New themes, arcs, emotional core. |
@@ -141,19 +148,21 @@ For same-world new stories (no shared characters at all), the parent memory bank
 
 ### Marking Inherited Content
 
-In the spinoff's `mundo_e_personagens.md`, reference any character inherited from the parent using a relative Markdown file link pointing to their specific profile section:
+Quando a cópia da obra original tiver uma memória estruturada com o perfil do
+personagem, use um link relativo a partir de
+`Livro/Memoria_do_Livro/Essencial/mundo_e_personagens.md`:
 
 ```markdown
 ## [Nome do personagem]
-> *Herdado de: [Personagem da obra original](../../../Memoria_do_Livro/Essencial/mundo_e_personagens.md#character-heading)*
+> *Herdado de: [Personagem da obra original](../../../Obra_de_Referencia/Memoria_do_Livro/Essencial/mundo_e_personagens.md#personagem)*
 
 ### Desenvolvimentos em [Título da obra derivada]
 [Registre apenas mudanças ou ações próprias desta obra. Não copie o perfil original.]
 ```
 
-Link to the character's heading rather than line numbers, because the parent file keeps growing. Keep each inherited character under their own heading in the parent so the link stays valid.
-
-This avoids data duplication ("split-brain" syndrome) while allowing the writing agent to read the parent source of truth directly.
+Substitua `#personagem` pela âncora real e verifique se o arquivo e a seção
+existem. A cópia da referência é somente para consulta; não altere sua
+estrutura para criar o link.
 
 ---
 
@@ -165,7 +174,7 @@ These rules prevent parent and spinoff from contradicting each other:
 2. **Fate of inherited characters** — if the spinoff reveals a significant fate or change for a character who still has an open arc in the parent, flag it:
  > *"Atenção à continuidade: o destino de [personagem] nesta obra pode afetar seu arco ainda aberto no livro original. Confirme com o autor antes de escrever."*
 3. **Timeline consistency** — use the parent's timeline as the fixed reference. Note spinoff events relative to parent chapters.
-4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[ADICAO A OBRA DERIVADA]` and optionally backport them to the parent's memory bank.
+4. **Worldbuilding changes** — if the spinoff introduces new world facts (new factions, locations, technology), note them as `[ADICAO A OBRA DERIVADA]` in the spinoff's memory. Do not change the reference automatically.
 
 ---
 
@@ -181,7 +190,7 @@ When updating the spinoff's memory bank after a chapter:
 - [Capítulo X da obra derivada]: [Nome] estabeleceu [fato]. Considerar inclusão no mundo_e_personagens.md da obra original.
 ```
 
-3. Only backport to the parent's memory bank with explicit author approval.
+3. Do not modify the reference or the external original automatically. Discuss any proposed change with the author.
 
 ---
 
@@ -189,13 +198,13 @@ When updating the spinoff's memory bank after a chapter:
 
 On approval of the Spinoff Forge summary:
 
-1. Create the spinoff directory structure inside the project root (see Directory Structure above).
-2. Copy the memory bank asset template into `<nome-da-obra-derivada>/Memoria_do_Livro/`.
-3. For `mundo_e_personagens.md` — construct relative Markdown links pointing directly to the inherited characters and world-building sections inside the parent's `mundo_e_personagens.md` file. Append new spinoff-specific characters below these references.
-4. For `guia_de_estilo.md` — copy from parent (if "same") or start fresh (if "different").
-5. Fill `resumo_do_projeto.md` with the spinoff's premise, protagonist, and a "Connected Projects" entry pointing to the parent.
-6. Gere `LEIA-ME.md` para a obra derivada ou uma seção no `LEIA-ME.md` principal, indicando a relação entre os projetos.
-7. Announce initialization complete and offer to begin outlining.
+1. Verifique a origem, os conflitos e `Livro/` conforme a estrutura acima. Se a referência estiver ausente ou houver conflito, peça orientação antes de prosseguir.
+2. Copie a obra original para `Obra_de_Referencia/` sem alterar a origem. Se a cópia correta já estiver lá, reutilize-a.
+3. Inicialize `Livro/` com a estrutura e os modelos usuais da skill, sem sobrescrever arquivos existentes.
+4. Preencha `mundo_e_personagens.md` com links para seções existentes da referência e informações novas da derivada; se não houver memória estruturada, cite os arquivos de origem disponíveis.
+5. Para `guia_de_estilo.md`, aproveite o estilo da referência quando o autor escolher e o arquivo existir; caso contrário, comece pelo modelo e registre eventuais lacunas.
+6. Preencha o resumo e a memória da derivada, registrando sua relação com a obra original. Gere `Livro/LEIA-ME.md` conforme as regras usuais de preservação.
+7. Anuncie a inicialização e ofereça começar o planejamento.
 
 ---
 
@@ -203,6 +212,6 @@ On approval of the Spinoff Forge summary:
 
 At the start of every spinoff session:
 
-1. Read `<nome-da-obra-derivada>/Memoria_do_Livro/Essencial/contexto_atual.md`, then load other spinoff files by task using the Smart-Reading Protocol.
-2. Read the linked sections of the parent's `Memoria_do_Livro/Essencial/mundo_e_personagens.md` when shared characters or world facts are involved.
-3. Do NOT re-read the entire parent's memory bank every session — only the world/character file unless a specific continuity question arises.
+1. Leia `Livro/Memoria_do_Livro/Essencial/contexto_atual.md` e carregue os demais arquivos da derivada conforme a tarefa.
+2. Consulte os trechos vinculados de `Obra_de_Referencia/` quando personagens ou fatos compartilhados forem relevantes.
+3. Não releia toda a obra original em cada sessão; consulte somente o material necessário.

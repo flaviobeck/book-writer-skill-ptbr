@@ -50,13 +50,12 @@ This skill has many reference files. Do NOT pre-load them all. Use **lazy loadin
 
 ## Project Conventions
 
-**Language.** Communicate with the author in Brazilian Portuguese by default,
-including questions, explanations, reports and generated documents. Draft and
-revise the book in Brazilian Portuguese unless the author chooses another
-language. Respect the author's register, regional variety, character voices and
-explicit choices; do not normalize dialogue or informal usage indiscriminately.
-These language instructions apply to examples and templates in the reference
-files as well.
+**Idioma.** Converse com o autor e escreva o livro em português brasileiro,
+incluindo perguntas, explicações, relatórios e documentos gerados. Respeite o
+registro, as variedades regionais e as vozes dos personagens; não normalize
+falas ou usos informais indiscriminadamente. Trechos em outros idiomas podem
+ser usados quando fizerem sentido na narrativa. Aplique estas orientações também
+aos exemplos e modelos dos arquivos de referência.
 
 **Style precedence.** When rules conflict, follow the first that applies:
 1. The author's current instruction
@@ -88,18 +87,15 @@ python3 Memoria_do_Livro/Producao/Scripts/book.py check
 
 These commands never edit a chapter. Audit hits are prompts to read, not proof of AI writing, so never describe them as a detector result. If Python is unavailable, apply `references/humanizing_prose.md` by judgment.
 
-**Portuguese limitation:** The current prose audit, voice-pattern checks and
-Vale rules are calibrated for English. Do not rely on their results for
-Portuguese, describe them as Portuguese grammar or spelling checks, or remove
-dialogue dashes because of a warning. The `lint` command also invokes Harper
-when installed; do not offer it as a Portuguese checker without verifying its
-support. For Portuguese prose, review language and style in context instead.
-If the author explicitly requests `audit`, `voice`, `lint`, or `check`, explain
-these limitations and report what was and was not checked. `check` still runs
-the English-oriented audit alongside continuity and research checks. The
-continuity check also uses English words for some physical attributes and
-ASCII-only name heuristics, so supplement it with a contextual review of
-Portuguese text and do not claim it catches every inconsistency.
+**Limitações das verificações:** A auditoria, o perfil de voz e as regras
+incluídas do Vale procuram alguns padrões em português; são heurísticas, não
+correção gramatical, prova de autoria por IA ou substituto de revisão humana.
+Examine cada resultado em contexto e preserve a voz e os travessões do autor.
+O comando `lint` também executa o Harper quando instalado; não o ofereça como
+corretor de português sem verificar seu suporte. O comando `check` combina
+auditoria, continuidade e pesquisa. A continuidade usa heurísticas limitadas
+para nomes e atributos; complemente-a com revisão contextual. Perfis de voz
+criados pela versão anterior precisam ser refeitos com uma amostra do autor.
 
 ## Workflows
 
@@ -108,10 +104,18 @@ Portuguese text and do not claim it catches every inconsistency.
 Quando o autor solicitar a transcrição de um vídeo, use a URL fornecida e
 execute `scripts/baixar_transcricao.py` **da pasta desta skill**, com a raiz do
 projeto do livro como diretório de trabalho. Por exemplo, se `book-writer/`
-estiver na raiz do projeto:
+estiver na raiz do repositório e `Livro/` for a raiz do livro, no Windows:
+
+```powershell
+cd Livro
+python ..\book-writer\scripts\baixar_transcricao.py "URL_DO_VIDEO"
+```
+
+No macOS ou Linux, na mesma estrutura:
 
 ```bash
-python book-writer/scripts/baixar_transcricao.py "URL_DO_VIDEO"
+cd Livro
+python ../book-writer/scripts/baixar_transcricao.py "URL_DO_VIDEO"
 ```
 
 Se a skill estiver instalada em outro local, use o caminho real do script nessa
@@ -121,14 +125,14 @@ Se a versão instalada não oferecer `fetch`, atualize-a com
 `python -m pip install --upgrade youtube-transcript-api`.
 O script busca legendas disponíveis em português, inclusive automáticas, obtém
 o canal e o título do YouTube e salva em
-`Research/transcriptions/<canal> - <título>.txt`, relativamente à raiz do
+`Pesquisa/Transcricoes/<canal> - <título>.txt`, relativamente à raiz do
 projeto. Caracteres inválidos são substituídos e nomes longos são abreviados;
 arquivos existentes não são
 sobrescritos. Informe ao autor o caminho criado. Se faltarem legendas,
 metadados, acesso à rede ou permissões, relate o erro sem inventar conteúdo.
 
 ### 1. Initialization: Starting a New Book Project
-When the user asks to start a new book project or "initialize the memory bank", follow these steps:
+Quando o usuário pedir para começar um livro ou inicializar a memória do livro, siga estas etapas:
 
 0. **Execute o Story Forge.** Leia `references/story_forge.md` integralmente e siga suas instruções. Para um projeto novo que seguirá o fluxo normal de perguntas, apresente primeiro a visão geral do processo definida no Story Forge; depois, faça uma pergunta por vez. As perguntas podem ser puladas. Antes, verifique `Livro/Memoria_do_Livro/Essencial/`; se os arquivos essenciais já existirem, pule o Forge e consulte essa memória. Se o autor indicar explicitamente outro projeto existente, verifique a memória nesse local.
 0a. **Offer the research companion only in Codex sessions, after the genre is known.** Identify the active agent from the current runtime or system context; do not infer it from repository files. Check the project's `skills-lock.json`, the global `~/.agents/.skill-lock.json`, and the skills available in this session.
@@ -137,7 +141,7 @@ When the user asks to start a new book project or "initialize the memory bank", 
      On yes, use your shell tool to run: `npx skills add https://github.com/kshanxs/skill-dojo --skill research-dojo`
    - If the active environment is GitHub Copilot in VS Code, or cannot be identified as Codex, do not offer installation or provide the Codex-specific `npx` command. Continue without the companion skill.
    - Never install without a clear yes. If the author declines, continue and do not ask again.
-1. **Determine automaticamente a raiz do projeto.** Cada repositório/workspace é para um livro: use `<raiz-do-repositório>/Livro/` ou, se não houver repositório, `<raiz-do-workspace>/Livro/`. Crie `Livro/` se necessário e não pergunte onde salvar. Se `Livro/` já contiver a memória de um livro, trate-o como projeto existente; não crie outro livro nem sobrescreva os arquivos. Se a pasta existir sem memória, preserve o conteúdo e inicialize apenas quando isso puder ser feito sem substituir arquivos existentes. Só use outro caminho se o autor o solicitar explicitamente. Todos os caminhos das etapas seguintes são relativos a essa raiz.
+1. **Determine automaticamente a raiz do projeto.** Cada repositório/workspace desenvolve um livro: use `<raiz-do-repositório>/Livro/` ou, se não houver repositório, `<raiz-do-workspace>/Livro/`. Crie `Livro/` se necessário e não pergunte onde salvar. Se `Livro/` já contiver a memória de um livro, trate-o como projeto existente; não crie outro livro nem sobrescreva os arquivos. Se a pasta existir sem memória, preserve o conteúdo e inicialize apenas quando isso puder ser feito sem substituir arquivos existentes. Só use outro caminho se o autor o solicitar explicitamente. Para uma obra derivada, mantenha também a obra original em `Obra_de_Referencia/`, na mesma raiz do repositório ou workspace, conforme o fluxo 9; apenas `Livro/` é desenvolvido. Todos os caminhos das etapas seguintes são relativos à raiz do livro em desenvolvimento.
 2. Copie `assets/book-memory-bank/` para `Memoria_do_Livro/` na raiz do projeto. Crie `Capitulos/`, `Ilustracoes/`, `Planejamento/Capitulos/`, `Pesquisa/`, `Revisoes/` e `Manuscrito/`. Copie `Essencial/Modelos/modelo_controle_de_pesquisa.md` para `Pesquisa/controle_de_pesquisa.md`.
 3. Read `references/author_rules.md` to adopt the persona of a master author, then apply the style precedence above.
 4. Help the user establish the foundational elements (concept, style, characters) by discussing the book's plan.
@@ -177,7 +181,7 @@ Maintaining the Book Memory Bank is essential for consistency. You must seamless
 ### 5. Chapter Review & Revision
 When the user asks to review, revise, or polish a chapter:
 1. Leia o rascunho do capítulo, seu plano, os arquivos imediatamente anterior e posterior na ordem de leitura, `Memoria_do_Livro/Essencial/contexto_atual.md`, `guia_de_estilo.md` e `mundo_e_personagens.md`.
-2. Consult `references/revision_checklist.md` for the quality gates and review focus areas. For Portuguese, review the prose in context without relying on the English-oriented audit; for English, run `book.py audit <chapter>`.
+2. Consult `references/revision_checklist.md` for the quality gates and review focus areas. Use `book.py audit <chapter>` as an optional aid and examine its results in context.
 3. **If reviewing Chapter 1**, also load `references/opening_chapter_checklist.md` and run its additional gates.
 4. Conduct a **Scene Tension Map** analysis to ensure proper structural pacing.
 5. Review in this order: Language → Emotion → Dialogue → Pacing → Continuity.
@@ -187,12 +191,12 @@ When the user asks to review, revise, or polish a chapter:
 
 *(Users can request Specialized Revision Passes: Dialogue, Sensory, Prose Polish, or Tension & Pacing — see `references/revision_checklist.md`).*
 
-### 6. Continuity Check
-When the user asks to "check continuity", "run continuity check", or "check for consistency":
-1. Run `book.py continuity`, then follow the Continuity Diagnostic Report process in `references/book_memory_protocol.md`.
-2. Cross-check all chapters against the memory bank for timeline, character, worldbuilding, emotional, and thematic consistency.
-3. Generate a diagnostic report saved to `Pesquisa/relatorio_de_continuidade.md`.
-4. Use question-based language — flag issues, don't impose fixes.
+### 6. Verificação de continuidade
+Quando o usuário pedir para verificar a continuidade ou conferir a consistência:
+1. Execute `book.py continuity` e siga o processo de diagnóstico em `references/book_memory_protocol.md`. Se não houver capítulos reconhecidos, informe que a verificação não foi realizada e encerre o diagnóstico.
+2. Compare os capítulos com a memória do livro, verificando cronologia, personagens, mundo, emoções e temas.
+3. Gere o relatório em `Pesquisa/relatorio_de_continuidade.md`.
+4. Apresente os pontos em forma de perguntas, sem impor correções.
 
 ### 7. Parallel Chapter Drafting & Review
 When multiple chapters need drafting, outlining, or reviewing:
@@ -213,21 +217,19 @@ After all chapters are drafted, reviewed, and continuity-checked:
 4. Offer ongoing help: revise chapters, brainstorm scenes, refine arcs.
 
 ### 9. Starting a Spinoff
-When the user mentions "spinoff", "companion book", "same world, different story", "side story", or asks to write a story about a secondary character from an existing project:
+Quando o usuário pedir uma obra derivada, uma história paralela, uma prequela ou uma nova história no mesmo universo de um projeto existente:
 1. **Read `references/spinoff_guide.md` in full** before doing anything else.
-2. Run the **Spinoff Forge** — the lightweight onboarding conversation defined in that file. Ask one question at a time; everything is skippable.
-3. After approval, **initialize the spinoff directory structure** inside the parent project root:
- - Crie `<nome-da-obra-derivada>/Memoria_do_Livro/` com as pastas `Essencial/` e `Estilo/`.
- - Set up memory bank files per the reference-based Inheritance Model in `references/spinoff_guide.md`
- - Link shared characters and world sections from the parent's `mundo_e_personagens.md` using relative Markdown links, rather than duplicating the entire content blocks.
-4. At the start of every subsequent spinoff session, read the spinoff's memory bank files and resolve/read any referenced sections of the parent's `mundo_e_personagens.md` as needed.
-5. After every spinoff chapter, run the **Cross-Reference Protocol** to flag potential canon conflicts before saving.
+2. Execute o **Spinoff Forge**, com uma pergunta por vez. As perguntas criativas são opcionais, mas o material da obra original é necessário para inicializar a derivada.
+3. Após a aprovação, mantenha a obra original em `Obra_de_Referencia/` e inicialize somente a obra derivada em `Livro/`, ambas na raiz do repositório/workspace. Copie a referência indicada sem mover ou alterar a origem. Se a referência não estiver disponível, peça o material antes de inicializar; preserve eventuais arquivos já existentes e siga as verificações de conflito do guia.
+4. Configure a memória da derivada conforme o modelo de herança do guia. Use links relativos para os arquivos e seções existentes em `Obra_de_Referencia/`; se não houver memória estruturada, consulte o material disponível, indique a fonte e registre lacunas sem inventar fatos.
+5. Nas sessões seguintes, use `Livro/` como raiz do livro e consulte a referência somente quando relevante. Não altere a obra de referência automaticamente.
+6. Após cada capítulo da derivada, aplique o protocolo de referência cruzada para sinalizar possíveis conflitos.
 
 ### 10. Humanizing & Voice
 When the user asks to humanize, de-AI, remove em dashes, match their voice, or asks why something "sounds like AI":
 1. Read `references/humanizing_prose.md`.
-2. If the author has their own writing available, use it to understand their voice. For Portuguese, examine the sample in context rather than relying on the English-oriented voice metrics; for English, run `book.py voice <file>`. Never treat text the AI drafted as a voice sample.
-3. For Portuguese, review patterns in context without relying on the English-oriented audit; for English, run `book.py audit <chapter>` and read each hit in context. Ask whether the text is the author's before changing it.
+2. If the author has their own writing available, read it in context and optionally run `book.py voice <file>` for a limited statistical reference. Never treat text the AI drafted as a voice sample.
+3. Optionally run `book.py audit <chapter>` and read each hit in context. Ask whether the text is the author's before changing it.
 4. Snapshot the chapter, make the smallest useful edits, then review again to confirm one pattern did not turn into another.
 5. For an important chapter, offer a cold read using `references/cold_reader.md`.
 6. Never promise that text will pass an AI detector, and never use these tools to hide AI use from a publisher.

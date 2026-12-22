@@ -109,6 +109,7 @@ com o mecanismo de skills.
 | `Outlines/Chapter_Outlines/` | `Planejamento/Capitulos/` | Planejamento de cada capítulo. | A, M, R, D |
 | `Outlines/Scene_Cards/` | `Planejamento/Fichas_de_Cena/` | Fichas opcionais de cena. | M, R, D |
 | `Research/` | `Pesquisa/` | Pesquisa e relatórios. | A, B, M, R, D |
+| `Research/transcriptions/` | `Pesquisa/Transcricoes/` | Transcrições de vídeos. | A, D, T |
 | `Research/cold_reads/` | `Pesquisa/Leituras_Criticas/` | Relatórios de leitura sem conhecimento prévio do plano. | R |
 | `Revisions/` | `Revisoes/` | Cópias dos capítulos antes de revisões. | A, R, D |
 | `Manuscript/` | `Manuscrito/` | Livro compilado e exportações. | A, B, C, E, R, D, T |

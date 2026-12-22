@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# Build a Word document from the chapters.
+# Cria um documento Word a partir dos capítulos.
 #
-# Usage: generate_docx.sh [--draft] [--no-open]
+# Uso: generate_docx.sh [--draft] [--no-open]
 #   --draft    Permitir marcadores [PESQUISA NECESSARIA] e escrever LIVRO_RASCUNHO.docx.
-#   --no-open  Do not open the finished file (use this for automated runs).
+#   --no-open  Não abre o arquivo concluído (útil para execuções automáticas).
 #
-# The previous document is only replaced after a successful conversion.
+# O documento anterior só é substituído após uma conversão bem-sucedida.
 
 set -euo pipefail
 
@@ -24,13 +24,13 @@ for arg in "$@"; do
         --draft) DRAFT=1 ;;
         --no-open) OPEN=0 ;;
         -h|--help) sed -n '3,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
-        *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
+        *) echo "Opção desconhecida: $arg (use --help para obter ajuda)" >&2; exit 2 ;;
     esac
 done
 
 if ! command -v pandoc >/dev/null 2>&1; then
-    echo "Error: Pandoc is not installed. Your existing files were not changed." >&2
-    echo "Install it from https://pandoc.org/installing.html" >&2
+    echo "Erro: o Pandoc não está instalado. Seus arquivos não foram alterados." >&2
+    echo "Instale-o a partir de https://pandoc.org/installing.html" >&2
     echo "  Mac: brew install pandoc" >&2
     echo "  Linux: sudo apt-get install pandoc" >&2
     exit 1
@@ -45,7 +45,7 @@ else
     bash "$SCRIPT_DIR/combine_chapters.sh" --strict || status=$?
     if [ "$status" -ne 0 ]; then
         if [ "$status" -eq 3 ]; then
-            echo "For a review copy that keeps the flags, run: generate_docx.sh --draft" >&2
+            echo "Para criar uma cópia de revisão com os marcadores, execute: generate_docx.sh --draft" >&2
         fi
         exit "$status"
     fi
@@ -58,17 +58,17 @@ PANDOC_ARGS=(-s "$COMBINED_FILE" -o "$TEMP_DOCX" --from markdown --to docx --lua
 if [ -f "$REF_DOCX" ]; then
     PANDOC_ARGS+=(--reference-doc="$REF_DOCX")
 else
-    echo "Note: no reference.docx found, so Pandoc's default styling will be used."
+    echo "Nota: reference.docx não encontrado; será usada a formatação padrão do Pandoc."
 fi
 
 pandoc "${PANDOC_ARGS[@]}"
 mv -f "$TEMP_DOCX" "$DOCX_FILE"
-echo "Word document ready: $DOCX_FILE"
+echo "Documento Word pronto: $DOCX_FILE"
 
 if [ "$OPEN" -eq 1 ]; then
     if [[ "$OSTYPE" == darwin* ]]; then
-        open "$DOCX_FILE" || echo "Please open $DOCX_FILE manually."
+        open "$DOCX_FILE" || echo "Abra $DOCX_FILE manualmente."
     elif command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
-        xdg-open "$DOCX_FILE" >/dev/null 2>&1 || echo "Please open $DOCX_FILE manually."
+        xdg-open "$DOCX_FILE" >/dev/null 2>&1 || echo "Abra $DOCX_FILE manualmente."
     fi
 fi

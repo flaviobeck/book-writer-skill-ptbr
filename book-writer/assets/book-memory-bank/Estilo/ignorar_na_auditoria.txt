@@ -1,7 +1,6 @@
-# Things the prose audit should stop flagging for this book.
-# Put one rule id or one character name on each line.
+# Regras que a auditoria de prosa deve ignorar neste livro.
+# Escreva um identificador por linha.
 #
-# Examples:
+# Exemplos:
 # em_dash
-# tricolon
-# Elara
+# silence_cliche

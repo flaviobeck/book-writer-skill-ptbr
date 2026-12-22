@@ -5,7 +5,7 @@ Este modelo serve para gerar `LEIA-ME.md` na raiz do projeto do livro após a in
 **Instructions for the AI:**
 1. Read all `{{TOKEN}}` placeholders below
 2. Fill each one using answers from the Story Forge and the newly created memory bank files
-3. Delete any section whose data is entirely TBD (except the Progress and Status sections — always include those)
+3. Delete any section whose data is entirely "a definir" (except the Progresso and Situação sections — always include those)
 4. If GitHub visibility is `none`, remove the badges block entirely
 5. If GitHub visibility is `private`, keep badges but use `#` as the URL and add the note below the badges
 6. Salve o resultado como `LEIA-ME.md` na raiz do projeto. Se já existir, pergunte antes de substituir; se o autor não quiser, use `LEIA-ME_DO_LIVRO.md`.
@@ -58,7 +58,7 @@ Este modelo serve para gerar `LEIA-ME.md` na raiz do projeto do livro após a in
 
 <!-- SCOPE_TABLE_ROWS format (one row per arc):
 | {{TIME_PERIOD}} | **{{ARC_NAME}}** — {{ARC_DESCRIPTION}} | {{CHAPTER_RANGE}} |
-Remove this table entirely if scope is TBD -->
+Remove this table entirely if scope is "a definir" -->
 
 ---
 

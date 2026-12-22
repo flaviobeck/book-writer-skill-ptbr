@@ -1,8 +1,8 @@
 # Escrita de divulgação científica e história da tecnologia
 
 Use estas orientações ao escrever ou revisar divulgação científica, história
-da tecnologia e biografias de não ficção. Respeite o idioma escolhido pelo
-autor e as convenções do projeto.
+da tecnologia e biografias de não ficção em português brasileiro. Respeite
+as variedades linguísticas e as convenções do projeto.
 
 ## Voz e perspectiva
 

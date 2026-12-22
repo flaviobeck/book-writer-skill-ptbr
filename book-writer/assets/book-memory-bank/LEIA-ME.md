@@ -16,7 +16,7 @@ Memoria_do_Livro/
 │   └── Modelos/                     Pontos de partida para documentos opcionais
 ├── Estilo/
 │   ├── guia_de_estilo.md            Voz, tom e formatação
-│   └── ignorar_na_auditoria.txt     Regras ou nomes ignorados pela auditoria
+│   └── ignorar_na_auditoria.txt     Regras ignoradas pela auditoria
 └── Producao/
     ├── Geracao_de_Imagens/          Instruções e modelos para capas
     ├── Scripts/                     Ferramentas, Word e EPUB

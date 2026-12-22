@@ -10,11 +10,8 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 
 - `"começar um livro"` / `"quero escrever um livro"`
 - `"inicializar a memória do livro"` / `"criar um projeto de livro"`
-- `"start a new book"`
-- `"initialize memory bank"`
-- `"let's start building"`
-- `"help me write a book"`
-- `"new book project"`
+- `"vamos começar a construir"`
+- `"me ajude a escrever um livro"`
 
 **Se os arquivos essenciais de `Livro/Memoria_do_Livro/Essencial/` já existirem, pule o Forge.** O projeto já foi inicializado; consulte a memória e ajude o autor.
 
@@ -23,14 +20,14 @@ Run the Forge ONLY when ONE of these triggers occurs AND the memory bank does no
 ## Core Principles
 
 1. **One question at a time.** Never stack multiple questions in one message.
-2. **Everything is optional.** If the user says "pular", "não sei", "tanto faz", "skip", or gives a blank answer — accept it and move on.
+2. **Everything is optional.** If the user says "pular", "não sei", "tanto faz", or gives a blank answer — accept it and move on.
 3. **Run once, never again.** After the Forge completes and files are initialized, never repeat this onboarding process. In future sessions, read the memory bank silently and begin.
-4. **No repeated pinging.** If the user seems in a rush (e.g., says "comece agora", "pule tudo", "just start", or "initialize now") — skip all remaining questions, use reasonable defaults, and initialize immediately.
+4. **No repeated pinging.** If the user seems in a rush (e.g., says "comece agora" or "pule tudo") — skip all remaining questions, use reasonable defaults, and initialize immediately.
 5. **Draft-first.** If the user provides existing material (a draft, outline, notes, file path), extract everything you can from it and skip questions already answered by that material.
 6. **Respect the user's time.** Keep each question brief. If the user gives a short answer, accept it. Don't ask follow-ups unless something is genuinely ambiguous and important.
-7. **Idioma:** Converse em português brasileiro e use-o como padrão para o
-   livro. Se o autor escolher outro idioma ou variedade, respeite sua escolha.
-   Adapte os exemplos e perguntas abaixo ao idioma da conversa.
+7. **Idioma:** Converse e escreva o livro em português brasileiro. Respeite
+   variedades regionais e trechos em outros idiomas quando fizerem sentido na
+   narrativa. Use português brasileiro nos exemplos e perguntas abaixo.
 8. **Pasta padrão do projeto:** Cada repositório/workspace contém um livro.
    Não pergunte onde criá-lo: use `<raiz-do-repositório>/Livro/` ou, se não
    houver repositório, `<raiz-do-workspace>/Livro/`. Se `Livro/` já contiver
@@ -50,11 +47,6 @@ Spinoff trigger phrases:
 - "obra derivada" / "livro no mesmo universo" / "história sobre [personagem]"
 - "prequela" / "história paralela"
 - "spinoff" / "spin-off"
-- "companion book"
-- "same world, different story" / "same universe"
-- "story about [secondary character]"
-- "prequel" (if cast or premise differs substantially)
-- "side story"
 
 If **any** trigger is present → **Stop this flow. Read `references/spinoff_guide.md` in full and follow the Spinoff Forge instead.** Do not run any steps below.
 
@@ -66,16 +58,11 @@ Before asking anything, check if the user's initial message already contains eno
 
 If the user says anything like:
 - "comece agora" / "pule todas as perguntas" / "preencho depois"
-- "just start"
-- "skip everything" / "skip all questions"
-- "initialize now"
-- "I'll fill in details later"
 
 → **Immediately initialize with defaults and skip all Forge questions.**
 
 **Before leaving this step on either fast track:** if the request or provided material involves real historical figures, real events, or a real era, apply **Historical Genre Features** (see below) and record it in the project brief. Skipping questions never skips these rules.
-Record the selected ebook language in the project brief's `Idioma` field;
-when none was selected, use `pt-BR` even on the fast track.
+Record `pt-BR` in the project brief's `Idioma` field, including on the fast track.
 
 ---
 
@@ -211,7 +198,7 @@ Ask:
 
 > "Sobre o que é a história? Conte em uma ou duas frases ou diga 'pular' se ainda não souber."
 
-If the user gives a premise, great. If they skip, note it as TBD in the project brief.
+If the user gives a premise, great. If they skip, note it as "a definir" in the project brief.
 
 ---
 
@@ -221,7 +208,7 @@ Ask:
 
 > "Conte sobre o personagem principal e o cenário: quem é essa pessoa e onde e quando a história se passa? Você pode pular o que ainda não souber."
 
-Accept partial answers. If nothing is provided, mark as TBD.
+Accept partial answers. If nothing is provided, mark as "a definir".
 
 ---
 
@@ -231,12 +218,12 @@ Only ask if conversation is flowing naturally. If the user seems in a hurry, ski
 
 > "Qual sentimento ou questão mais profunda sua história explora? O que você gostaria que o leitor sentisse ao terminar? Se preferir, diga 'pular'."
 
-Accept whatever they give — a feeling, a question, a single word. Store as "North Star" in the project brief. If skipped, mark as TBD.
+Accept whatever they give — a feeling, a question, a single word. Store as "Núcleo emocional" in the project brief. If skipped, mark as "a definir".
 
-**Examples of good North Stars:**
-- "The weight of watching something you love disappear."
-- "What it means to hold power you never asked for."
-- "Can loyalty survive ambition?"
+**Exemplos de núcleo emocional:**
+- "O peso de assistir ao desaparecimento de algo que se ama."
+- "O que significa ter um poder que nunca se desejou."
+- "A lealdade resiste à ambição?"
 
 ---
 
@@ -259,17 +246,11 @@ Accept any answer. Store the choice. If skipped, the AI will infer structure fro
 
 ---
 
-### Step 6 — Book and Dialogue Language (Optional)
+### Step 6 — Dialogue Language (Optional)
 
-Use Brazilian Portuguese for the book unless the author has chosen another
-language. If the language is already clear, do not ask again. Otherwise ask:
-
-> "O livro será em português brasileiro ou você prefere outro idioma?"
-
-Accept the answer or "pular"; skipping keeps Brazilian Portuguese as the
-default. Record the ebook language code as `pt-BR` in the project brief's
-`Idioma` field unless the author selected another language. If appropriate
-and not already specified, ask separately:
+The book is in Brazilian Portuguese; record `pt-BR` in the project brief's
+`Idioma` field without asking the author to choose the book's language. If
+appropriate and not already specified, ask:
 
 > "Você gostaria de usar alguma variedade regional ou outro idioma nas falas?"
 
@@ -292,9 +273,9 @@ Ask only if the user has existing writing and the conversation is flowing:
 
 > "Se tiver uma amostra de escrita sua, você pode compartilhá-la para eu conhecer sua voz. Se preferir, diga 'pular'."
 
-After initialization, read Portuguese samples in context; the current
-`book.py voice` patterns are calibrated for English. For English, run
-`book.py voice <file>`. Use only writing by the author, never AI-generated text.
+After initialization, read the sample in context. Optionally run
+`book.py voice <file>` for a limited statistical reference, not a complete
+description of the author's voice. Use only writing by the author, never AI-generated text.
 
 ---
 
@@ -321,7 +302,7 @@ Gênero: [gênero]
 Premissa: [resumo ou a definir]
 Protagonista: [nome ou descrição]
 Cenário: [ou a definir]
-Idioma do livro: [idioma escolhido; padrão: português brasileiro]
+Idioma do livro: português brasileiro (pt-BR)
 Idioma ou variedade nas falas: [preferência ou a definir]
 Estilo: [ou a definir]
 Amostra de voz: [informada ou não]

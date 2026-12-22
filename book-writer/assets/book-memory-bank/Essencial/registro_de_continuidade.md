@@ -1,12 +1,13 @@
 # Registro de continuidade
 
 Os fatos verificáveis da história. `book.py continuity` compara este arquivo com os capítulos. Atualize-o após cada capítulo e mantenha os títulos das seções e colunas.
+Use os títulos em português deste modelo; seções e colunas equivalentes em inglês não são aceitas.
 
 As referências podem usar `Cap 3`, `Capítulo 3`, `Capitulo 3`, `3`, `Prólogo`, `Interlúdio 2` ou `Epílogo`.
 
 ## Personagens
 
-List every named character, including nicknames, so misspellings can be caught.
+Liste todos os personagens nomeados, incluindo apelidos, para ajudar a identificar variações de grafia.
 
 | Nome | Apelidos | Morre no capítulo | Observações |
 |---|---|---|---|
@@ -14,7 +15,7 @@ List every named character, including nicknames, so misspellings can be caught.
 
 ## Promessas
 
-Anything the reader is led to expect: a planted object, a threat, a question, a vow.
+Registre o que o leitor é levado a esperar: um objeto apresentado, uma ameaça, uma pergunta ou uma promessa.
 
 | Promessa | Palavras-chave | Introduzida no capítulo | Resolvida no capítulo | Observações |
 |---|---|---|---|---|
@@ -22,7 +23,7 @@ Anything the reader is led to expect: a planted object, a threat, a question, a 
 
 ## Segredos
 
-Who learns what, and when. This catches characters acting on things they don't know yet.
+Registre quem descobre cada segredo e quando, para ajudar a identificar personagens agindo com informações que ainda não conhecem.
 
 | Segredo | Palavras-chave | Personagem | Descobre no capítulo |
 |---|---|---|---|
@@ -30,7 +31,7 @@ Who learns what, and when. This catches characters acting on things they don't k
 
 ## Fatos
 
-Details that must stay the same. If a fact really changes, add a new row with the chapter where it changes.
+Registre detalhes que devem permanecer consistentes. Se um fato mudar, adicione uma linha com o capítulo em que ocorre a mudança.
 
 | Sujeito | Atributo | Valor | Desde o capítulo |
 |---|---|---|---|

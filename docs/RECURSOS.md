@@ -1,13 +1,12 @@
 # Recursos
 
 Resumo do que a skill Book Writer oferece. A assistente trabalha em português
-brasileiro por padrão, respeitando o idioma e as escolhas de estilo definidos
-pelo autor.
+brasileiro, respeitando as variedades regionais e as escolhas de estilo do autor.
 
 ## Escrita e planejamento
 
 - Conversa de inicialização para definir gênero, premissa, personagens,
-  extensão e idioma.
+  extensão e preferências de linguagem.
 - Planejamento geral, planos de capítulos, fichas de cena e planejamento de
   ritmo.
 - Apoio a ficção, não ficção, biografia, história, divulgação científica,
@@ -45,7 +44,7 @@ os resultados devem ser avaliados pelo autor.
   `--draft` cria uma cópia de revisão.
 - Compilação em ordem de prólogo, capítulos, interlúdios e epílogo.
 - Exportação para DOCX e EPUB por meio do Pandoc.
-- Idioma EPUB `pt-BR` quando o autor não especificar outro.
+- Idioma EPUB conforme o campo `Idioma` do projeto, ou `pt-BR` quando vazio.
 - Orientações para planejar ilustrações e desenvolver conceitos de capa;
   ferramentas opcionais de estilo e gramática.
 
